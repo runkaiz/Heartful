@@ -1,0 +1,73 @@
+//
+//  ViewController.swift
+//  Heartful Runner
+//
+//  Created by Runkai Zhang on 6/1/18.
+//  Copyright © 2018 Runkai Zhang. All rights reserved.
+//
+
+import UIKit
+import HealthKit
+import ResearchKit
+
+class ViewController: UIViewController {
+    
+    @IBOutlet weak var hourSettings: UILabel!
+    
+    @IBOutlet weak var hourStepper: UIStepper!
+    
+    @IBOutlet weak var averageRate: UILabel!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        hourStepper.wraps = true
+        hourStepper.autorepeat = true
+        hourStepper.maximumValue = 9
+        hourStepper.minimumValue = 1
+        //print(hourStepper.value)
+        
+        if HKHealthStore.isHealthDataAvailable() {
+            HealthKitManager.requestPermissions()
+            print("Yes, HealthKit is Available")
+        } else {
+            print("There is a problem accessing HealthKit")
+        }
+        
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(updateGraph(notification:)),
+                                               name: NSNotification.Name(rawValue: "HeartRateDataAvailable"),
+                                               object: nil)
+        
+    }
+    
+    @IBAction func CalcWorkoutPressed(_ sender: Any) {
+        HeartRateStabilityCalculator.CalcWorkout()
+    }
+    
+    @IBAction func CalcPressed(_ sender: Any) {
+        HeartRateStabilityCalculator.CalcHeartRate()
+        print(globalVariable.average)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { // change 2 to desired number of seconds
+            // Your code with delay
+            self.averageRate.text = "\(globalVariable.average)"
+        }
+        
+    }
+    
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        
+    }
+    
+    @objc func updateGraph(notification: Notification) {
+        print(notification.object!)
+    }
+    
+    @IBAction func stepperChanged(_ sender: Any) {
+        hourSettings.text = "\(Int(hourStepper.value))"
+        globalVariable.time = Int(hourStepper.value)
+        
+        print(globalVariable.time)
+    }
+}

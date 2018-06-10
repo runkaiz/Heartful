@@ -1,0 +1,19 @@
+//
+//  GlobalVariables.swift
+//  Heartful
+//
+//  Created by Runkai Zhang on 6/9/18.
+//  Copyright © 2018 Numeric Design. All rights reserved.
+//
+
+import Foundation
+
+open class globalVariable {
+    public static var time = Int()
+    public static var startDates = Date()
+    public static var endDates = Date()
+    public static var bpmDuringWorkout = Int()
+    public static var bpmArray = [Int]()
+    public static var average = Int()
+    public static var total = Int()
+}

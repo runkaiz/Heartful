@@ -85,6 +85,7 @@ public class HealthKitManager {
                 if count == samples.count {
                     globalVariable.average = globalVariable.total / count
                     print(globalVariable.average)
+                    globalVariable.healtDataFetched = true
                 }
             }
             
@@ -101,16 +102,37 @@ public class HealthKitManager {
     //Just like the title, request permissions.
     public static func requestPermissions() {
         let readDataTypes : Set = [HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!,
-                                   HKWorkoutType.workoutType()]
+                                   HKWorkoutType.workoutType(),
+                                   HKCharacteristicType.characteristicType(forIdentifier: HKCharacteristicTypeIdentifier.dateOfBirth)]
         
-        healthStore.requestAuthorization(toShare: nil, read: readDataTypes, completion: { (success, error) in
+        healthStore.requestAuthorization(toShare: nil, read: readDataTypes as? Set<HKObjectType>, completion: { (success, error) in
             if success {
                 print("Authorization complete")
-                self.fetchHeartRateData()
-                self.fetchWorkoutData()
             } else {
                 print("Authorization error: \(String(describing: error?.localizedDescription))")
             }
         })
+    }
+    
+    public static func fetchOtherData() {
+        print("Fetching heart rate data")
+        
+        //healthStore.execute(query);
+        print("Data successfully fetched")
+    }
+    
+    func requestAgeAndUpdate() throws -> (Int) {
+        
+        let birthdayComponents = try HealthKitManager.healthStore.dateOfBirthComponents()
+        
+        let today = Date()
+        let calendar = Calendar.current
+        let todayDateComponents = calendar.dateComponents([.year],
+                                                                  from: today)
+        let thisYear = todayDateComponents.year!
+        let age = thisYear - birthdayComponents.year!
+        
+        print(age)
+        return (age)
     }
 }

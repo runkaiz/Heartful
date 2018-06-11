@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14269.12" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14269.12" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina4_7" orientation="portrait">
         <adaptation id="fullscreen"/>
     </device>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14252.5"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -17,118 +16,95 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your heart rate stability for the past" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZaS-5V-JMf">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your heart rate stability for the past" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="ZaS-5V-JMf">
                                 <rect key="frame" x="17" y="64" width="270" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="uko-gf-n6J">
+                            <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" id="uko-gf-n6J">
                                 <rect key="frame" x="111" y="176" width="94" height="29"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <connections>
                                     <action selector="stepperChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="zFp-fn-Qzn"/>
                                 </connections>
                             </stepper>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="neg-kz-SlP">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="neg-kz-SlP">
                                 <rect key="frame" x="140" y="102" width="20" height="38"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="20" id="2TP-Iw-WA8"/>
-                                </constraints>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="32"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hours" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Owg-Id-9Kd">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hours" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Owg-Id-9Kd">
                                 <rect key="frame" x="224" y="115" width="55" height="26"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="21"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="him-jf-D2U">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="him-jf-D2U">
                                 <rect key="frame" x="277" y="176" width="30" height="30"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="30" id="mCT-So-JO0"/>
-                                </constraints>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="GO!"/>
                                 <connections>
                                     <action selector="CalcPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Oxc-2I-Lfg"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Average heart rate for the past hour(s): " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kT8-61-2SB">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Average heart rate for the past hour(s): " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="kT8-61-2SB">
                                 <rect key="frame" x="16" y="226" width="303" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="N/A" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LIg-3u-O8r">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="N/A" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="LIg-3u-O8r">
                                 <rect key="frame" x="16" y="255" width="29" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ndJ-oV-1JV">
-                                <rect key="frame" x="88" y="375" width="199" height="30"/>
-                                <state key="normal" title="Recent Workout Calculations"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="BPM" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="CAp-Zj-gEp">
+                                <rect key="frame" x="45" y="255" width="36" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Stability:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="aLH-Py-x8L">
+                                <rect key="frame" x="16" y="284" width="67" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Unknown" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="GZ0-JR-8tn">
+                                <rect key="frame" x="91" y="284" width="72" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="ndJ-oV-1JV">
+                                <rect key="frame" x="88" y="617" width="199" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Recent Workout Datas"/>
                                 <connections>
                                     <action selector="CalcWorkoutPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j86-9w-Tl6"/>
-                                    <segue destination="uou-ej-wP3" kind="show" id="z7H-pH-I1p"/>
+                                    <segue destination="uou-ej-wP3" kind="modal" id="z7H-pH-I1p"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="BPM" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CAp-Zj-gEp">
-                                <rect key="frame" x="45" y="255" width="36" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Stability:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aLH-Py-x8L">
-                                <rect key="frame" x="16" y="284" width="67" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Unknown" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GZ0-JR-8tn">
-                                <rect key="frame" x="91" y="284" width="72" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" misplaced="YES" editable="NO" text="Most People choose 70 to 85 percent when aiming for a target heart rate during a workout." textAlignment="natural" selectable="NO" id="eMy-uw-QfD">
+                                <rect key="frame" x="38" y="326" width="240" height="63"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="him-jf-D2U" firstAttribute="leading" secondItem="uko-gf-n6J" secondAttribute="trailing" constant="72" id="09U-14-GqW"/>
-                            <constraint firstItem="ndJ-oV-1JV" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="88" id="0ae-eU-AD9"/>
-                            <constraint firstItem="him-jf-D2U" firstAttribute="top" secondItem="uko-gf-n6J" secondAttribute="top" id="0qN-Aq-Fun"/>
-                            <constraint firstItem="CAp-Zj-gEp" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="255" id="1Im-6F-CAQ"/>
-                            <constraint firstItem="ndJ-oV-1JV" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="3OB-Dk-W6j"/>
-                            <constraint firstItem="CAp-Zj-gEp" firstAttribute="leading" secondItem="LIg-3u-O8r" secondAttribute="trailing" id="4GA-oa-VqA"/>
-                            <constraint firstItem="LIg-3u-O8r" firstAttribute="top" secondItem="kT8-61-2SB" secondAttribute="bottom" constant="8" symbolic="YES" id="65G-r4-MxY"/>
-                            <constraint firstItem="him-jf-D2U" firstAttribute="centerY" secondItem="uko-gf-n6J" secondAttribute="centerY" id="Bha-31-zLO"/>
-                            <constraint firstItem="kT8-61-2SB" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Bji-6P-bny"/>
-                            <constraint firstItem="LIg-3u-O8r" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="255" id="F6m-Ki-3Rq"/>
-                            <constraint firstItem="CAp-Zj-gEp" firstAttribute="leading" secondItem="LIg-3u-O8r" secondAttribute="trailing" id="G9O-2k-pjb"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="CAp-Zj-gEp" secondAttribute="trailing" constant="294" id="I1a-P3-i9R"/>
-                            <constraint firstItem="kT8-61-2SB" firstAttribute="top" secondItem="him-jf-D2U" secondAttribute="bottom" constant="20" id="PFq-sM-7FW"/>
-                            <constraint firstItem="neg-kz-SlP" firstAttribute="top" secondItem="ZaS-5V-JMf" secondAttribute="bottom" constant="17" id="QJK-Hs-NVM"/>
-                            <constraint firstItem="aLH-Py-x8L" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="QVg-Xu-wpA"/>
-                            <constraint firstItem="GZ0-JR-8tn" firstAttribute="top" secondItem="kT8-61-2SB" secondAttribute="bottom" constant="37" id="Tzb-Ze-iJD"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="aLH-Py-x8L" secondAttribute="bottom" constant="362" id="V31-oY-zew"/>
-                            <constraint firstItem="neg-kz-SlP" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="140" id="VZf-29-ZU8"/>
-                            <constraint firstItem="aLH-Py-x8L" firstAttribute="top" secondItem="LIg-3u-O8r" secondAttribute="bottom" constant="8" id="XIi-X5-ZCu"/>
-                            <constraint firstItem="LIg-3u-O8r" firstAttribute="baseline" secondItem="CAp-Zj-gEp" secondAttribute="baseline" id="XgG-lm-DiO"/>
-                            <constraint firstItem="Owg-Id-9Kd" firstAttribute="top" secondItem="ZaS-5V-JMf" secondAttribute="bottom" constant="30" id="bMI-tc-8Fs"/>
-                            <constraint firstItem="Owg-Id-9Kd" firstAttribute="leading" secondItem="neg-kz-SlP" secondAttribute="trailing" constant="64" id="bvf-1c-WdR"/>
-                            <constraint firstItem="ndJ-oV-1JV" firstAttribute="top" secondItem="GZ0-JR-8tn" secondAttribute="bottom" constant="70" id="c2M-ze-dCP"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="GZ0-JR-8tn" secondAttribute="trailing" constant="212" id="cJI-mp-vA8"/>
-                            <constraint firstItem="ZaS-5V-JMf" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="44" id="faI-b1-3KE"/>
-                            <constraint firstItem="ndJ-oV-1JV" firstAttribute="trailing" secondItem="ZaS-5V-JMf" secondAttribute="trailing" id="gik-SK-62c"/>
-                            <constraint firstItem="LIg-3u-O8r" firstAttribute="leading" secondItem="kT8-61-2SB" secondAttribute="leading" id="ipK-Z9-HUg"/>
-                            <constraint firstItem="GZ0-JR-8tn" firstAttribute="baseline" secondItem="aLH-Py-x8L" secondAttribute="baseline" id="jfX-iN-NQU"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="kT8-61-2SB" secondAttribute="trailing" constant="56" id="lUV-i9-1GL"/>
-                            <constraint firstItem="kT8-61-2SB" firstAttribute="leading" secondItem="aLH-Py-x8L" secondAttribute="leading" id="ljP-b4-VwQ"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="him-jf-D2U" secondAttribute="trailing" constant="68" id="oQc-Ub-3a0"/>
-                            <constraint firstItem="GZ0-JR-8tn" firstAttribute="leading" secondItem="aLH-Py-x8L" secondAttribute="trailing" constant="8" id="xZV-yF-eph"/>
-                        </constraints>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
                     <connections>
@@ -139,7 +115,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-34" y="92"/>
+            <point key="canvasLocation" x="-21.5" y="101.5"/>
         </scene>
         <!--Dashboard Table View Controller-->
         <scene sceneID="dLI-jH-Bv6">
@@ -159,48 +135,27 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="354.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KaM-KH-UDf">
-                                                    <rect key="frame" x="297" y="315" width="53" height="40"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pie Chart" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Rl7-EJ-ZoI">
+                                                    <rect key="frame" x="16" y="-8" width="84" height="65"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
+                                                    <color key="textColor" red="0.01176470588" green="0.62352941179999999" blue="0.8862745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <view contentMode="scaleToFill" id="ypa-tS-ccq" customClass="ORKPieChartView">
+                                                    <rect key="frame" x="16" y="48" width="343" height="259"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </view>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="KaM-KH-UDf">
+                                                    <rect key="frame" x="285" y="315" width="74" height="36"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <state key="normal" title="Refresh"/>
                                                     <connections>
                                                         <action selector="refresh:" destination="uou-ej-wP3" eventType="touchUpInside" id="rbs-XJ-nk5"/>
                                                     </connections>
                                                 </button>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pie Chart" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rl7-EJ-ZoI">
-                                                    <rect key="frame" x="16" y="-8" width="343" height="65"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="height" constant="65" id="1bA-2y-HgD"/>
-                                                    </constraints>
-                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
-                                                    <color key="textColor" red="0.01176470588" green="0.62352941179999999" blue="0.8862745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ypa-tS-ccq" customClass="ORKPieChartView">
-                                                    <rect key="frame" x="16" y="48" width="343" height="259"/>
-                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="height" constant="259" id="IlD-71-EET"/>
-                                                    </constraints>
-                                                </view>
                                             </subviews>
-                                            <constraints>
-                                                <constraint firstItem="ypa-tS-ccq" firstAttribute="top" secondItem="ph9-QV-UNt" secondAttribute="topMargin" constant="37" id="0AD-HX-5aO"/>
-                                                <constraint firstAttribute="trailing" secondItem="KaM-KH-UDf" secondAttribute="trailing" constant="25" id="3SR-K4-9o9"/>
-                                                <constraint firstItem="Rl7-EJ-ZoI" firstAttribute="top" secondItem="ph9-QV-UNt" secondAttribute="top" constant="-8" id="6vQ-iR-f6d"/>
-                                                <constraint firstItem="Rl7-EJ-ZoI" firstAttribute="top" secondItem="ph9-QV-UNt" secondAttribute="topMargin" constant="-19" id="BYf-5M-SEj"/>
-                                                <constraint firstItem="ypa-tS-ccq" firstAttribute="trailing" secondItem="ph9-QV-UNt" secondAttribute="trailingMargin" id="EVV-Qv-v05"/>
-                                                <constraint firstItem="Rl7-EJ-ZoI" firstAttribute="leading" secondItem="ph9-QV-UNt" secondAttribute="leading" constant="16" id="Faz-2b-uKt"/>
-                                                <constraint firstItem="Rl7-EJ-ZoI" firstAttribute="leading" secondItem="ypa-tS-ccq" secondAttribute="leading" id="GQ0-Kc-7ee"/>
-                                                <constraint firstItem="ypa-tS-ccq" firstAttribute="leading" secondItem="ph9-QV-UNt" secondAttribute="leadingMargin" id="GRx-q9-zgM"/>
-                                                <constraint firstAttribute="bottom" secondItem="KaM-KH-UDf" secondAttribute="bottom" constant="-0.5" id="RpX-bu-utm"/>
-                                                <constraint firstItem="KaM-KH-UDf" firstAttribute="top" secondItem="ypa-tS-ccq" secondAttribute="bottom" constant="8" id="S7J-Yt-tkc"/>
-                                                <constraint firstItem="ypa-tS-ccq" firstAttribute="trailing" secondItem="ph9-QV-UNt" secondAttribute="trailingMargin" id="Yr9-sE-FoN"/>
-                                                <constraint firstItem="KaM-KH-UDf" firstAttribute="leading" secondItem="ph9-QV-UNt" secondAttribute="leading" constant="297" id="ccU-hS-OSC"/>
-                                                <constraint firstItem="ypa-tS-ccq" firstAttribute="leading" secondItem="ph9-QV-UNt" secondAttribute="leadingMargin" id="evb-yW-jYP"/>
-                                                <constraint firstAttribute="bottomMargin" secondItem="ypa-tS-ccq" secondAttribute="bottom" constant="37" id="jH3-vV-8co"/>
-                                                <constraint firstAttribute="trailing" secondItem="Rl7-EJ-ZoI" secondAttribute="trailing" constant="16" id="mIb-Es-zrp"/>
-                                                <constraint firstItem="Rl7-EJ-ZoI" firstAttribute="trailing" secondItem="ypa-tS-ccq" secondAttribute="trailing" id="zhL-z0-l8X"/>
-                                            </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                 </cells>
@@ -217,7 +172,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="F9o-T7-09j" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="701.60000000000002" y="92.203898050974516"/>
+            <point key="canvasLocation" x="438.5" y="102.5"/>
         </scene>
     </scenes>
 </document>

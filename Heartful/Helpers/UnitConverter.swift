@@ -14,4 +14,7 @@ extension HKUnit {
         return HKUnit.count().unitDivided(by: HKUnit.minute())
     }
     
+    public static func targetZoneCalc() -> Int {
+        return 10
+    }
 }

@@ -16,4 +16,6 @@ open class globalVariable {
     public static var bpmArray = [Int]()
     public static var average = Int()
     public static var total = Int()
+    public static var chartValue = [Float]()
+    public static var healtDataFetched = false
 }

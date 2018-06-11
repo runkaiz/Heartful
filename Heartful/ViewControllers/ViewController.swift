@@ -47,12 +47,22 @@ class ViewController: UIViewController {
     
     @IBAction func CalcPressed(_ sender: Any) {
         HeartRateStabilityCalculator.CalcHeartRate()
-        print(globalVariable.average)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { // change 2 to desired number of seconds
-            // Your code with delay
-            self.averageRate.text = "\(globalVariable.average)"
-        }
         
+        let delayInSeconds = 0.2
+        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + delayInSeconds) {
+            if globalVariable.healtDataFetched == true {
+                self.averageRate.text = "\(globalVariable.average)"
+                globalVariable.healtDataFetched = false
+            }
+            else {
+                DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + delayInSeconds) {
+                    if globalVariable.healtDataFetched == true {
+                        self.averageRate.text = "\(globalVariable.average)"
+                        globalVariable.healtDataFetched = false
+                    }
+                }
+            }
+        }
     }
     
     override func didReceiveMemoryWarning() {

@@ -121,7 +121,7 @@ public class HealthKitManager {
         print("Data successfully fetched")
     }
     
-    func requestAge() -> Int {
+    func requestAge() {
         
         //1. This method throws an error if these data are not available.
         do{
@@ -137,7 +137,6 @@ public class HealthKitManager {
         } catch {
             print(error)
         }
-        return globalVariable.age
     }
     
     public static func fetchRestingHeartRateData() {

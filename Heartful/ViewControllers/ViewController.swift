@@ -21,6 +21,10 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        let healthManager = HealthKitManager()
+        healthManager.requestAge()
+        HealthKitManager.fetchRestingHeartRateData()
+        
         hourStepper.wraps = true
         hourStepper.autorepeat = true
         hourStepper.maximumValue = 9
@@ -76,6 +80,7 @@ class ViewController: UIViewController {
     
     @IBAction func stepperChanged(_ sender: Any) {
         hourSettings.text = "\(Int(hourStepper.value))"
+        hourStepper.value = hourStepper.value * 60 * 60
         globalVariable.time = Int(hourStepper.value)
         
         print(globalVariable.time)

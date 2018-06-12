@@ -165,8 +165,6 @@
 			children = (
 				B231A29D20C869EB00F3CB7C /* Heartful.entitlements */,
 				B231A28B20C8699E00F3CB7C /* AppDelegate.swift */,
-				B29D607820CCA31F00788D9B /* PieChartDataSource.swift */,
-				B29D607A20CCA46800788D9B /* AnimatableChart.swift */,
 				B29D607720CCA0A800788D9B /* ViewControllers */,
 				B292567F20C88D660032A26B /* Helpers */,
 				B231A29220C869A000F3CB7C /* Assets.xcassets */,
@@ -192,6 +190,8 @@
 		B292567F20C88D660032A26B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				B29D607820CCA31F00788D9B /* PieChartDataSource.swift */,
+				B29D607A20CCA46800788D9B /* AnimatableChart.swift */,
 				B292567C20C887940032A26B /* UnitConverter.swift */,
 				B292567A20C887920032A26B /* HealthKitManager.swift */,
 				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,

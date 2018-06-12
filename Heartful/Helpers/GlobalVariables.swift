@@ -18,4 +18,6 @@ open class globalVariable {
     public static var total = Int()
     public static var chartValue = [Float]()
     public static var healtDataFetched = false
+    public static var age = Int()
+    public static var restingHeartRate = Double()
 }

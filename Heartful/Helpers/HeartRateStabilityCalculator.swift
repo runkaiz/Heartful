@@ -19,4 +19,16 @@ public class HeartRateStabilityCalculator {
         HealthKitManager.fetchWorkoutData()
         HealthKitManager.fetchHeartWorkoutRateData()
     }
+    
+    public static func getLeastTarget() -> Double {
+        
+        let MaximumRate = 220 - globalVariable.age
+        
+        return 220
+    }
+    
+    public static func getMostTarget() -> Double {
+        
+        return 220
+    }
 }

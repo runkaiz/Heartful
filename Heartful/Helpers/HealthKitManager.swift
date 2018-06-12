@@ -65,7 +65,7 @@ public class HealthKitManager {
         
         let calendar = NSCalendar.current
         
-        let startDate = calendar.date(byAdding: .hour, value: -Int(globalVariable.time), to: endDate)
+        let startDate = calendar.date(byAdding: .second, value: -Int(globalVariable.time), to: endDate)
         
         let predicate = HKSampleQuery.predicateForSamples(withStart: startDate, end: endDate)
         
@@ -121,18 +121,49 @@ public class HealthKitManager {
         print("Data successfully fetched")
     }
     
-    func requestAgeAndUpdate() throws -> (Int) {
+    func requestAge() -> Int {
         
-        let birthdayComponents = try HealthKitManager.healthStore.dateOfBirthComponents()
+        //1. This method throws an error if these data are not available.
+        do{
+            let birthdayComponents =  try HealthKitManager.healthStore.dateOfBirthComponents()
+            //2. Use Calendar to calculate age.
+            let today = Date()
+            let calendar = Calendar.current
+            let todayDateComponents = calendar.dateComponents([.year],
+                                                              from: today)
+            let thisYear = todayDateComponents.year!
+            let age = thisYear - birthdayComponents.year!
+            globalVariable.age = age
+        } catch {
+            print(error)
+        }
+        return globalVariable.age
+    }
+    
+    public static func fetchRestingHeartRateData() {
+        print("Fetching resting heart rate data")
         
-        let today = Date()
-        let calendar = Calendar.current
-        let todayDateComponents = calendar.dateComponents([.year],
-                                                                  from: today)
-        let thisYear = todayDateComponents.year!
-        let age = thisYear - birthdayComponents.year!
+        let endDate = Date()
         
-        print(age)
-        return (age)
+        let calendar = NSCalendar.current
+        
+        let startDate = calendar.date(byAdding: .day, value: 2, to: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: startDate, end: endDate)
+        
+        let restingHeartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.restingHeartRate)!
+        
+        let query = HKStatisticsQuery.init(quantityType: restingHeartRate, quantitySamplePredicate: predicate, options: []) { (query, samples, error) in
+            
+            if let quantity = samples?.sumQuantity() {
+                let unit = HKUnit.joule()
+                globalVariable.restingHeartRate = quantity.doubleValue(for: unit)
+                print(globalVariable.restingHeartRate)
+            }
+            
+        }
+        
+        healthStore.execute(query);
+        print("Data successfully fetched")
     }
 }

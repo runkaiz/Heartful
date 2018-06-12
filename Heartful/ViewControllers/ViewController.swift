@@ -23,7 +23,6 @@ class ViewController: UIViewController {
         
         let healthManager = HealthKitManager()
         healthManager.requestAge()
-        HealthKitManager.fetchRestingHeartRateData()
         
         hourStepper.wraps = true
         hourStepper.autorepeat = true

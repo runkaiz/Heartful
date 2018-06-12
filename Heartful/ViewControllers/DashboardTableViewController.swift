@@ -52,6 +52,8 @@ class DashboardTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        HealthKitManager.fetchRestingHeartRateData()
+        
         // Set the data source for each graph
         pieChart.dataSource = pieChartDataSource
         // Set the table view to automatically calculate the height of cells.

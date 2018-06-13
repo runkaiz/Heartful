@@ -35,16 +35,16 @@ class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     
     struct Segment {
         let title: String
-        let value: Float
+        let value: Double
         let color: UIColor
     }
     
     // MARK: Properties
     
     let segments = [
-        Segment(title: "Stable", value: 10.0, color: UIColor(red: 217/225, green: 217/255, blue: 217/225, alpha: 1)),
-        Segment(title: "Unstable", value: 25.0, color: UIColor(red: 142/255, green: 142/255, blue: 147/255, alpha: 1)),
-        Segment(title: "Unknown", value: 45.0, color: UIColor(red: 244/225, green: 190/255, blue: 74/225, alpha: 1))
+        Segment(title: "Stable", value: Double(globalVariable.stableHeartRate), color: UIColor.green),
+        Segment(title: "Unstable", value: Double(globalVariable.outOfZone), color: UIColor.orange),
+        Segment(title: "Post Warm Up", value: Double(globalVariable.numberOfRestingHeartRate), color: UIColor.blue)
     ]
     
     // MARK: ORKPieChartViewDataSource

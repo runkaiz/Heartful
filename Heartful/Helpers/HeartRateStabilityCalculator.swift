@@ -12,10 +12,12 @@ import HealthKit
 public class HeartRateStabilityCalculator {
     
     public static func CalcHeartRate() {
+        
         HealthKitManager.fetchHeartRateData()
     }
     
     public static func CalcWorkout() {
+        
         HealthKitManager.fetchWorkoutData()
         HealthKitManager.fetchHeartWorkoutRateData()
     }
@@ -24,11 +26,57 @@ public class HeartRateStabilityCalculator {
         
         let MaximumRate = 220 - globalVariable.age
         
-        return 220
+        let HRR = MaximumRate - Int(globalVariable.restingHeartRate)
+        
+        let leastTarget = Double(HRR) * 0.7 + globalVariable.restingHeartRate
+        
+        return leastTarget
     }
     
     public static func getMostTarget() -> Double {
         
-        return 220
+        let MaximumRate = 220 - globalVariable.age
+        
+        let HRR = MaximumRate - Int(globalVariable.restingHeartRate)
+        
+        let mostTarget = Double(HRR) * 0.85 + globalVariable.restingHeartRate
+        
+        return mostTarget
+    }
+    
+    public static func calcTimesOfStable() {
+        
+        let totalCount = globalVariable.bpmDuringWorkout.count
+        
+        let bpmDuringWorkout = globalVariable.bpmDuringWorkout
+        
+        var counter = 0
+        
+        var numberOfStable = 0
+        
+        let leastTarget = getLeastTarget()
+        
+        let mostTarget = getMostTarget()
+        
+        while counter <= totalCount {
+            
+            if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
+                numberOfStable = numberOfStable + 1
+                counter = counter + 1
+            }
+                
+            else if bpmDuringWorkout[counter] > 100{
+                globalVariable.outOfZone = globalVariable.outOfZone + 1
+                counter = counter + 1
+            }
+            
+            else {
+                globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
+                counter = counter + 1
+            }
+        }
+        
+        globalVariable.stableHeartRate = numberOfStable
+        
     }
 }

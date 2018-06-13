@@ -13,6 +13,7 @@
 		B231A29620C869A000F3CB7C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B231A29420C869A000F3CB7C /* LaunchScreen.storyboard */; };
 		B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B231A29F20C869F200F3CB7C /* HealthKit.framework */; };
 		B231A2A220C86A2D00F3CB7C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B231A2A120C86A2D00F3CB7C /* Main.storyboard */; };
+		B27404BA20D08C4600A77C83 /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B27404B920D08C4600A77C83 /* ResearchKit.framework */; };
 		B292567B20C887920032A26B /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567A20C887920032A26B /* HealthKitManager.swift */; };
 		B292567D20C887950032A26B /* UnitConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567C20C887940032A26B /* UnitConverter.swift */; };
 		B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */; };
@@ -30,7 +31,6 @@
 		B2A4E04620CDF109008FF721 /* HeartfulWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B2A4E02720CDF106008FF721 /* HeartfulWatch.app */; };
 		B2A4E05020CDF152008FF721 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2A4E04F20CDF152008FF721 /* HealthKit.framework */; };
 		B2A4E05320CDF484008FF721 /* watchRowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A4E05220CDF484008FF721 /* watchRowController.swift */; };
-		B2EF6D5B20C8C4C3007CF26A /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */; };
 		B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */; };
 		BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */; };
 /* End PBXBuildFile section */
@@ -89,6 +89,7 @@
 		B231A29D20C869EB00F3CB7C /* Heartful.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Heartful.entitlements; sourceTree = "<group>"; };
 		B231A29F20C869F200F3CB7C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		B231A2A120C86A2D00F3CB7C /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		B27404B920D08C4600A77C83 /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B292567A20C887920032A26B /* HealthKitManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		B292567C20C887940032A26B /* UnitConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConverter.swift; sourceTree = "<group>"; };
 		B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateStabilityCalculator.swift; sourceTree = "<group>"; };
@@ -121,7 +122,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B2EF6D5B20C8C4C3007CF26A /* ResearchKit.framework in Frameworks */,
+				B27404BA20D08C4600A77C83 /* ResearchKit.framework in Frameworks */,
 				B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */,
 				BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */,
 			);
@@ -132,6 +133,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				B2A4E05020CDF152008FF721 /* HealthKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE67481DC12EB8F49049C0E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +186,7 @@
 		B231A29E20C869F200F3CB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B27404B920D08C4600A77C83 /* ResearchKit.framework */,
 				B2A4E04F20CDF152008FF721 /* HealthKit.framework */,
 				B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */,
 				B2EF6D5820C8BDFC007CF26A /* Charts.framework */,
@@ -274,6 +283,7 @@
 			buildPhases = (
 				B2A4E02520CDF106008FF721 /* Resources */,
 				B2A4E04A20CDF109008FF721 /* Embed App Extensions */,
+				BE67481DC12EB8F49049C0E3 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -394,12 +404,10 @@
 			);
 			inputPaths = (
 				"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/CareKit/CareKit.framework",
 				"${BUILT_PRODUCTS_DIR}/ResearchKit/ResearchKit.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ResearchKit.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -714,7 +722,7 @@
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 4.3;
+				WATCHOS_DEPLOYMENT_TARGET = 5.0;
 			};
 			name = Debug;
 		};
@@ -733,7 +741,7 @@
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 4.3;
+				WATCHOS_DEPLOYMENT_TARGET = 5.0;
 			};
 			name = Release;
 		};

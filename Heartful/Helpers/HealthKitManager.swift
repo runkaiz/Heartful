@@ -47,9 +47,7 @@ public class HealthKitManager {
             }
             for sample in samples {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
-                globalVariable.bpmDuringWorkout = Int(bpmDuringWorkout)
-                //print(globalVariable.bpmDuringWorkout)
-                globalVariable.bpmArray.append(globalVariable.bpmDuringWorkout)
+                globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
             }
             
         }
@@ -122,7 +120,7 @@ public class HealthKitManager {
     }
     
     func requestAge() {
-        
+        print("Requesting age")
         //1. This method throws an error if these data are not available.
         do{
             let birthdayComponents =  try HealthKitManager.healthStore.dateOfBirthComponents()
@@ -134,6 +132,8 @@ public class HealthKitManager {
             let thisYear = todayDateComponents.year!
             let age = thisYear - birthdayComponents.year!
             globalVariable.age = age
+            
+            print("Age successfully requested")
         } catch {
             print(error)
         }

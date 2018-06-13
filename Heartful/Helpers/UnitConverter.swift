@@ -13,8 +13,4 @@ extension HKUnit {
     public static func heartRate() -> HKUnit {
         return HKUnit.count().unitDivided(by: HKUnit.minute())
     }
-    
-    public static func targetZoneCalc() -> Int {
-        return 10
-    }
 }

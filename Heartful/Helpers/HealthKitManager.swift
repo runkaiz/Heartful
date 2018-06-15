@@ -48,16 +48,17 @@ public class HealthKitManager {
             for sample in samples {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
+                //print(bpmDuringWorkout)
             }
             
         }
         
         healthStore.execute(query);
-        print("Data successfully fetched")
+        //print("Data successfully fetched")
     }
     
     public static func fetchHeartRateData() {
-        print("Fetching heart rate data")
+        //print("Fetching heart rate data")
         
         let endDate = Date()
         
@@ -82,7 +83,7 @@ public class HealthKitManager {
                 count = count + 1
                 if count == samples.count {
                     globalVariable.average = globalVariable.total / count
-                    print(globalVariable.average)
+                    //print(globalVariable.average)
                     globalVariable.healtDataFetched = true
                 }
             }
@@ -90,7 +91,7 @@ public class HealthKitManager {
         }
         
         healthStore.execute(query);
-        print("Data successfully fetched")
+        //print("Data successfully fetched")
     }
     
     public init () {
@@ -105,22 +106,22 @@ public class HealthKitManager {
         
         healthStore.requestAuthorization(toShare: nil, read: readDataTypes as? Set<HKObjectType>, completion: { (success, error) in
             if success {
-                print("Authorization complete")
+                //print("Authorization complete")
             } else {
-                print("Authorization error: \(String(describing: error?.localizedDescription))")
+                //print("Authorization error: \(String(describing: error?.localizedDescription))")
             }
         })
     }
     
     public static func fetchOtherData() {
-        print("Fetching heart rate data")
+        //print("Fetching heart rate data")
         
         //healthStore.execute(query);
-        print("Data successfully fetched")
+        //print("Data successfully fetched")
     }
     
     func requestAge() {
-        print("Requesting age")
+        //print("Requesting age")
         //1. This method throws an error if these data are not available.
         do{
             let birthdayComponents =  try HealthKitManager.healthStore.dateOfBirthComponents()
@@ -133,14 +134,14 @@ public class HealthKitManager {
             let age = thisYear - birthdayComponents.year!
             globalVariable.age = age
             
-            print("Age successfully requested")
+            //print("Age successfully requested")
         } catch {
-            print(error)
+            //print(error)
         }
     }
     
     public static func fetchRestingHeartRateData() {
-        print("Fetching resting heart rate data")
+        //print("Fetching resting heart rate data")
         
         let endDate = Date()
         
@@ -157,12 +158,12 @@ public class HealthKitManager {
             if let quantity = samples?.sumQuantity() {
                 let unit = HKUnit.joule()
                 globalVariable.restingHeartRate = quantity.doubleValue(for: unit)
-                print(globalVariable.restingHeartRate)
+                //print(globalVariable.restingHeartRate)
             }
             
         }
         
         healthStore.execute(query);
-        print("Data successfully fetched")
+        //print("Data successfully fetched")
     }
 }

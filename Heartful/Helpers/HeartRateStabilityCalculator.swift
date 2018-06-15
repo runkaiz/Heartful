@@ -18,8 +18,17 @@ public class HeartRateStabilityCalculator {
     
     public static func CalcWorkout() {
         
+        HealthKitManager.fetchRestingHeartRateData()
+        
+        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 3) {
+            HealthKitManager.fetchHeartWorkoutRateData()
+        }
+        
         HealthKitManager.fetchWorkoutData()
-        HealthKitManager.fetchHeartWorkoutRateData()
+        
+        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 5) {
+            calcTimesOfStable()
+        }
     }
     
     public static func getLeastTarget() -> Double {
@@ -46,7 +55,7 @@ public class HeartRateStabilityCalculator {
     
     public static func calcTimesOfStable() {
         
-        let totalCount = globalVariable.bpmDuringWorkout.count
+        let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
         let bpmDuringWorkout = globalVariable.bpmDuringWorkout
         
@@ -63,21 +72,25 @@ public class HeartRateStabilityCalculator {
             if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
                 numberOfStable = numberOfStable + 1
                 counter = counter + 1
+                print(counter)
             }
                 
             else if bpmDuringWorkout[counter] > 100{
                 globalVariable.outOfZone = globalVariable.outOfZone + 1
                 counter = counter + 1
+                print(counter)
             }
             
             else {
                 globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
                 counter = counter + 1
+                print(counter)
             }
         }
         
         globalVariable.stableHeartRate = numberOfStable
         print(numberOfStable)
-        
+        print(globalVariable.outOfZone)
+        print(globalVariable.numberOfRestingHeartRate)
     }
 }

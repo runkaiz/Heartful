@@ -21,8 +21,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let healthManager = HealthKitManager()
-        healthManager.requestAge()
+        HealthKitManager().requestAge()
         
         hourStepper.wraps = true
         hourStepper.autorepeat = true
@@ -32,9 +31,9 @@ class ViewController: UIViewController {
         
         if HKHealthStore.isHealthDataAvailable() {
             HealthKitManager.requestPermissions()
-            print("Yes, HealthKit is Available")
+            //print("Yes, HealthKit is Available")
         } else {
-            print("There is a problem accessing HealthKit")
+            //print("There is a problem accessing HealthKit")
         }
         
         NotificationCenter.default.addObserver(self,
@@ -82,6 +81,6 @@ class ViewController: UIViewController {
         hourStepper.value = hourStepper.value * 60 * 60
         globalVariable.time = Int(hourStepper.value)
         
-        print(globalVariable.time)
+        //print(globalVariable.time)
     }
 }

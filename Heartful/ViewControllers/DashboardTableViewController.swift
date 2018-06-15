@@ -34,11 +34,6 @@ import ResearchKit
 class DashboardTableViewController: UITableViewController {
     // MARK: Properties
     
-    @IBAction func refresh(_ sender: Any) {
-        
-    }
-    
-    
     @IBOutlet weak var pieChart: ORKPieChartView!
     
     var allCharts: [UIView] {

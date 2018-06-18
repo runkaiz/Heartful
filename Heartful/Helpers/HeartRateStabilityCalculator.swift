@@ -11,11 +11,6 @@ import HealthKit
 
 public class HeartRateStabilityCalculator {
     
-    public static func CalcHeartRate() {
-        
-        HealthKitManager.fetchHeartRateData()
-    }
-    
     public static func CalcWorkout() {
         
         HealthKitManager.fetchRestingHeartRateData()

@@ -21,4 +21,5 @@ open class globalVariable {
     public static var numberOfRestingHeartRate = Int()
     public static var outOfZone = Int()
     public static var stableHeartRate = Int()
+    public static var noRecentWorkoutHeartRate = Bool()
 }

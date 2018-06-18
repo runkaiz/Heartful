@@ -11,22 +11,12 @@ import HealthKit
 import ResearchKit
 
 class ViewController: UIViewController {
-    
-    @IBOutlet weak var hourSettings: UILabel!
-    
-    @IBOutlet weak var hourStepper: UIStepper!
-    
-    @IBOutlet weak var averageRate: UILabel!
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
         HealthKitManager().requestAge()
         
-        hourStepper.wraps = true
-        hourStepper.autorepeat = true
-        hourStepper.maximumValue = 9
-        hourStepper.minimumValue = 1
         //print(hourStepper.value)
         
         if HKHealthStore.isHealthDataAvailable() {
@@ -47,26 +37,6 @@ class ViewController: UIViewController {
         HeartRateStabilityCalculator.CalcWorkout()
     }
     
-    @IBAction func CalcPressed(_ sender: Any) {
-        HeartRateStabilityCalculator.CalcHeartRate()
-        
-        let delayInSeconds = 0.2
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + delayInSeconds) {
-            if globalVariable.healtDataFetched == true {
-                self.averageRate.text = "\(globalVariable.average)"
-                globalVariable.healtDataFetched = false
-            }
-            else {
-                DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + delayInSeconds) {
-                    if globalVariable.healtDataFetched == true {
-                        self.averageRate.text = "\(globalVariable.average)"
-                        globalVariable.healtDataFetched = false
-                    }
-                }
-            }
-        }
-    }
-    
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
@@ -74,13 +44,5 @@ class ViewController: UIViewController {
     
     @objc func updateGraph(notification: Notification) {
         print(notification.object!)
-    }
-    
-    @IBAction func stepperChanged(_ sender: Any) {
-        hourSettings.text = "\(Int(hourStepper.value))"
-        hourStepper.value = hourStepper.value * 60 * 60
-        globalVariable.time = Int(hourStepper.value)
-        
-        //print(globalVariable.time)
     }
 }

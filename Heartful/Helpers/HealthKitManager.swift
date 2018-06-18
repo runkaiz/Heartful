@@ -49,45 +49,10 @@ public class HealthKitManager {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
                 //print(bpmDuringWorkout)
-            }
-            
-        }
-        
-        healthStore.execute(query);
-        //print("Data successfully fetched")
-    }
-    
-    public static func fetchHeartRateData() {
-        //print("Fetching heart rate data")
-        
-        let endDate = Date()
-        
-        let calendar = NSCalendar.current
-        
-        let startDate = calendar.date(byAdding: .second, value: -Int(globalVariable.time), to: endDate)
-        
-        let predicate = HKSampleQuery.predicateForSamples(withStart: startDate, end: endDate)
-        
-        let heartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!
-        
-        let query = HKSampleQuery.init(sampleType: heartRate, predicate: predicate, limit: 0, sortDescriptors: []) { (query, samples, error) in
-                guard let samples = samples as? [HKQuantitySample] else {
-                    fatalError("An error occured fetching data. In your app, try to handle this error gracefully. The error was: \(String(describing: error?.localizedDescription))");
-            }
-            
-            var count = Int()
-            
-            for sample in samples {
-                let bpm = sample.quantity.doubleValue(for: HKUnit.heartRate())
-                globalVariable.total = globalVariable.total + Int(bpm)
-                count = count + 1
-                if count == samples.count {
-                    globalVariable.average = globalVariable.total / count
-                    //print(globalVariable.average)
-                    globalVariable.healtDataFetched = true
+                if globalVariable.bpmDuringWorkout == [nil] {
+                    globalVariable.noRecentWorkoutHeartRate = true
                 }
             }
-            
         }
         
         healthStore.execute(query);

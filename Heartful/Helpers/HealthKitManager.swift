@@ -21,13 +21,26 @@ public class HealthKitManager {
         let predicate = HKQuery.predicateForSamples(withStart: Date.distantPast, end: endDate)
         let workout = HKWorkoutType.workoutType()
         let sortDescripter = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
-        let query = HKSampleQuery(sampleType: workout, predicate: predicate, limit: 1, sortDescriptors: [sortDescripter]) { (HKSampleQuery, samples, theError) in
+        let query = HKSampleQuery(sampleType: workout, predicate: predicate, limit: 99, sortDescriptors: [sortDescripter]) { (HKSampleQuery, samples, theError) in
             //print("Yeah!")
             for sample in samples! {
                 if let workout = sample as? HKWorkout {
-                    print(workout.duration)
-                    globalVariable.endDates = workout.endDate
-                    globalVariable.startDates = workout.startDate
+                    //print(workout.duration)
+                    
+                    let formatter = DateFormatter()
+                    // initially set the format based on your datepicker date / server String
+                    formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+                    
+                    let startDate = formatter.string(from: workout.startDate)
+                    let endDate = formatter.string(from: workout.endDate)
+                        
+                    globalVariable.endDates.append(endDate)
+                    globalVariable.startDates.append(startDate)
+
+                    workoutNameDictionary.id2Type(input: workout.workoutActivityType.rawValue)
+                    //print(HKWorkoutActivityType.archery.rawValue)
+                    globalVariable.workoutCount = globalVariable.workoutCount + 1
+                    //print(globalVariable.workoutCount)
                 }
             }
         }
@@ -35,9 +48,17 @@ public class HealthKitManager {
         healthStore.execute(query)
     }
     
-    public static func fetchHeartWorkoutRateData() {
+    public static func fetchHeartWorkoutRateData(startDate: String, endDate: String) {
 
-        let predicate = HKSampleQuery.predicateForSamples(withStart: globalVariable.startDates, end: globalVariable.endDates)
+        let formatter = DateFormatter()
+        // initially set the format based on your datepicker date / server String
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        let beginning = formatter.date(from: startDate)
+        
+        let ending = formatter.date(from: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: beginning, end: ending)
         
         let heartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!
         
@@ -48,6 +69,7 @@ public class HealthKitManager {
             for sample in samples {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
+                globalVariable.workoutBPMStore.updateValue([Int(bpmDuringWorkout)], forKey: 1)
                 //print(bpmDuringWorkout)
                 if globalVariable.bpmDuringWorkout == [nil] {
                     globalVariable.noRecentWorkoutHeartRate = true
@@ -66,8 +88,7 @@ public class HealthKitManager {
     //Just like the title, request permissions.
     public static func requestPermissions() {
         let readDataTypes : Set = [HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!,
-                                   HKWorkoutType.workoutType(),
-                                   HKCharacteristicType.characteristicType(forIdentifier: HKCharacteristicTypeIdentifier.dateOfBirth)]
+                                   HKWorkoutType.workoutType(), HKCharacteristicType.characteristicType(forIdentifier: HKCharacteristicTypeIdentifier.dateOfBirth)]
         
         healthStore.requestAuthorization(toShare: nil, read: readDataTypes as? Set<HKObjectType>, completion: { (success, error) in
             if success {
@@ -76,13 +97,6 @@ public class HealthKitManager {
                 //print("Authorization error: \(String(describing: error?.localizedDescription))")
             }
         })
-    }
-    
-    public static func fetchOtherData() {
-        //print("Fetching heart rate data")
-        
-        //healthStore.execute(query);
-        //print("Data successfully fetched")
     }
     
     func requestAge() {

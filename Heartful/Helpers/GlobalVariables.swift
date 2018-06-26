@@ -9,17 +9,20 @@
 import Foundation
 
 open class globalVariable {
+    
     public static var time = Int()
-    public static var startDates = Date()
-    public static var endDates = Date()
+    public static var startDates = [String]()
+    public static var endDates = [String]()
     public static var bpmDuringWorkout = [Int]()
     public static var average = Int()
     public static var total = Int()
-    public static var healtDataFetched = false
     public static var age = Int()
     public static var restingHeartRate = Double()
     public static var numberOfRestingHeartRate = Int()
     public static var outOfZone = Int()
     public static var stableHeartRate = Int()
     public static var noRecentWorkoutHeartRate = Bool()
+    public static var workoutCount = Int()
+    public static var workoutBPMStore = [Int:[Int]]()
+    public static var workoutName = [String]()
 }

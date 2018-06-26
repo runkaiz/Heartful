@@ -34,7 +34,12 @@ class ViewController: UIViewController {
     }
     
     @IBAction func CalcWorkoutPressed(_ sender: Any) {
+        
+    }
+    
+    @IBAction func calc(_ sender: Any) {
         HeartRateStabilityCalculator.CalcWorkout()
+        
     }
     
     override func didReceiveMemoryWarning() {

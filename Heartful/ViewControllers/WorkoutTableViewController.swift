@@ -154,26 +154,36 @@ class WorkoutTableViewController: UITableViewController {
         
         let mostTarget = HeartRateStabilityCalculator.getMostTarget()
         
-        print(totalCount)
+        let dangerZone = HeartRateStabilityCalculator.getDangerZone()
         
-        for i in 0...totalCount {
+        //print(totalCount)
+        if totalCount != -1 {
             
-            if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
-                globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
-                counter = counter + 1
+            for i in 0...totalCount {
                 
-            }
+                if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
+                    globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
+                    counter = counter + 1
+                    
+                }
+                    
+                else if bpmDuringWorkout[counter] > 100 && bpmDuringWorkout[counter] <= Int(leastTarget) || bpmDuringWorkout[counter] >= Int(mostTarget) && bpmDuringWorkout[counter] <= Int(dangerZone) {
+                    globalVariable.outOfZone = globalVariable.outOfZone + 1
+                    counter = counter + 1
+                    
+                }
+                    
+                else if bpmDuringWorkout[counter] <= 100 {
+                    globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
+                    counter = counter + 1
+                    
+                }
                 
-            else if bpmDuringWorkout[counter] > 100 && bpmDuringWorkout[counter] <= Int(leastTarget) || bpmDuringWorkout[counter] >= Int(mostTarget) {
-                globalVariable.outOfZone = globalVariable.outOfZone + 1
-                counter = counter + 1
-                
-            }
-                
-            else {
-                globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
-                counter = counter + 1
-                
+                else {
+                    globalVariable.numberOfDanger = globalVariable.numberOfDanger + 1
+                    counter = counter + 1
+                    
+                }
             }
         }
         
@@ -206,6 +216,7 @@ class WorkoutTableViewController: UITableViewController {
             globalVariable.outOfZone = 0
             globalVariable.numberOfRestingHeartRate = 0
             globalVariable.stableHeartRate = 0
+            globalVariable.numberOfDanger = 0
             
         }
         

@@ -13,6 +13,11 @@ open class workoutNameDictionary {
 
     public static func id2Type(input: UInt) {
         
+        if input == HKWorkoutActivityType.gymnastics.rawValue {
+            
+            globalVariable.workoutName.append("Gymnastics")
+        }
+        
         if input == HKWorkoutActivityType.americanFootball.rawValue {
             
             globalVariable.workoutName.append("American Football")

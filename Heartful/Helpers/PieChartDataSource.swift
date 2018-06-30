@@ -22,7 +22,8 @@ class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     let segments = [
         Segment(title: "Stable", value: Double(globalVariable.stableHeartRate), color: UIColor.green),
         Segment(title: "Unstable", value: Double(globalVariable.outOfZone), color: UIColor.orange),
-        Segment(title: "Post Warm Up", value: Double(globalVariable.numberOfRestingHeartRate), color: UIColor.blue)
+        Segment(title: "Post Warm Up", value: Double(globalVariable.numberOfRestingHeartRate), color: UIColor.blue),
+        Segment(title: "Danger", value: Double(globalVariable.numberOfDanger), color: UIColor.red)
     ]
     
     // MARK: ORKPieChartViewDataSource

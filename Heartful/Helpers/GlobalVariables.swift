@@ -24,4 +24,5 @@ open class globalVariable {
     public static var noRecentWorkoutHeartRate = Bool()
     public static var workoutCount = Int()
     public static var workoutName = [String]()
+    public static var numberOfDanger = Int()
 }

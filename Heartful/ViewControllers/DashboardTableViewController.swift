@@ -33,7 +33,9 @@ class DashboardTableViewController: UITableViewController {
         pieChart.animate(withDuration: 1.0)
         pieChart.lineWidth = 14
         pieChart.radiusScaleFactor = 0.45
-        
+        pieChart.title = "Data"
+        pieChart.text = globalVariable.startDates[0]
+        pieChart.noDataText = "You do not have any data"
     }
 
 }

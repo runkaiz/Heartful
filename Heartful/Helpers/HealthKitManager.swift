@@ -14,42 +14,6 @@ public class HealthKitManager {
     
     public static let healthStore = HKHealthStore()
     
-    //Fetch data from few hours ago till now.
-    
-    public static func fetchWorkoutData() {
-        let endDate = Date()
-        let predicate = HKQuery.predicateForSamples(withStart: Date.distantPast, end: endDate)
-        let workout = HKWorkoutType.workoutType()
-        let sortDescripter = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: false)
-        let query = HKSampleQuery(sampleType: workout, predicate: predicate, limit: 99, sortDescriptors: [sortDescripter]) { (HKSampleQuery, samples, theError) in
-            //print("Yeah!")
-            for sample in samples! {
-                if let workout = sample as? HKWorkout {
-                    //print(workout.duration)
-                    
-                    let formatter = DateFormatter()
-                    // initially set the format based on your datepicker date / server String
-                    formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-                    
-                    let startDate = formatter.string(from: workout.startDate)
-                    let endDate = formatter.string(from: workout.endDate)
-                    
-                    globalVariable.endDates.append(endDate)
-                    globalVariable.startDates.append(startDate)
-                    
-                    let input = workout.workoutActivityType.rawValue
-                    
-                    workoutNameDictionary.id2Type(input: input)
-                    //print(HKWorkoutActivityType.archery.rawValue)
-                    globalVariable.workoutCount = globalVariable.workoutCount + 1
-                    //print(globalVariable.workoutCount)
-                }
-            }
-        }
-        
-        healthStore.execute(query)
-    }
-    
     public init () {
         
     }

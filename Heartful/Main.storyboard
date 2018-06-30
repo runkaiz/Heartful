@@ -20,14 +20,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="551"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ndJ-oV-1JV">
-                                <rect key="frame" x="94" y="425" width="154" height="30"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <state key="normal" title="Recent Workout Datas"/>
-                                <connections>
-                                    <segue destination="Blb-m1-sUM" kind="modal" identifier="show" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="CNt-4M-kgV"/>
-                                </connections>
-                            </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5uL-vQ-lLa">
                                 <rect key="frame" x="172" y="324" width="31" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -46,6 +38,9 @@
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
                     <navigationItem key="navigationItem" title="Welcome" id="ASw-Uq-DX5"/>
+                    <connections>
+                        <segue destination="Blb-m1-sUM" kind="modal" identifier="table" modalPresentationStyle="formSheet" modalTransitionStyle="coverVertical" id="w7j-fo-JHZ"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
@@ -128,27 +123,6 @@
                                             <subviews>
                                                 <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ypa-tS-ccq" customClass="ORKPieChartView">
                                                     <rect key="frame" x="0.0" y="0.0" width="375" height="329"/>
-                                                    <subviews>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="9gb-Ow-gZn">
-                                                            <rect key="frame" x="137.01455394150798" y="115.62118383986399" width="100" height="100.00000000000001"/>
-                                                            <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Info:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="52B-ht-dZC">
-                                                                    <rect key="frame" x="31.131619949956985" y="0.0" width="36" height="21.000000000000043"/>
-                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
-                                                                    <nil key="textColor"/>
-                                                                    <nil key="highlightedColor"/>
-                                                                </label>
-                                                            </subviews>
-                                                            <constraints>
-                                                                <constraint firstItem="52B-ht-dZC" firstAttribute="leading" secondItem="9gb-Ow-gZn" secondAttribute="leadingMargin" constant="31.129999999999999" id="1xp-uo-IDi"/>
-                                                                <constraint firstAttribute="trailingMargin" secondItem="52B-ht-dZC" secondAttribute="trailing" constant="32.869999999999997" id="RC4-JI-aLg"/>
-                                                                <constraint firstAttribute="bottomMargin" secondItem="52B-ht-dZC" secondAttribute="bottom" constant="79" id="Y25-hR-lgU"/>
-                                                                <constraint firstAttribute="width" constant="100" id="hGq-BU-oRk"/>
-                                                                <constraint firstItem="52B-ht-dZC" firstAttribute="top" secondItem="9gb-Ow-gZn" secondAttribute="topMargin" id="kLO-DY-MmC"/>
-                                                                <constraint firstAttribute="height" constant="100" id="pRO-Ab-cKZ"/>
-                                                            </constraints>
-                                                        </stackView>
-                                                    </subviews>
                                                     <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 </view>
                                             </subviews>

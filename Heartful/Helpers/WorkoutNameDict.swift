@@ -13,11 +13,6 @@ open class workoutNameDictionary {
 
     public static func id2Type(input: UInt) {
         
-        if input == HKWorkoutActivityType.archery.rawValue {
-            
-            globalVariable.workoutName.append("Archery")
-        }
-        
         if input == HKWorkoutActivityType.americanFootball.rawValue {
             
             globalVariable.workoutName.append("American Football")
@@ -33,14 +28,29 @@ open class workoutNameDictionary {
             globalVariable.workoutName.append("Running")
         }
         
-        let archery = HKWorkoutActivityType.archery.rawValue
-        let americanFootball = HKWorkoutActivityType.americanFootball.rawValue
-        let walking = HKWorkoutActivityType.walking.rawValue
-        let running = HKWorkoutActivityType.running.rawValue
-        
-        if input != archery && input != americanFootball && input != walking && input != running {
+        if input == HKWorkoutActivityType.tennis.rawValue {
             
-            globalVariable.workoutName.append("Not supported!")
+            globalVariable.workoutName.append("Tennis")
+        }
+        
+        if input == HKWorkoutActivityType.swimming.rawValue {
+            
+            globalVariable.workoutName.append("Swimming")
+        }
+        
+        if input == HKWorkoutActivityType.wheelchairRunPace.rawValue {
+            
+            globalVariable.workoutName.append("Wheelchair Running")
+        }
+        
+        if input == HKWorkoutActivityType.wheelchairWalkPace.rawValue {
+            
+            globalVariable.workoutName.append("Wheelchair Walking")
+        }
+        
+        if input == HKWorkoutActivityType.basketball.rawValue {
+            
+            globalVariable.workoutName.append("Basketball")
         }
     }
     

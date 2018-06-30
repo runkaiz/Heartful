@@ -177,10 +177,6 @@ class WorkoutTableViewController: UITableViewController {
             }
         }
         
-        
-        print(globalVariable.numberOfRestingHeartRate)
-        print(globalVariable.outOfZone)
-        print(globalVariable.stableHeartRate)
         self.performSegue(withIdentifier: "loading", sender: self)
     }
     

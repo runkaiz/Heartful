@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */; };
+		B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */; };
 		B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28B20C8699E00F3CB7C /* AppDelegate.swift */; };
 		B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28D20C8699E00F3CB7C /* ViewController.swift */; };
 		B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B231A29220C869A000F3CB7C /* Assets.xcassets */; };
@@ -22,7 +23,6 @@
 		B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */; };
 		B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */; };
 		B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* PieChartDataSource.swift */; };
-		B29D607B20CCA46800788D9B /* AnimatableChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607A20CCA46800788D9B /* AnimatableChart.swift */; };
 		B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */; };
 		BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */; };
 /* End PBXBuildFile section */
@@ -44,6 +44,9 @@
 		3AE9EEAAFC2199654891F55A /* Pods-Heartful.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.debug.xcconfig"; sourceTree = "<group>"; };
 		AF218387F013056319075DA7 /* Pods-Heartful.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.release.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.release.xcconfig"; sourceTree = "<group>"; };
 		B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewController.swift; sourceTree = "<group>"; };
+		B2229BB220E7401500EE5E0C /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2229BB420E7401A00EE5E0C /* Ambience.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Ambience.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B231A28820C8699E00F3CB7C /* Heartful.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartful.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B231A28B20C8699E00F3CB7C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		B231A28D20C8699E00F3CB7C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -61,7 +64,6 @@
 		B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewCell.swift; sourceTree = "<group>"; };
 		B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardTableViewController.swift; sourceTree = "<group>"; };
 		B29D607820CCA31F00788D9B /* PieChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PieChartDataSource.swift; sourceTree = "<group>"; };
-		B29D607A20CCA46800788D9B /* AnimatableChart.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnimatableChart.swift; sourceTree = "<group>"; };
 		B2A4E04F20CDF152008FF721 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS5.0.sdk/System/Library/Frameworks/HealthKit.framework; sourceTree = DEVELOPER_DIR; };
 		B2EF6D5820C8BDFC007CF26A /* Charts.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Charts.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -74,6 +76,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */,
 				B27404BA20D08C4600A77C83 /* ResearchKit.framework in Frameworks */,
 				B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */,
 				BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */,
@@ -119,6 +122,9 @@
 		B231A29E20C869F200F3CB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */,
+				B2229BB420E7401A00EE5E0C /* Ambience.framework */,
+				B2229BB220E7401500EE5E0C /* MKRingProgressView.framework */,
 				B27404B920D08C4600A77C83 /* ResearchKit.framework */,
 				B2A4E04F20CDF152008FF721 /* HealthKit.framework */,
 				B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */,
@@ -133,7 +139,6 @@
 			isa = PBXGroup;
 			children = (
 				B29D607820CCA31F00788D9B /* PieChartDataSource.swift */,
-				B29D607A20CCA46800788D9B /* AnimatableChart.swift */,
 				B292567C20C887940032A26B /* UnitConverter.swift */,
 				B292567A20C887920032A26B /* HealthKitManager.swift */,
 				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
@@ -248,10 +253,12 @@
 			);
 			inputPaths = (
 				"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/MKRingProgressView/MKRingProgressView.framework",
 				"${BUILT_PRODUCTS_DIR}/ResearchKit/ResearchKit.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MKRingProgressView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ResearchKit.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -285,7 +292,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */,
-				B29D607B20CCA46800788D9B /* AnimatableChart.swift in Sources */,
 				B292567D20C887950032A26B /* UnitConverter.swift in Sources */,
 				B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */,
 				B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */,

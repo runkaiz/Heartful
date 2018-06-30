@@ -146,8 +146,6 @@ class WorkoutTableViewController: UITableViewController {
         
         let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
-        //print("Total Count: \(totalCount)")
-        
         let bpmDuringWorkout = globalVariable.bpmDuringWorkout
         
         var counter = 0
@@ -156,30 +154,33 @@ class WorkoutTableViewController: UITableViewController {
         
         let mostTarget = HeartRateStabilityCalculator.getMostTarget()
         
-        //print(leastTarget)
-        //print(mostTarget)
+        print(totalCount)
         
-        while counter <= totalCount {
+        for i in 0...totalCount {
             
             if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
                 globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
                 counter = counter + 1
-                //print(counter)
+                
             }
                 
-            else if bpmDuringWorkout[counter] > 100 && bpmDuringWorkout[counter] >= Int(mostTarget) && bpmDuringWorkout[counter] <= Int(leastTarget) {
+            else if bpmDuringWorkout[counter] > 100 && bpmDuringWorkout[counter] <= Int(leastTarget) || bpmDuringWorkout[counter] >= Int(mostTarget) {
                 globalVariable.outOfZone = globalVariable.outOfZone + 1
                 counter = counter + 1
-                //print(counter)
+                
             }
                 
             else {
                 globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
                 counter = counter + 1
-                //print(counter)
+                
             }
         }
         
+        
+        print(globalVariable.numberOfRestingHeartRate)
+        print(globalVariable.outOfZone)
+        print(globalVariable.stableHeartRate)
         self.performSegue(withIdentifier: "loading", sender: self)
     }
     

@@ -19,6 +19,7 @@
 		B292567D20C887950032A26B /* UnitConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567C20C887940032A26B /* UnitConverter.swift */; };
 		B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */; };
 		B295082220E2369B005A809B /* WorkoutNameDict.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082120E2369B005A809B /* WorkoutNameDict.swift */; };
+		B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */; };
 		B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */; };
 		B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* PieChartDataSource.swift */; };
 		B29D607B20CCA46800788D9B /* AnimatableChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607A20CCA46800788D9B /* AnimatableChart.swift */; };
@@ -57,6 +58,7 @@
 		B292567C20C887940032A26B /* UnitConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConverter.swift; sourceTree = "<group>"; };
 		B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateStabilityCalculator.swift; sourceTree = "<group>"; };
 		B295082120E2369B005A809B /* WorkoutNameDict.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutNameDict.swift; sourceTree = "<group>"; };
+		B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewCell.swift; sourceTree = "<group>"; };
 		B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardTableViewController.swift; sourceTree = "<group>"; };
 		B29D607820CCA31F00788D9B /* PieChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PieChartDataSource.swift; sourceTree = "<group>"; };
 		B29D607A20CCA46800788D9B /* AnimatableChart.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnimatableChart.swift; sourceTree = "<group>"; };
@@ -134,9 +136,10 @@
 				B29D607A20CCA46800788D9B /* AnimatableChart.swift */,
 				B292567C20C887940032A26B /* UnitConverter.swift */,
 				B292567A20C887920032A26B /* HealthKitManager.swift */,
+				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
 				B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */,
 				B295082120E2369B005A809B /* WorkoutNameDict.swift */,
-				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
+				B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -289,6 +292,7 @@
 				B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */,
 				B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */,
 				B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */,
+				B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */,
 				B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */,
 				B295082220E2369B005A809B /* WorkoutNameDict.swift in Sources */,
 				B292567B20C887920032A26B /* HealthKitManager.swift in Sources */,

@@ -8,7 +8,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Goal-->
+        <!--Welcome-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
@@ -17,16 +17,15 @@
                         <viewControllerLayoutGuide type="bottom" id="nVo-2S-iZq"/>
                     </layoutGuides>
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="603"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="551"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ndJ-oV-1JV">
-                                <rect key="frame" x="94" y="425" width="187" height="30"/>
+                                <rect key="frame" x="94" y="425" width="154" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Recent Workout Datas"/>
                                 <connections>
-                                    <action selector="CalcWorkoutPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j86-9w-Tl6"/>
-                                    <segue destination="Mns-92-5IC" kind="push" id="LkM-ck-xyJ"/>
+                                    <segue destination="Blb-m1-sUM" kind="modal" identifier="show" modalPresentationStyle="fullScreen" modalTransitionStyle="crossDissolve" id="CNt-4M-kgV"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5uL-vQ-lLa">
@@ -41,13 +40,13 @@
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
-                    <navigationItem key="navigationItem" title="Goal" id="ASw-Uq-DX5"/>
+                    <navigationItem key="navigationItem" title="Welcome" id="ASw-Uq-DX5"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="565.5" y="101.5"/>
+            <point key="canvasLocation" x="723" y="102"/>
         </scene>
-        <!--Workout Table View Controller-->
+        <!--Workouts-->
         <scene sceneID="Tbr-Ve-ICw">
             <objects>
                 <tableViewController id="Mns-92-5IC" customClass="WorkoutTableViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
@@ -56,29 +55,38 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="workoutCell" textLabel="nMc-KW-kNJ" detailTextLabel="pub-uz-kb1" style="IBUITableViewCellStyleSubtitle" id="OBG-bJ-Uf6">
-                                <rect key="frame" x="0.0" y="28" width="375" height="44"/>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="workoutCell" rowHeight="72" id="OBG-bJ-Uf6" customClass="WorkoutTableViewCell" customModule="Heartful" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="28" width="375" height="72"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OBG-bJ-Uf6" id="xue-Yn-aH2">
-                                    <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="341" height="71.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="nMc-KW-kNJ">
-                                            <rect key="frame" x="16" y="5" width="33.5" height="20.5"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image=" workouts" translatesAutoresizingMaskIntoConstraints="NO" id="2IS-ym-Gcl">
+                                            <rect key="frame" x="16" y="11" width="50" height="50"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YNd-cW-VLo">
+                                            <rect key="frame" x="74" y="11" width="267" height="36"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Detail" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="pub-uz-kb1">
-                                            <rect key="frame" x="16" y="25.5" width="33" height="14.5"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                            <nil key="textColor"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="din-5G-ytS">
+                                            <rect key="frame" x="74" y="43" width="259" height="18"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="icon" destination="2IS-ym-Gcl" id="dQU-B0-WXH"/>
+                                    <outlet property="subtitle" destination="din-5G-ytS" id="RRm-9m-Ut5"/>
+                                    <outlet property="title" destination="YNd-cW-VLo" id="Bi1-DN-LeB"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -86,13 +94,16 @@
                             <outlet property="delegate" destination="Mns-92-5IC" id="aWb-N2-CWe"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="HRQ-yT-Vgu"/>
+                    <navigationItem key="navigationItem" title="Workouts" id="MmK-jh-bIx"/>
+                    <connections>
+                        <segue destination="fTa-63-ajV" kind="modal" identifier="loading" modalPresentationStyle="pageSheet" modalTransitionStyle="partialCurl" id="eP3-je-DKp"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lyn-zk-CDw" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1018" y="102"/>
+            <point key="canvasLocation" x="1951.5" y="101.5"/>
         </scene>
-        <!--Dashboard Table View Controller-->
+        <!--Results-->
         <scene sceneID="dLI-jH-Bv6">
             <objects>
                 <tableViewController id="uou-ej-wP3" customClass="DashboardTableViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
@@ -103,23 +114,16 @@
                         <sections>
                             <tableViewSection id="M1d-zI-Hyl">
                                 <cells>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="355" id="qdZ-ZS-qsT">
-                                        <rect key="frame" x="0.0" y="0.0" width="375" height="355"/>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="330" id="qdZ-ZS-qsT">
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="330"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="qdZ-ZS-qsT" id="ph9-QV-UNt">
-                                            <rect key="frame" x="0.0" y="0.0" width="375" height="354.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="329.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Pie Chart" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rl7-EJ-ZoI">
-                                                    <rect key="frame" x="16" y="11" width="84" height="29"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
-                                                    <color key="textColor" red="0.01176470588" green="0.62352941179999999" blue="0.8862745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
                                                 <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ypa-tS-ccq" customClass="ORKPieChartView">
-                                                    <rect key="frame" x="16" y="48" width="343" height="265"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <rect key="frame" x="15.723669310824334" y="15.035389944785948" width="343.00000000000091" height="301.99999999999994"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 </view>
                                             </subviews>
@@ -133,22 +137,22 @@
                             <outlet property="delegate" destination="uou-ej-wP3" id="f3a-LV-Mfu"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="bgm-Ph-myB"/>
+                    <navigationItem key="navigationItem" title="Results" id="bgm-Ph-myB"/>
                     <connections>
                         <outlet property="pieChart" destination="ypa-tS-ccq" id="qh8-nr-d5B"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="F9o-T7-09j" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1455" y="96"/>
+            <point key="canvasLocation" x="3403.5" y="101.5"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="m1I-aM-r8Q">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="cKp-2w-FCF" sceneMemberID="viewController">
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="F45-Y3-gcw">
-                        <rect key="frame" x="0.0" y="20" width="375" height="44"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" largeTitles="YES" id="F45-Y3-gcw">
+                        <rect key="frame" x="0.0" y="20" width="375" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
@@ -158,7 +162,47 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qbl-S6-rbK" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="67" y="102"/>
+            <point key="canvasLocation" x="155" y="102"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="ijg-3A-PkG">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Blb-m1-sUM" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" largeTitles="YES" id="OMG-fV-BP3">
+                        <rect key="frame" x="0.0" y="20" width="375" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Mns-92-5IC" kind="relationship" relationship="rootViewController" id="g5u-yR-aqh"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="UUa-cD-1og" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1364.5" y="101.5"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="ERk-Ae-xdW">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="fTa-63-ajV" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="lTU-6Z-LsX"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" largeTitles="YES" id="wUR-rP-OSG">
+                        <rect key="frame" x="0.0" y="20" width="375" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="uou-ej-wP3" kind="relationship" relationship="rootViewController" id="y3x-CV-518"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="v3r-ob-W45" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2738" y="102"/>
         </scene>
     </scenes>
+    <resources>
+        <image name=" workouts" width="50" height="50"/>
+    </resources>
 </document>

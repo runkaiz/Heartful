@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import HealthKit
 
 class WorkoutTableViewController: UITableViewController {
     
@@ -14,8 +15,14 @@ class WorkoutTableViewController: UITableViewController {
         super.viewDidLoad()
         
     }
-
-    // MARK: - Table view data source
+    
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        let startDate = globalVariable.startDates[indexPath.row]
+        let endDate = globalVariable.endDates[indexPath.row]
+        
+        fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row)
+    }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
         // #warning Incomplete implementation, return the number of sections
@@ -23,21 +30,18 @@ class WorkoutTableViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        // #warning Incomplete implementation, return the number of rows
-        //return 3
         
-        //Uncomment the next line and comment line 27 when starting real device testing
         return globalVariable.workoutCount
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "workoutCell", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "workoutCell", for: indexPath) as! WorkoutTableViewCell
 
         // Configure the cell...
         
-        cell.textLabel?.text = globalVariable.workoutName[indexPath.row]
+        cell.title.text = globalVariable.workoutName[indexPath.row]
         
-        cell.detailTextLabel?.text = globalVariable.startDates[indexPath.row]
+        cell.subtitle.text = globalVariable.startDates[indexPath.row]
         
         return cell
     }
@@ -51,12 +55,12 @@ class WorkoutTableViewController: UITableViewController {
     */
     
     func tableView(tableView: UITableView, canEditRowAtIndexPath indexPath: NSIndexPath) -> Bool {
-        // 要显示自定义的action,cell必须处于编辑状态
+        
         return true
     }
     
     func tableView(tableView: UITableView, commitEditingStyle editingStyle: UITableViewCell.EditingStyle, forRowAtIndexPath indexPath: NSIndexPath) {
-        // 同时你也需要实现本方法,否则自定义action是不会显示的,啦啦啦
+       
     }
     
     override func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
@@ -76,7 +80,7 @@ class WorkoutTableViewController: UITableViewController {
 //    简书著作权归作者所有，任何形式的转载都请联系作者获得授权并注明出处。
     
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 80
+        return 72
     }
     
     // Override to support editing the table view.
@@ -103,4 +107,112 @@ class WorkoutTableViewController: UITableViewController {
         return true
     }
     */
+    
+    public func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int) {
+        
+        let formatter = DateFormatter()
+        // initially set the format based on your datepicker date / server String
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        let beginning = formatter.date(from: startDate)
+        
+        let ending = formatter.date(from: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: beginning, end: ending)
+        
+        let heartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!
+        
+        let query = HKSampleQuery.init(sampleType: heartRate, predicate: predicate, limit: 0, sortDescriptors: []) { (query, samples, error) in
+            guard let samples = samples as? [HKQuantitySample] else {
+                fatalError("An error occured fetching data. In your app, try to handle this error gracefully. The error was: \(String(describing: error?.localizedDescription))");
+            }
+            for sample in samples {
+                let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
+                
+                globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
+                
+            }
+            
+            let date = formatter.date(from: globalVariable.endDates[row])
+            self.fetchRestingHeartRateData(date: date!)
+            
+        }
+        
+        HealthKitManager.healthStore.execute(query)
+        //print("Data successfully fetched")
+    }
+    
+    public func calcTimesOfStable() {
+        
+        let totalCount = globalVariable.bpmDuringWorkout.count - 1
+        
+        //print("Total Count: \(totalCount)")
+        
+        let bpmDuringWorkout = globalVariable.bpmDuringWorkout
+        
+        var counter = 0
+        
+        let leastTarget = HeartRateStabilityCalculator.getLeastTarget()
+        
+        let mostTarget = HeartRateStabilityCalculator.getMostTarget()
+        
+        //print(leastTarget)
+        //print(mostTarget)
+        
+        while counter <= totalCount {
+            
+            if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
+                globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
+                counter = counter + 1
+                //print(counter)
+            }
+                
+            else if bpmDuringWorkout[counter] > 100 && bpmDuringWorkout[counter] >= Int(mostTarget) && bpmDuringWorkout[counter] <= Int(leastTarget) {
+                globalVariable.outOfZone = globalVariable.outOfZone + 1
+                counter = counter + 1
+                //print(counter)
+            }
+                
+            else {
+                globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
+                counter = counter + 1
+                //print(counter)
+            }
+        }
+        
+        self.performSegue(withIdentifier: "loading", sender: self)
+    }
+    
+    public func fetchRestingHeartRateData(date: Date) {
+        //print("Fetching resting heart rate data")
+        
+        let endDate = date
+        
+        let calendar = NSCalendar.current
+        
+        let startDate = calendar.date(byAdding: .day, value: -1, to: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: startDate, end: endDate)
+        
+        let restingHeartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.restingHeartRate)!
+        
+        let query = HKStatisticsQuery.init(quantityType: restingHeartRate, quantitySamplePredicate: predicate, options: []) { (query, samples, error) in
+            
+            if let quantity = samples?.sumQuantity() {
+                let unit = HKUnit.joule()
+                globalVariable.restingHeartRate = quantity.doubleValue(for: unit)
+                //print(globalVariable.restingHeartRate)
+            }
+            
+            self.calcTimesOfStable()
+            globalVariable.bpmDuringWorkout = []
+            globalVariable.outOfZone = 0
+            globalVariable.numberOfRestingHeartRate = 0
+            globalVariable.stableHeartRate = 0
+            
+        }
+        
+        HealthKitManager.healthStore.execute(query);
+        //print("Data successfully fetched")
+    }
 }

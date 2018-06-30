@@ -15,8 +15,6 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        HealthKitManager().requestAge()
-        
         //print(hourStepper.value)
         
         if HKHealthStore.isHealthDataAvailable() {
@@ -31,14 +29,13 @@ class ViewController: UIViewController {
                                                name: NSNotification.Name(rawValue: "HeartRateDataAvailable"),
                                                object: nil)
         
-    }
-    
-    @IBAction func CalcWorkoutPressed(_ sender: Any) {
+        
+        HealthKitManager().requestAge()
         
     }
     
     @IBAction func calc(_ sender: Any) {
-        HeartRateStabilityCalculator.CalcWorkout()
+        HealthKitManager.fetchWorkoutData()
         
     }
     

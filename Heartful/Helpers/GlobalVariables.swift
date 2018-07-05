@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import CloudKit
 
 open class globalVariable {
     
@@ -25,4 +26,8 @@ open class globalVariable {
     public static var workoutCount = Int()
     public static var workoutName = [String]()
     public static var numberOfDanger = Int()
+    public static var workoutHeartRateToSave = [Int]()
+    public static var fetchedSavedWorkoutNames: [CKRecord] = []
+    public static var fetchedSavedWorkoutIDs = [CKRecord.ID]()
+    public static var row = Int()
 }

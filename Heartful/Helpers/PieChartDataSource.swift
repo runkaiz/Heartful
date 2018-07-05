@@ -29,6 +29,7 @@ class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     // MARK: ORKPieChartViewDataSource
     
     func numberOfSegments(in pieChartView: ORKPieChartView ) -> Int {
+        
         return segments.count
     }
     

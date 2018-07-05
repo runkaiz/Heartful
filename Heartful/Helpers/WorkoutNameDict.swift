@@ -57,6 +57,21 @@ open class workoutNameDictionary {
             
             globalVariable.workoutName.append("Basketball")
         }
+        
+        if input == HKWorkoutActivityType.other.rawValue {
+            
+            globalVariable.workoutName.append("Other")
+        }
+        
+        if input == HKWorkoutActivityType.hiking.rawValue {
+            
+            globalVariable.workoutName.append("Hiking")
+        }
+        
+        if input == HKWorkoutActivityType.cycling.rawValue {
+            
+            globalVariable.workoutName.append("Cycling")
+        }
     }
     
 }

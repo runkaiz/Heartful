@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B2026C5520E8E8F5004C9140 /* RingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2026C5420E8E8F5004C9140 /* RingViewController.swift */; };
 		B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */; };
 		B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */; };
 		B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28B20C8699E00F3CB7C /* AppDelegate.swift */; };
@@ -15,14 +16,20 @@
 		B231A29620C869A000F3CB7C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B231A29420C869A000F3CB7C /* LaunchScreen.storyboard */; };
 		B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B231A29F20C869F200F3CB7C /* HealthKit.framework */; };
 		B231A2A220C86A2D00F3CB7C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B231A2A120C86A2D00F3CB7C /* Main.storyboard */; };
-		B27404BA20D08C4600A77C83 /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B27404B920D08C4600A77C83 /* ResearchKit.framework */; };
+		B23ADA3120EA5AE5007F080A /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B23ADA3020EA5AE5007F080A /* CloudKit.framework */; };
 		B292567B20C887920032A26B /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567A20C887920032A26B /* HealthKitManager.swift */; };
 		B292567D20C887950032A26B /* UnitConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567C20C887940032A26B /* UnitConverter.swift */; };
 		B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */; };
 		B295082220E2369B005A809B /* WorkoutNameDict.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082120E2369B005A809B /* WorkoutNameDict.swift */; };
 		B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */; };
+		B2965D9120E90BEA001959BC /* SCLAlertView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2965D9020E90BEA001959BC /* SCLAlertView.framework */; };
+		B2965D9320E90BF2001959BC /* Spring.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2965D9220E90BF2001959BC /* Spring.framework */; };
 		B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */; };
 		B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* PieChartDataSource.swift */; };
+		B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */; };
+		B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44E620ECFC0E009437A7 /* EditViewController.swift */; };
+		B2C4E0E920E88F9C001E5F3B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0E820E88F9C001E5F3B /* Settings.bundle */; };
+		B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */; };
 		B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */; };
 		BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */; };
 /* End PBXBuildFile section */
@@ -43,9 +50,8 @@
 /* Begin PBXFileReference section */
 		3AE9EEAAFC2199654891F55A /* Pods-Heartful.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.debug.xcconfig"; sourceTree = "<group>"; };
 		AF218387F013056319075DA7 /* Pods-Heartful.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.release.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.release.xcconfig"; sourceTree = "<group>"; };
+		B2026C5420E8E8F5004C9140 /* RingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RingViewController.swift; sourceTree = "<group>"; };
 		B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewController.swift; sourceTree = "<group>"; };
-		B2229BB220E7401500EE5E0C /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		B2229BB420E7401A00EE5E0C /* Ambience.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Ambience.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B231A28820C8699E00F3CB7C /* Heartful.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartful.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B231A28B20C8699E00F3CB7C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -56,16 +62,25 @@
 		B231A29D20C869EB00F3CB7C /* Heartful.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Heartful.entitlements; sourceTree = "<group>"; };
 		B231A29F20C869F200F3CB7C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		B231A2A120C86A2D00F3CB7C /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
-		B27404B920D08C4600A77C83 /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B23ADA3020EA5AE5007F080A /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		B292567A20C887920032A26B /* HealthKitManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		B292567C20C887940032A26B /* UnitConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConverter.swift; sourceTree = "<group>"; };
 		B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateStabilityCalculator.swift; sourceTree = "<group>"; };
 		B295082120E2369B005A809B /* WorkoutNameDict.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutNameDict.swift; sourceTree = "<group>"; };
 		B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewCell.swift; sourceTree = "<group>"; };
+		B2965D8E20E90BEA001959BC /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2965D9020E90BEA001959BC /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2965D9220E90BF2001959BC /* Spring.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Spring.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardTableViewController.swift; sourceTree = "<group>"; };
 		B29D607820CCA31F00788D9B /* PieChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PieChartDataSource.swift; sourceTree = "<group>"; };
-		B2A4E04F20CDF152008FF721 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS5.0.sdk/System/Library/Frameworks/HealthKit.framework; sourceTree = DEVELOPER_DIR; };
-		B2EF6D5820C8BDFC007CF26A /* Charts.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Charts.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTableViewController.swift; sourceTree = "<group>"; };
+		B2BA44E620ECFC0E009437A7 /* EditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditViewController.swift; sourceTree = "<group>"; };
+		B2C4E0E820E88F9C001E5F3B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		B2C4E0ED20E8965E001E5F3B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B2C4E0EF20E8977E001E5F3B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		B2C4E0F020E8977F001E5F3B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B2C4E0F620E8982C001E5F3B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		B2C4E0F720E8982D001E5F3B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariables.swift; sourceTree = "<group>"; };
 		CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Heartful.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -76,8 +91,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2965D9320E90BF2001959BC /* Spring.framework in Frameworks */,
+				B2965D9120E90BEA001959BC /* SCLAlertView.framework in Frameworks */,
 				B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */,
-				B27404BA20D08C4600A77C83 /* ResearchKit.framework in Frameworks */,
+				B23ADA3120EA5AE5007F080A /* CloudKit.framework in Frameworks */,
 				B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */,
 				BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */,
 			);
@@ -89,6 +106,7 @@
 		B231A27F20C8699E00F3CB7C = {
 			isa = PBXGroup;
 			children = (
+				B2C4E0E820E88F9C001E5F3B /* Settings.bundle */,
 				B231A28A20C8699E00F3CB7C /* Heartful */,
 				B231A28920C8699E00F3CB7C /* Products */,
 				B231A29E20C869F200F3CB7C /* Frameworks */,
@@ -115,6 +133,7 @@
 				B231A2A120C86A2D00F3CB7C /* Main.storyboard */,
 				B231A29420C869A000F3CB7C /* LaunchScreen.storyboard */,
 				B231A29720C869A000F3CB7C /* Info.plist */,
+				B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */,
 			);
 			path = Heartful;
 			sourceTree = "<group>";
@@ -122,13 +141,12 @@
 		B231A29E20C869F200F3CB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B23ADA3020EA5AE5007F080A /* CloudKit.framework */,
+				B2965D9220E90BF2001959BC /* Spring.framework */,
+				B2965D8E20E90BEA001959BC /* ResearchKit.framework */,
+				B2965D9020E90BEA001959BC /* SCLAlertView.framework */,
 				B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */,
-				B2229BB420E7401A00EE5E0C /* Ambience.framework */,
-				B2229BB220E7401500EE5E0C /* MKRingProgressView.framework */,
-				B27404B920D08C4600A77C83 /* ResearchKit.framework */,
-				B2A4E04F20CDF152008FF721 /* HealthKit.framework */,
 				B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */,
-				B2EF6D5820C8BDFC007CF26A /* Charts.framework */,
 				B231A29F20C869F200F3CB7C /* HealthKit.framework */,
 				CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */,
 			);
@@ -154,7 +172,10 @@
 			children = (
 				B231A28D20C8699E00F3CB7C /* ViewController.swift */,
 				B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */,
+				B2026C5420E8E8F5004C9140 /* RingViewController.swift */,
 				B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */,
+				B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */,
+				B2BA44E620ECFC0E009437A7 /* EditViewController.swift */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -210,6 +231,9 @@
 							com.apple.Push = {
 								enabled = 1;
 							};
+							com.apple.iCloud = {
+								enabled = 1;
+							};
 						};
 					};
 				};
@@ -221,6 +245,8 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				es,
 			);
 			mainGroup = B231A27F20C8699E00F3CB7C;
 			productRefGroup = B231A28920C8699E00F3CB7C /* Products */;
@@ -237,9 +263,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2C4E0E920E88F9C001E5F3B /* Settings.bundle in Resources */,
 				B231A2A220C86A2D00F3CB7C /* Main.storyboard in Resources */,
 				B231A29620C869A000F3CB7C /* LaunchScreen.storyboard in Resources */,
 				B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */,
+				B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,13 +281,27 @@
 			);
 			inputPaths = (
 				"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/BEMSimpleLineGraph/BEMSimpleLineGraph.framework",
+				"${BUILT_PRODUCTS_DIR}/FontAwesomeKit/FontAwesomeKit.framework",
+				"${BUILT_PRODUCTS_DIR}/JBChartView/JBChartView.framework",
 				"${BUILT_PRODUCTS_DIR}/MKRingProgressView/MKRingProgressView.framework",
 				"${BUILT_PRODUCTS_DIR}/ResearchKit/ResearchKit.framework",
+				"${BUILT_PRODUCTS_DIR}/SCLAlertView/SCLAlertView.framework",
+				"${BUILT_PRODUCTS_DIR}/SVProgressHUD/SVProgressHUD.framework",
+				"${BUILT_PRODUCTS_DIR}/Spring/Spring.framework",
+				"${BUILT_PRODUCTS_DIR}/lottie-ios/Lottie.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BEMSimpleLineGraph.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FontAwesomeKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JBChartView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MKRingProgressView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ResearchKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SCLAlertView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SVProgressHUD.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Spring.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Lottie.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -293,10 +335,13 @@
 			files = (
 				B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */,
 				B292567D20C887950032A26B /* UnitConverter.swift in Sources */,
+				B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */,
 				B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */,
 				B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */,
 				B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */,
+				B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */,
 				B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */,
+				B2026C5520E8E8F5004C9140 /* RingViewController.swift in Sources */,
 				B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */,
 				B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */,
 				B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */,
@@ -312,8 +357,20 @@
 			isa = PBXVariantGroup;
 			children = (
 				B231A29520C869A000F3CB7C /* Base */,
+				B2C4E0EF20E8977E001E5F3B /* zh-Hans */,
+				B2C4E0F620E8982C001E5F3B /* es */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B2C4E0ED20E8965E001E5F3B /* en */,
+				B2C4E0F020E8977F001E5F3B /* zh-Hans */,
+				B2C4E0F720E8982D001E5F3B /* es */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -323,6 +380,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -383,6 +441,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";

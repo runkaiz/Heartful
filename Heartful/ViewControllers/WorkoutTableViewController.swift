@@ -8,6 +8,29 @@
 
 import UIKit
 import HealthKit
+import SCLAlertView
+import CloudKit
+import AudioToolbox
+import SVProgressHUD
+
+enum WorkoutKey: String {
+    case title
+    case date
+    case information
+}
+
+extension CKRecord {
+    
+    subscript(key: WorkoutKey) -> Any? {
+        get {
+            return self[key.rawValue]
+        }
+        set {
+            self[key.rawValue] = newValue as? CKRecordValue
+        }
+    }
+    
+}
 
 class WorkoutTableViewController: UITableViewController {
     
@@ -16,22 +39,34 @@ class WorkoutTableViewController: UITableViewController {
         
     }
     
+    @IBAction func saved(_ sender: Any) {
+        
+        fetchWorkouts()
+    }
+    
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         let startDate = globalVariable.startDates[indexPath.row]
         let endDate = globalVariable.endDates[indexPath.row]
         
-        fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row)
+        SVProgressHUD.show()
+        DispatchQueue.global(qos: .default).async(execute: {
+            // time-consuming task
+            self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row)
+            DispatchQueue.main.async(execute: {
+                SVProgressHUD.dismiss()
+            })
+        })
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
-        // #warning Incomplete implementation, return the number of sections
+        
         return 1
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         
-        return globalVariable.workoutCount
+        return globalVariable.workoutName.count
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -43,16 +78,10 @@ class WorkoutTableViewController: UITableViewController {
         
         cell.subtitle.text = globalVariable.startDates[indexPath.row]
         
+        cell.imageView?.image = UIImage(named: globalVariable.workoutName[indexPath.row])
+        
         return cell
     }
-    
-    /*
-    // Override to support conditional editing of the table view.
-    override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-        // Return false if you do not want the specified item to be editable.
-        return true
-    }
-    */
     
     func tableView(tableView: UITableView, canEditRowAtIndexPath indexPath: NSIndexPath) -> Bool {
         
@@ -65,8 +94,29 @@ class WorkoutTableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
         
+        let startDate = globalVariable.startDates[indexPath.row]
+        let endDate = globalVariable.endDates[indexPath.row]
+        
+        
         let save = UITableViewRowAction(style: .normal, title: "Save") { action, index in
-            //print("save button tapped")
+            
+            CKContainer.default().accountStatus(completionHandler: { accountStatus, error in
+                if accountStatus == .noAccount {
+                    
+                    let noiCloudAlert = SCLAlertView()
+                    
+                    noiCloudAlert.addButton("Take me to Settings", action: {
+                        UIApplication.shared.open(URL(string:UIApplication.openSettingsURLString)!)
+                    })
+                    
+                    noiCloudAlert.showInfo("Sign in to iCloud", subTitle: "Sign in to your iCloud account to write records. On the Home screen, launch Settings, tap iCloud, and enter your Apple ID. Turn iCloud Drive on. If you don't have an iCloud account, tap Create a new Apple ID.")
+                    
+                    
+                } else {
+                    // Insert your just-in-time schema code here
+                    self.fetchHeartWorkoutRateDataToSave(startDate: startDate, endDate: endDate, row: indexPath.row)
+                }
+            })
         }
         
         save.backgroundColor = UIColor.green
@@ -83,32 +133,9 @@ class WorkoutTableViewController: UITableViewController {
         return 72
     }
     
-    // Override to support editing the table view.
-//    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-//        if editingStyle == .delete {
-//            // Delete the row from the data source
-//            tableView.deleteRows(at: [indexPath], with: .fade)
-//        } else if editingStyle == .insert {
-//            // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-//        }
-//    }
-
-    /*
-    // Override to support rearranging the table view.
-    override func tableView(_ tableView: UITableView, moveRowAt fromIndexPath: IndexPath, to: IndexPath) {
-
-    }
-    */
-
-    /*
-    // Override to support conditional rearranging of the table view.
-    override func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-        // Return false if you do not want the item to be re-orderable.
-        return true
-    }
-    */
-    
-    public func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int) {
+    func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int) {
+        
+        globalVariable.bpmDuringWorkout = []
         
         let formatter = DateFormatter()
         // initially set the format based on your datepicker date / server String
@@ -135,6 +162,59 @@ class WorkoutTableViewController: UITableViewController {
             
             let date = formatter.date(from: globalVariable.endDates[row])
             self.fetchRestingHeartRateData(date: date!)
+        }
+        
+        HealthKitManager.healthStore.execute(query)
+        //print("Data successfully fetched")
+    }
+    
+    func fetchHeartWorkoutRateDataToSave(startDate: String, endDate: String, row: Int) {
+        
+        let formatter = DateFormatter()
+        // initially set the format based on your datepicker date / server String
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        
+        let beginning = formatter.date(from: startDate)
+        
+        let ending = formatter.date(from: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: beginning, end: ending)
+        
+        let heartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!
+        
+        let query = HKSampleQuery.init(sampleType: heartRate, predicate: predicate, limit: 0, sortDescriptors: []) { (query, samples, error) in
+            guard let samples = samples as? [HKQuantitySample] else {
+                fatalError("An error occured fetching data. In your app, try to handle this error gracefully. The error was: \(String(describing: error?.localizedDescription))");
+            }
+            for sample in samples {
+                let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
+                
+                globalVariable.workoutHeartRateToSave.append(Int(bpmDuringWorkout))
+            }
+            
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+            let date = dateFormatter.date(from: startDate)!
+            
+            let container = CKContainer.default()
+            let record = CKRecord(recordType: "Workout")
+            record[.title] = globalVariable.workoutName[row]
+            record[.date] = date
+            record[.information] = globalVariable.workoutHeartRateToSave
+            
+            container.privateCloudDatabase.save(record) {[unowned self] _, error in
+                DispatchQueue.main.async {
+                    
+                    if let error = error {
+                        
+                        _ = SCLAlertView().showError("CloudKit error", subTitle: error.localizedDescription)
+                        
+                        
+                    } else {
+                        _ = SCLAlertView().showSuccess("Saved", subTitle: "Operation Successful")
+                    }
+                }
+            }
             
         }
         
@@ -142,7 +222,8 @@ class WorkoutTableViewController: UITableViewController {
         //print("Data successfully fetched")
     }
     
-    public func calcTimesOfStable() {
+    
+    func calcTimesOfStable() {
         
         let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
@@ -156,7 +237,6 @@ class WorkoutTableViewController: UITableViewController {
         
         let dangerZone = HeartRateStabilityCalculator.getDangerZone()
         
-        //print(totalCount)
         if totalCount != -1 {
             
             for i in 0...totalCount {
@@ -185,12 +265,15 @@ class WorkoutTableViewController: UITableViewController {
                     
                 }
             }
+        } else {
+            globalVariable.noRecentWorkoutHeartRate = true
         }
+        
         
         self.performSegue(withIdentifier: "loading", sender: self)
     }
     
-    public func fetchRestingHeartRateData(date: Date) {
+    func fetchRestingHeartRateData(date: Date) {
         //print("Fetching resting heart rate data")
         
         let endDate = date
@@ -211,16 +294,47 @@ class WorkoutTableViewController: UITableViewController {
                 //print(globalVariable.restingHeartRate)
             }
             
-            self.calcTimesOfStable()
-            globalVariable.bpmDuringWorkout = []
             globalVariable.outOfZone = 0
             globalVariable.numberOfRestingHeartRate = 0
             globalVariable.stableHeartRate = 0
             globalVariable.numberOfDanger = 0
+            globalVariable.noRecentWorkoutHeartRate = false
             
+            self.calcTimesOfStable()
         }
         
         HealthKitManager.healthStore.execute(query);
         //print("Data successfully fetched")
+    }
+    
+    private func fetchWorkouts() {
+        // Fetch the record from the database
+        
+        _ = SCLAlertView().showWait("Reading...", subTitle: "Retrieving your data...", closeButtonTitle: "Dismiss", timeout: SCLAlertView.SCLTimeoutConfiguration.init(timeoutValue: 1, timeoutAction: {
+            //print("I am gone!")
+        }))
+        
+        globalVariable.fetchedSavedWorkoutNames = []
+        globalVariable.fetchedSavedWorkoutIDs = []
+        let predicate = NSPredicate(value: true)
+        let query = CKQuery(recordType: "Workout", predicate: predicate)
+        let operation = CKQueryOperation(query: query)
+        
+        var workoutRecords: [CKRecord] = []
+        
+        operation.recordFetchedBlock = { record in
+
+            workoutRecords.append(record)
+            globalVariable.fetchedSavedWorkoutIDs.append(record.recordID)
+        }
+        
+        operation.queryCompletionBlock = { cursor, error in
+            
+            //print(workoutRecords)
+            globalVariable.fetchedSavedWorkoutNames = workoutRecords
+            self.performSegue(withIdentifier: "saved", sender: self)
+        }
+        
+        CKContainer.default().privateCloudDatabase.add(operation)
     }
 }

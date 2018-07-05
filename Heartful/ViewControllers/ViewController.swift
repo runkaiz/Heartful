@@ -9,6 +9,8 @@
 import UIKit
 import HealthKit
 import ResearchKit
+import SCLAlertView
+import AudioToolbox
 
 class ViewController: UIViewController {
 
@@ -46,6 +48,25 @@ class ViewController: UIViewController {
         
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        let alertAppearance = SCLAlertView.SCLAppearance(
+        
+            showCloseButton: false
+        )
+        
+        let alert = SCLAlertView(appearance: alertAppearance)
+        
+        alert.addButton("Dismiss") {
+            //print("User dismissed!")
+        }
+        
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        
+        alert.showWarning("Alert!", subTitle: "This is an app in development, if you have any concern of its functionalities, please contact the developer.")
+    }
+    
     @objc func updateGraph(notification: Notification) {
         print(notification.object!)
     }
@@ -72,6 +93,8 @@ class ViewController: UIViewController {
                     globalVariable.startDates.append(startDate)
                     
                     let input = workout.workoutActivityType.rawValue
+                    
+                    print(input)
                     
                     workoutNameDictionary.id2Type(input: input)
                     //print(HKWorkoutActivityType.archery.rawValue)

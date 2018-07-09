@@ -12,6 +12,7 @@ import SCLAlertView
 import CloudKit
 import AudioToolbox
 import SVProgressHUD
+import TableViewReloadAnimation
 
 enum WorkoutKey: String {
     case title
@@ -37,11 +38,29 @@ class WorkoutTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        globalVariable.workoutCount2Display = Int()
+        globalVariable.startDate2Display = [String]()
+        tableView.tableFooterView = UIView(frame: CGRect.zero)
+        self.tableView.separatorColor = UIColor.clear
     }
     
     @IBAction func saved(_ sender: Any) {
         
         fetchWorkouts()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        
+        globalVariable.workoutCount2Display = globalVariable.workoutCount
+        globalVariable.startDate2Display = globalVariable.startDates
+        
+        tableView.reloadData(
+            with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
+                          constantDelay: 0))
+    }
+    
+    override func tableView(_ tableView: UITableView, shouldHighlightRowAt indexPath: IndexPath) -> Bool {
+        return false
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -66,7 +85,7 @@ class WorkoutTableViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         
-        return globalVariable.workoutName.count
+        return globalVariable.workoutCount2Display
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -76,9 +95,9 @@ class WorkoutTableViewController: UITableViewController {
         
         cell.title.text = globalVariable.workoutName[indexPath.row]
         
-        cell.subtitle.text = globalVariable.startDates[indexPath.row]
+        cell.subtitle.text = globalVariable.startDate2Display[indexPath.row]
         
-        cell.imageView?.image = UIImage(named: globalVariable.workoutName[indexPath.row])
+        cell.icon.image = UIImage(named: globalVariable.workoutName[indexPath.row])
         
         return cell
     }
@@ -124,13 +143,8 @@ class WorkoutTableViewController: UITableViewController {
         return [save]
     }
     
-//    作者：芮星晨
-//    链接：https://www.jianshu.com/p/87f269cfc598
-//    來源：简书
-//    简书著作权归作者所有，任何形式的转载都请联系作者获得授权并注明出处。
-    
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 72
+        return 150
     }
     
     func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int) {
@@ -157,7 +171,20 @@ class WorkoutTableViewController: UITableViewController {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
                 
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
+            }
+            
+            globalVariable.bpmDuringWorkoutShorten = []
+            let numberOfShorten = Int(globalVariable.bpmDuringWorkout.count / 15)
+            var count = 0
+            var counter = 0
+            
+            for i in count...14 {
                 
+                
+                globalVariable.bpmDuringWorkoutShorten.append(Double(globalVariable.bpmDuringWorkout[counter]))
+                
+                counter = counter + numberOfShorten
+                count = count + 1
             }
             
             let date = formatter.date(from: globalVariable.endDates[row])
@@ -196,7 +223,7 @@ class WorkoutTableViewController: UITableViewController {
             dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
             let date = dateFormatter.date(from: startDate)!
             
-            let container = CKContainer.default()
+            let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
             let record = CKRecord(recordType: "Workout")
             record[.title] = globalVariable.workoutName[row]
             record[.date] = date
@@ -223,7 +250,7 @@ class WorkoutTableViewController: UITableViewController {
     }
     
     
-    func calcTimesOfStable() {
+    private func calcTimesOfStable() {
         
         let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
@@ -269,11 +296,12 @@ class WorkoutTableViewController: UITableViewController {
             globalVariable.noRecentWorkoutHeartRate = true
         }
         
-        
-        self.performSegue(withIdentifier: "loading", sender: self)
+        DispatchQueue.main.async {
+            self.performSegue(withIdentifier: "loading", sender: self)
+        }
     }
     
-    func fetchRestingHeartRateData(date: Date) {
+    private func fetchRestingHeartRateData(date: Date) {
         //print("Fetching resting heart rate data")
         
         let endDate = date
@@ -310,31 +338,36 @@ class WorkoutTableViewController: UITableViewController {
     private func fetchWorkouts() {
         // Fetch the record from the database
         
-        _ = SCLAlertView().showWait("Reading...", subTitle: "Retrieving your data...", closeButtonTitle: "Dismiss", timeout: SCLAlertView.SCLTimeoutConfiguration.init(timeoutValue: 1, timeoutAction: {
-            //print("I am gone!")
-        }))
-        
-        globalVariable.fetchedSavedWorkoutNames = []
-        globalVariable.fetchedSavedWorkoutIDs = []
-        let predicate = NSPredicate(value: true)
-        let query = CKQuery(recordType: "Workout", predicate: predicate)
-        let operation = CKQueryOperation(query: query)
-        
-        var workoutRecords: [CKRecord] = []
-        
-        operation.recordFetchedBlock = { record in
-
-            workoutRecords.append(record)
-            globalVariable.fetchedSavedWorkoutIDs.append(record.recordID)
-        }
-        
-        operation.queryCompletionBlock = { cursor, error in
+        SVProgressHUD.show()
+        DispatchQueue.global(qos: .default).async(execute: {
+            // time-consuming task
             
-            //print(workoutRecords)
-            globalVariable.fetchedSavedWorkoutNames = workoutRecords
-            self.performSegue(withIdentifier: "saved", sender: self)
-        }
-        
-        CKContainer.default().privateCloudDatabase.add(operation)
+            globalVariable.fetchedSavedWorkoutNames = []
+            globalVariable.fetchedSavedWorkoutIDs = []
+            let predicate = NSPredicate(value: true)
+            let query = CKQuery(recordType: "Workout", predicate: predicate)
+            let operation = CKQueryOperation(query: query)
+            
+            var workoutRecords: [CKRecord] = []
+            
+            operation.recordFetchedBlock = { record in
+                
+                workoutRecords.append(record)
+                globalVariable.fetchedSavedWorkoutIDs.append(record.recordID)
+            }
+            
+            operation.queryCompletionBlock = { cursor, error in
+                
+                //print(workoutRecords)
+                globalVariable.fetchedSavedWorkoutNames = workoutRecords
+                
+                DispatchQueue.main.async {
+                    self.performSegue(withIdentifier: "saved", sender: self)
+                    SVProgressHUD.dismiss()
+                }
+            }
+            
+            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+        })
     }
 }

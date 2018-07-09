@@ -7,9 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B2026C5520E8E8F5004C9140 /* RingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2026C5420E8E8F5004C9140 /* RingViewController.swift */; };
 		B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */; };
-		B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */; };
 		B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28B20C8699E00F3CB7C /* AppDelegate.swift */; };
 		B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28D20C8699E00F3CB7C /* ViewController.swift */; };
 		B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B231A29220C869A000F3CB7C /* Assets.xcassets */; };
@@ -17,19 +15,33 @@
 		B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B231A29F20C869F200F3CB7C /* HealthKit.framework */; };
 		B231A2A220C86A2D00F3CB7C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B231A2A120C86A2D00F3CB7C /* Main.storyboard */; };
 		B23ADA3120EA5AE5007F080A /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B23ADA3020EA5AE5007F080A /* CloudKit.framework */; };
+		B276572120F32F0F001033BE /* FirebaseAuth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572020F32F0F001033BE /* FirebaseAuth.framework */; };
+		B276572320F32F0F001033BE /* FirebaseCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572220F32F0F001033BE /* FirebaseCore.framework */; };
+		B276572520F32F0F001033BE /* FirebaseMessaging.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572420F32F0F001033BE /* FirebaseMessaging.framework */; };
+		B276572720F32F0F001033BE /* FirebaseUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572620F32F0F001033BE /* FirebaseUI.framework */; };
+		B276572920F32F0F001033BE /* GoogleToolboxForMac.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572820F32F0F001033BE /* GoogleToolboxForMac.framework */; };
+		B276572B20F32F0F001033BE /* GTMSessionFetcher.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572A20F32F0F001033BE /* GTMSessionFetcher.framework */; };
+		B276572D20F32F0F001033BE /* MKRingProgressView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572C20F32F0F001033BE /* MKRingProgressView.framework */; };
+		B276572F20F32F0F001033BE /* nanopb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276572E20F32F0F001033BE /* nanopb.framework */; };
+		B276573120F32F0F001033BE /* Protobuf.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276573020F32F0F001033BE /* Protobuf.framework */; };
+		B276573320F32F0F001033BE /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276573220F32F0F001033BE /* ResearchKit.framework */; };
+		B276573520F32F0F001033BE /* SCLAlertView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276573420F32F0F001033BE /* SCLAlertView.framework */; };
+		B276573920F32F0F001033BE /* SVProgressHUD.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B276573820F32F0F001033BE /* SVProgressHUD.framework */; };
 		B292567B20C887920032A26B /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567A20C887920032A26B /* HealthKitManager.swift */; };
 		B292567D20C887950032A26B /* UnitConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567C20C887940032A26B /* UnitConverter.swift */; };
 		B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */; };
 		B295082220E2369B005A809B /* WorkoutNameDict.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082120E2369B005A809B /* WorkoutNameDict.swift */; };
 		B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */; };
-		B2965D9120E90BEA001959BC /* SCLAlertView.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2965D9020E90BEA001959BC /* SCLAlertView.framework */; };
-		B2965D9320E90BF2001959BC /* Spring.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2965D9220E90BF2001959BC /* Spring.framework */; };
 		B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */; };
-		B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* PieChartDataSource.swift */; };
+		B29D607920CCA32000788D9B /* ChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* ChartDataSource.swift */; };
+		B2AED4DB20F2250E0094B175 /* SharedCollectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AED4DA20F2250E0094B175 /* SharedCollectionViewController.swift */; };
+		B2AF161F20F213CD002534F1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B2AF161E20F213CD002534F1 /* GoogleService-Info.plist */; };
+		B2AF162120F21AEE002534F1 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AF162020F21AEE002534F1 /* Notifications.swift */; };
 		B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */; };
 		B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44E620ECFC0E009437A7 /* EditViewController.swift */; };
 		B2C4E0E920E88F9C001E5F3B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0E820E88F9C001E5F3B /* Settings.bundle */; };
 		B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */; };
+		B2CBAD5320EF848600A7A49C /* SettingsBundleHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CBAD5220EF848600A7A49C /* SettingsBundleHelper.swift */; };
 		B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */; };
 		BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */; };
 /* End PBXBuildFile section */
@@ -50,10 +62,7 @@
 /* Begin PBXFileReference section */
 		3AE9EEAAFC2199654891F55A /* Pods-Heartful.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.debug.xcconfig"; sourceTree = "<group>"; };
 		AF218387F013056319075DA7 /* Pods-Heartful.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Heartful.release.xcconfig"; path = "Pods/Target Support Files/Pods-Heartful/Pods-Heartful.release.xcconfig"; sourceTree = "<group>"; };
-		B2026C5420E8E8F5004C9140 /* RingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RingViewController.swift; sourceTree = "<group>"; };
 		B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewController.swift; sourceTree = "<group>"; };
-		B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		B231A28820C8699E00F3CB7C /* Heartful.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartful.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B231A28B20C8699E00F3CB7C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		B231A28D20C8699E00F3CB7C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		B231A29220C869A000F3CB7C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -63,16 +72,38 @@
 		B231A29F20C869F200F3CB7C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		B231A2A120C86A2D00F3CB7C /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
 		B23ADA3020EA5AE5007F080A /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
+		B24884C320F222F800917DF3 /* FirebaseCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884C520F222F800917DF3 /* FirebaseMessaging.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseMessaging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884C720F222F800917DF3 /* GoogleToolboxForMac.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = GoogleToolboxForMac.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884C920F222F800917DF3 /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884CB20F222F800917DF3 /* nanopb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = nanopb.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884CD20F222F800917DF3 /* Protobuf.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Protobuf.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884D120F222F800917DF3 /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B24884D520F222F800917DF3 /* SVProgressHUD.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SVProgressHUD.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572020F32F0F001033BE /* FirebaseAuth.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseAuth.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572220F32F0F001033BE /* FirebaseCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572420F32F0F001033BE /* FirebaseMessaging.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseMessaging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572620F32F0F001033BE /* FirebaseUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572820F32F0F001033BE /* GoogleToolboxForMac.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = GoogleToolboxForMac.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572A20F32F0F001033BE /* GTMSessionFetcher.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = GTMSessionFetcher.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572C20F32F0F001033BE /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276572E20F32F0F001033BE /* nanopb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = nanopb.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276573020F32F0F001033BE /* Protobuf.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Protobuf.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276573220F32F0F001033BE /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276573420F32F0F001033BE /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276573620F32F0F001033BE /* ScrollableGraphView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ScrollableGraphView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B276573820F32F0F001033BE /* SVProgressHUD.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SVProgressHUD.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B292567A20C887920032A26B /* HealthKitManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		B292567C20C887940032A26B /* UnitConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConverter.swift; sourceTree = "<group>"; };
 		B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateStabilityCalculator.swift; sourceTree = "<group>"; };
 		B295082120E2369B005A809B /* WorkoutNameDict.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkoutNameDict.swift; sourceTree = "<group>"; };
 		B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewCell.swift; sourceTree = "<group>"; };
-		B2965D8E20E90BEA001959BC /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		B2965D9020E90BEA001959BC /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		B2965D9220E90BF2001959BC /* Spring.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Spring.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardTableViewController.swift; sourceTree = "<group>"; };
-		B29D607820CCA31F00788D9B /* PieChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PieChartDataSource.swift; sourceTree = "<group>"; };
+		B29D607820CCA31F00788D9B /* ChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChartDataSource.swift; sourceTree = "<group>"; };
+		B2AED4D920F2233E0094B175 /* Heartful.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartful.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2AED4DA20F2250E0094B175 /* SharedCollectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCollectionViewController.swift; sourceTree = "<group>"; };
+		B2AF161E20F213CD002534F1 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		B2AF162020F21AEE002534F1 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTableViewController.swift; sourceTree = "<group>"; };
 		B2BA44E620ECFC0E009437A7 /* EditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditViewController.swift; sourceTree = "<group>"; };
 		B2C4E0E820E88F9C001E5F3B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
@@ -81,7 +112,14 @@
 		B2C4E0F020E8977F001E5F3B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B2C4E0F620E8982C001E5F3B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 		B2C4E0F720E8982D001E5F3B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7120F32A72002A85E0 /* DGElasticPullToRefresh.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = DGElasticPullToRefresh.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7320F32A72002A85E0 /* expanding_collection.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = expanding_collection.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7520F32A72002A85E0 /* FirebaseAuth.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseAuth.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7720F32A72002A85E0 /* FirebaseUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7920F32A72002A85E0 /* GTMSessionFetcher.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = GTMSessionFetcher.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7B20F32A72002A85E0 /* ResearchKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ResearchKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2C9DB7D20F32A72002A85E0 /* ScrollableGraphView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ScrollableGraphView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2CBAD5220EF848600A7A49C /* SettingsBundleHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBundleHelper.swift; sourceTree = "<group>"; };
 		B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariables.swift; sourceTree = "<group>"; };
 		CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Heartful.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -91,9 +129,18 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B2965D9320E90BF2001959BC /* Spring.framework in Frameworks */,
-				B2965D9120E90BEA001959BC /* SCLAlertView.framework in Frameworks */,
-				B2229BB720E740F700EE5E0C /* MKRingProgressView.framework in Frameworks */,
+				B276572120F32F0F001033BE /* FirebaseAuth.framework in Frameworks */,
+				B276572320F32F0F001033BE /* FirebaseCore.framework in Frameworks */,
+				B276572520F32F0F001033BE /* FirebaseMessaging.framework in Frameworks */,
+				B276572720F32F0F001033BE /* FirebaseUI.framework in Frameworks */,
+				B276572920F32F0F001033BE /* GoogleToolboxForMac.framework in Frameworks */,
+				B276572B20F32F0F001033BE /* GTMSessionFetcher.framework in Frameworks */,
+				B276572D20F32F0F001033BE /* MKRingProgressView.framework in Frameworks */,
+				B276572F20F32F0F001033BE /* nanopb.framework in Frameworks */,
+				B276573120F32F0F001033BE /* Protobuf.framework in Frameworks */,
+				B276573320F32F0F001033BE /* ResearchKit.framework in Frameworks */,
+				B276573520F32F0F001033BE /* SCLAlertView.framework in Frameworks */,
+				B276573920F32F0F001033BE /* SVProgressHUD.framework in Frameworks */,
 				B23ADA3120EA5AE5007F080A /* CloudKit.framework in Frameworks */,
 				B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */,
 				BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */,
@@ -106,20 +153,11 @@
 		B231A27F20C8699E00F3CB7C = {
 			isa = PBXGroup;
 			children = (
-				B2C4E0E820E88F9C001E5F3B /* Settings.bundle */,
 				B231A28A20C8699E00F3CB7C /* Heartful */,
-				B231A28920C8699E00F3CB7C /* Products */,
 				B231A29E20C869F200F3CB7C /* Frameworks */,
 				DE2F554413691B75C6643A0C /* Pods */,
+				B2AED4D920F2233E0094B175 /* Heartful.app */,
 			);
-			sourceTree = "<group>";
-		};
-		B231A28920C8699E00F3CB7C /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				B231A28820C8699E00F3CB7C /* Heartful.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		B231A28A20C8699E00F3CB7C /* Heartful */ = {
@@ -132,8 +170,10 @@
 				B231A29220C869A000F3CB7C /* Assets.xcassets */,
 				B231A2A120C86A2D00F3CB7C /* Main.storyboard */,
 				B231A29420C869A000F3CB7C /* LaunchScreen.storyboard */,
+				B2C4E0E820E88F9C001E5F3B /* Settings.bundle */,
 				B231A29720C869A000F3CB7C /* Info.plist */,
 				B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */,
+				B2AF161E20F213CD002534F1 /* GoogleService-Info.plist */,
 			);
 			path = Heartful;
 			sourceTree = "<group>";
@@ -141,12 +181,35 @@
 		B231A29E20C869F200F3CB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B276572020F32F0F001033BE /* FirebaseAuth.framework */,
+				B276572220F32F0F001033BE /* FirebaseCore.framework */,
+				B276572420F32F0F001033BE /* FirebaseMessaging.framework */,
+				B276572620F32F0F001033BE /* FirebaseUI.framework */,
+				B276572820F32F0F001033BE /* GoogleToolboxForMac.framework */,
+				B276572A20F32F0F001033BE /* GTMSessionFetcher.framework */,
+				B276572C20F32F0F001033BE /* MKRingProgressView.framework */,
+				B276572E20F32F0F001033BE /* nanopb.framework */,
+				B276573020F32F0F001033BE /* Protobuf.framework */,
+				B276573220F32F0F001033BE /* ResearchKit.framework */,
+				B276573420F32F0F001033BE /* SCLAlertView.framework */,
+				B276573620F32F0F001033BE /* ScrollableGraphView.framework */,
+				B276573820F32F0F001033BE /* SVProgressHUD.framework */,
+				B2C9DB7120F32A72002A85E0 /* DGElasticPullToRefresh.framework */,
+				B2C9DB7320F32A72002A85E0 /* expanding_collection.framework */,
+				B2C9DB7520F32A72002A85E0 /* FirebaseAuth.framework */,
+				B2C9DB7720F32A72002A85E0 /* FirebaseUI.framework */,
+				B2C9DB7920F32A72002A85E0 /* GTMSessionFetcher.framework */,
+				B2C9DB7B20F32A72002A85E0 /* ResearchKit.framework */,
+				B2C9DB7D20F32A72002A85E0 /* ScrollableGraphView.framework */,
+				B24884C320F222F800917DF3 /* FirebaseCore.framework */,
+				B24884C520F222F800917DF3 /* FirebaseMessaging.framework */,
+				B24884C720F222F800917DF3 /* GoogleToolboxForMac.framework */,
+				B24884C920F222F800917DF3 /* MKRingProgressView.framework */,
+				B24884CB20F222F800917DF3 /* nanopb.framework */,
+				B24884CD20F222F800917DF3 /* Protobuf.framework */,
+				B24884D120F222F800917DF3 /* SCLAlertView.framework */,
+				B24884D520F222F800917DF3 /* SVProgressHUD.framework */,
 				B23ADA3020EA5AE5007F080A /* CloudKit.framework */,
-				B2965D9220E90BF2001959BC /* Spring.framework */,
-				B2965D8E20E90BEA001959BC /* ResearchKit.framework */,
-				B2965D9020E90BEA001959BC /* SCLAlertView.framework */,
-				B2229BB620E740F700EE5E0C /* MKRingProgressView.framework */,
-				B2EF6D5A20C8C4C3007CF26A /* ResearchKit.framework */,
 				B231A29F20C869F200F3CB7C /* HealthKit.framework */,
 				CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */,
 			);
@@ -156,13 +219,14 @@
 		B292567F20C88D660032A26B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
-				B29D607820CCA31F00788D9B /* PieChartDataSource.swift */,
+				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
+				B29D607820CCA31F00788D9B /* ChartDataSource.swift */,
 				B292567C20C887940032A26B /* UnitConverter.swift */,
 				B292567A20C887920032A26B /* HealthKitManager.swift */,
-				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
 				B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */,
 				B295082120E2369B005A809B /* WorkoutNameDict.swift */,
-				B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */,
+				B2CBAD5220EF848600A7A49C /* SettingsBundleHelper.swift */,
+				B2AF162020F21AEE002534F1 /* Notifications.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -172,10 +236,11 @@
 			children = (
 				B231A28D20C8699E00F3CB7C /* ViewController.swift */,
 				B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */,
-				B2026C5420E8E8F5004C9140 /* RingViewController.swift */,
 				B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */,
+				B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */,
 				B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */,
 				B2BA44E620ECFC0E009437A7 /* EditViewController.swift */,
+				B2AED4DA20F2250E0094B175 /* SharedCollectionViewController.swift */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -202,6 +267,7 @@
 				B231A28620C8699E00F3CB7C /* Resources */,
 				B686836EE95B7CA634287F84 /* [CP] Embed Pods Frameworks */,
 				B2A4E04E20CDF109008FF721 /* Embed Watch Content */,
+				A7442720CA00C94D8B047933 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -209,7 +275,7 @@
 			);
 			name = Heartful;
 			productName = Heartful;
-			productReference = B231A28820C8699E00F3CB7C /* Heartful.app */;
+			productReference = B2AED4D920F2233E0094B175 /* Heartful.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -249,7 +315,7 @@
 				es,
 			);
 			mainGroup = B231A27F20C8699E00F3CB7C;
-			productRefGroup = B231A28920C8699E00F3CB7C /* Products */;
+			productRefGroup = B231A27F20C8699E00F3CB7C;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -268,12 +334,31 @@
 				B231A29620C869A000F3CB7C /* LaunchScreen.storyboard in Resources */,
 				B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */,
 				B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */,
+				B2AF161F20F213CD002534F1 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		A7442720CA00C94D8B047933 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseUI/FirebaseAuthUI.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseAuthUI.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		B686836EE95B7CA634287F84 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -281,27 +366,31 @@
 			);
 			inputPaths = (
 				"${SRCROOT}/Pods/Target Support Files/Pods-Heartful/Pods-Heartful-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/BEMSimpleLineGraph/BEMSimpleLineGraph.framework",
-				"${BUILT_PRODUCTS_DIR}/FontAwesomeKit/FontAwesomeKit.framework",
-				"${BUILT_PRODUCTS_DIR}/JBChartView/JBChartView.framework",
+				"${BUILT_PRODUCTS_DIR}/AAViewAnimator/AAViewAnimator.framework",
+				"${BUILT_PRODUCTS_DIR}/DGElasticPullToRefresh/DGElasticPullToRefresh.framework",
+				"${BUILT_PRODUCTS_DIR}/GTMSessionFetcher/GTMSessionFetcher.framework",
+				"${BUILT_PRODUCTS_DIR}/GoogleToolboxForMac/GoogleToolboxForMac.framework",
 				"${BUILT_PRODUCTS_DIR}/MKRingProgressView/MKRingProgressView.framework",
+				"${BUILT_PRODUCTS_DIR}/Protobuf/Protobuf.framework",
 				"${BUILT_PRODUCTS_DIR}/ResearchKit/ResearchKit.framework",
 				"${BUILT_PRODUCTS_DIR}/SCLAlertView/SCLAlertView.framework",
 				"${BUILT_PRODUCTS_DIR}/SVProgressHUD/SVProgressHUD.framework",
-				"${BUILT_PRODUCTS_DIR}/Spring/Spring.framework",
-				"${BUILT_PRODUCTS_DIR}/lottie-ios/Lottie.framework",
+				"${BUILT_PRODUCTS_DIR}/TableViewReloadAnimation/TableViewReloadAnimation.framework",
+				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BEMSimpleLineGraph.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FontAwesomeKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/JBChartView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/AAViewAnimator.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/DGElasticPullToRefresh.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GTMSessionFetcher.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleToolboxForMac.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MKRingProgressView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Protobuf.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ResearchKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SCLAlertView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SVProgressHUD.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Spring.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Lottie.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TableViewReloadAnimation.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -333,6 +422,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2AF162120F21AEE002534F1 /* Notifications.swift in Sources */,
+				B2AED4DB20F2250E0094B175 /* SharedCollectionViewController.swift in Sources */,
+				B2CBAD5320EF848600A7A49C /* SettingsBundleHelper.swift in Sources */,
 				B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */,
 				B292567D20C887950032A26B /* UnitConverter.swift in Sources */,
 				B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */,
@@ -340,8 +432,7 @@
 				B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */,
 				B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */,
 				B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */,
-				B29D607920CCA32000788D9B /* PieChartDataSource.swift in Sources */,
-				B2026C5520E8E8F5004C9140 /* RingViewController.swift in Sources */,
+				B29D607920CCA32000788D9B /* ChartDataSource.swift in Sources */,
 				B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */,
 				B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */,
 				B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */,
@@ -509,7 +600,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.numericdesign.Heartful-Runner";
+				PRODUCT_BUNDLE_IDENTIFIER = org.numericdesign.Heartful;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -533,7 +624,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.numericdesign.Heartful-Runner";
+				PRODUCT_BUNDLE_IDENTIFIER = org.numericdesign.Heartful;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = 1;

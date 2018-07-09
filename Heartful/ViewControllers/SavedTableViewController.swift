@@ -10,11 +10,16 @@ import UIKit
 import CloudKit
 import SVProgressHUD
 import SCLAlertView
+import HealthKit
+import AAViewAnimator
+import AudioToolbox
 
 class SavedTableViewController: UITableViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        self.tableView.reloadData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -28,9 +33,7 @@ class SavedTableViewController: UITableViewController {
         
         self.tableView.reloadData()
     }
-
-    // MARK: - Table view data source
-
+    
     override func numberOfSections(in tableView: UITableView) -> Int {
         
         return 1
@@ -85,7 +88,7 @@ class SavedTableViewController: UITableViewController {
                         
                         let recordID = globalVariable.fetchedSavedWorkoutIDs[indexPath.row]
                         
-                        let container = CKContainer.default()
+                        let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
                         let privateDB = container.privateCloudDatabase
                         
                         privateDB.delete(withRecordID: recordID) { (recordID, error) -> Void in
@@ -120,12 +123,17 @@ class SavedTableViewController: UITableViewController {
                             }
                         }
                         
-                        CKContainer.default().privateCloudDatabase.add(operation)
+                        CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
                         
                         DispatchQueue.main.async(execute: {
                             SVProgressHUD.dismiss()
                         })
                     })
+                } else {
+                    
+                    let impact = UINotificationFeedbackGenerator()
+                    impact.notificationOccurred(.error)
+                    self.view.shake()
                 }
             })
             
@@ -143,11 +151,9 @@ class SavedTableViewController: UITableViewController {
     @IBAction func reload(_ sender: Any) {
         
         SVProgressHUD.show()
-        SVProgressHUD.setDefaultStyle(SVProgressHUDStyle.light)
-        
         DispatchQueue.global(qos: .default).async(execute: {
             // time-consuming task
-            // Fetch the record from the database
+            
             globalVariable.fetchedSavedWorkoutNames = []
             globalVariable.fetchedSavedWorkoutIDs = []
             let predicate = NSPredicate(value: true)
@@ -164,17 +170,142 @@ class SavedTableViewController: UITableViewController {
             
             operation.queryCompletionBlock = { cursor, error in
                 
+                //print(workoutRecords)
                 globalVariable.fetchedSavedWorkoutNames = workoutRecords
+                
                 DispatchQueue.main.async {
+                    
                     self.tableView.reloadData()
+                    SVProgressHUD.dismiss()
                 }
             }
             
-            CKContainer.default().privateCloudDatabase.add(operation)
-            DispatchQueue.main.async(execute: {
-                SVProgressHUD.dismiss()
-            })
+            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+        })
+    }
+    
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        SVProgressHUD.show()
+        DispatchQueue.global(qos: .default).async(execute: {
+            // time-consuming task
+            let bpmDuringWorkout = globalVariable.fetchedSavedWorkoutNames[indexPath.row]["information"]
+            
+            globalVariable.bpmDuringWorkout = []
+            globalVariable.bpmDuringWorkout = bpmDuringWorkout as! [Int]
+            
+            let bpmCount = bpmDuringWorkout as! NSArray
+            globalVariable.bpmDuringWorkoutShorten = []
+            let numberOfShorten = Int(bpmCount.count / 15)
+            var count = 0
+            var counter = 0
+            
+            for i in count...14 {
+                
+                
+                globalVariable.bpmDuringWorkoutShorten.append(bpmCount[indexPath.row] as! Double)
+                
+                counter = counter + numberOfShorten
+                count = count + 1
+            }
+            self.fetchRestingHeartRateData(date: globalVariable.fetchedSavedWorkoutNames[indexPath.row]["date"]!, bpmDuringWorkout: bpmDuringWorkout)
         })
 
+    }
+    
+    private func fetchRestingHeartRateData(date: Date, bpmDuringWorkout: __CKRecordObjCValue?) {
+        //print("Fetching resting heart rate data")
+        
+        let endDate = date
+        
+        let calendar = NSCalendar.current
+        
+        let startDate = calendar.date(byAdding: .day, value: -1, to: endDate)
+        
+        let predicate = HKSampleQuery.predicateForSamples(withStart: startDate, end: endDate)
+        
+        let restingHeartRate = HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.restingHeartRate)!
+        
+        let query = HKStatisticsQuery.init(quantityType: restingHeartRate, quantitySamplePredicate: predicate, options: []) { (query, samples, error) in
+            
+            if let quantity = samples?.sumQuantity() {
+                let unit = HKUnit.joule()
+                globalVariable.restingHeartRate = quantity.doubleValue(for: unit)
+                //print(globalVariable.restingHeartRate)
+            }
+            
+            globalVariable.outOfZone = 0
+            globalVariable.numberOfRestingHeartRate = 0
+            globalVariable.stableHeartRate = 0
+            globalVariable.numberOfDanger = 0
+            globalVariable.noRecentWorkoutHeartRate = false
+            
+            self.calcTimesOfStable(bpmDuringWorkout: bpmDuringWorkout)
+            SVProgressHUD.dismiss()
+        }
+        
+        HealthKitManager.healthStore.execute(query);
+        //print("Data successfully fetched")
+    }
+    
+    private func calcTimesOfStable(bpmDuringWorkout: __CKRecordObjCValue?) {
+        
+        let bpm = bpmDuringWorkout as! [Int]
+        
+        let totalCount = bpm.count - 1
+        
+        var counter = 0
+        
+        let leastTarget = HeartRateStabilityCalculator.getLeastTarget()
+        
+        let mostTarget = HeartRateStabilityCalculator.getMostTarget()
+        
+        let dangerZone = HeartRateStabilityCalculator.getDangerZone()
+        
+        print(bpm[5])
+        
+        if totalCount != -1 {
+            
+            for i in 0...totalCount {
+                
+                if bpm[counter] <= Int(mostTarget) && bpm[counter] >= Int(leastTarget) {
+                    globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
+                    counter = counter + 1
+                    
+                }
+                    
+                else if bpm[counter] > 100 && bpm[counter] <= Int(leastTarget) || bpm[counter] >= Int(mostTarget) && bpm[counter] <= Int(dangerZone) {
+                    globalVariable.outOfZone = globalVariable.outOfZone + 1
+                    counter = counter + 1
+                    
+                }
+                    
+                else if bpm[counter] <= 100 {
+                    globalVariable.numberOfRestingHeartRate = globalVariable.numberOfRestingHeartRate + 1
+                    counter = counter + 1
+                    
+                }
+                    
+                else {
+                    globalVariable.numberOfDanger = globalVariable.numberOfDanger + 1
+                    counter = counter + 1
+                    
+                }
+            }
+        } else {
+            globalVariable.noRecentWorkoutHeartRate = true
+        }
+        
+        DispatchQueue.main.async {
+            self.performSegue(withIdentifier: "savedResults", sender: self)
+        }
+    }
+}
+
+extension UIView {
+    func shake() {
+        self.transform = CGAffineTransform(translationX: 20, y: 0)
+        UIView.animate(withDuration: 0.4, delay: 0, usingSpringWithDamping: 0.2, initialSpringVelocity: 1, options: .curveEaseInOut, animations: {
+            self.transform = CGAffineTransform.identity
+        }, completion: nil)
     }
 }

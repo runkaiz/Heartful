@@ -16,24 +16,46 @@ class DashboardTableViewController: UITableViewController {
     
     let impact = UINotificationFeedbackGenerator()
     
+    @IBOutlet weak var lineCell: UITableViewCell!
+    
     @IBOutlet weak var pieChart: ORKPieChartView!
     
+    @IBOutlet weak var lineGraph: ORKLineGraphChartView!
+    
     var allCharts: [UIView] {
-        return [pieChart]
+        return [pieChart, lineGraph]
     }
     
     let pieChartDataSource = PieChartDataSource()
+    let lineGraphDataSource = LineGraphDataSource()
     
     // MARK: UIViewController
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        if globalVariable.detailed == true {
+            lineGraph.isHidden = false
+        }
+        else {
+            lineGraph.isHidden = true
+        }
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-                
+        
         // Set the data source for each graph
         pieChart.dataSource = pieChartDataSource
+        lineGraph.dataSource = lineGraphDataSource
+        
         // Set the table view to automatically calculate the height of cells.
         tableView.estimatedRowHeight = tableView.rowHeight
         tableView.rowHeight = UITableView.automaticDimension
+        lineGraph.animate(withDuration: 1.0)
+        lineGraph.backgroundColor = UIColor.black
+        lineGraph.showsVerticalReferenceLines = false
+        lineGraph.showsHorizontalReferenceLines = true
         pieChart.animate(withDuration: 1.0)
         pieChart.lineWidth = 14
         pieChart.radiusScaleFactor = 0.5

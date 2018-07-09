@@ -19,7 +19,9 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        //print(hourStepper.value)
+        registerSettingsBundle()
+        NotificationCenter.default.addObserver(self, selector: #selector(ViewController.defaultsChanged), name: UserDefaults.didChangeNotification, object: nil)
+        defaultsChanged()
         
         if HKHealthStore.isHealthDataAvailable() {
             HealthKitManager.requestPermissions()
@@ -38,6 +40,22 @@ class ViewController: UIViewController {
         
     }
     
+    func registerSettingsBundle() {
+        let appDefaults = [String:AnyObject]()
+        UserDefaults.standard.register(defaults: appDefaults)
+    }
+    
+    @objc func defaultsChanged() {
+        if UserDefaults.standard.bool(forKey: "detail_preference") {
+            
+            globalVariable.detailed = true
+        }
+        else {
+            
+            globalVariable.detailed = false
+        }
+    }
+    
     @IBAction func calc(_ sender: Any) {
         fetchWorkoutData()
         
@@ -51,20 +69,23 @@ class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        let alertAppearance = SCLAlertView.SCLAppearance(
-        
-            showCloseButton: false
-        )
-        
-        let alert = SCLAlertView(appearance: alertAppearance)
-        
-        alert.addButton("Dismiss") {
-            //print("User dismissed!")
+        if globalVariable.devAlertDismissed == false {
+            let alertAppearance = SCLAlertView.SCLAppearance(
+            
+                showCloseButton: false
+            )
+            
+            let alert = SCLAlertView(appearance: alertAppearance)
+            
+            alert.addButton("Dismiss") {
+                
+                globalVariable.devAlertDismissed = true
+            }
+            
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            
+            alert.showWarning("Alert!", subTitle: "This is an app in development, if you have any concern of its functionalities, please contact the developer.")
         }
-        
-        UINotificationFeedbackGenerator().notificationOccurred(.warning)
-        
-        alert.showWarning("Alert!", subTitle: "This is an app in development, if you have any concern of its functionalities, please contact the developer.")
     }
     
     @objc func updateGraph(notification: Notification) {
@@ -94,7 +115,7 @@ class ViewController: UIViewController {
                     
                     let input = workout.workoutActivityType.rawValue
                     
-                    print(input)
+                    //print(input)
                     
                     workoutNameDictionary.id2Type(input: input)
                     //print(HKWorkoutActivityType.archery.rawValue)
@@ -103,7 +124,9 @@ class ViewController: UIViewController {
                 }
             }
             
-            self.performSegue(withIdentifier: "table", sender: self)
+            DispatchQueue.main.async {
+                self.performSegue(withIdentifier: "table", sender: self)
+            }
         }
         
         healthStore.execute(query)

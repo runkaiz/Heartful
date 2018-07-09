@@ -13,7 +13,7 @@ import SCLAlertView
 
 class EditViewController: UIViewController {
 
-    let container = CKContainer.default
+    let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
     var privateDatabase: CKDatabase?
     var currentRecord: CKRecord?
     var recordZone: CKRecordZone?
@@ -21,7 +21,7 @@ class EditViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        privateDatabase = container().privateCloudDatabase
+        privateDatabase = container.privateCloudDatabase
         recordZone = CKRecordZone(zoneName: "_defaultZone")
     }
 
@@ -42,13 +42,14 @@ class EditViewController: UIViewController {
                                         
                                         if (error != nil) {
                                             DispatchQueue.main.async() {
-                                                print(error)
+                                                print(error!)
                                             }
                                         } else {
                                             if results!.count > 0 {
                                                 
-                                                let record = results![0]
+                                                let record = results![globalVariable.row]
                                                 self.currentRecord = record
+                                                print(record)
                                                 
                                                 if let record = self.currentRecord {
                                                     
@@ -59,29 +60,21 @@ class EditViewController: UIViewController {
                                                     
                                                     self.privateDatabase?.save(record, completionHandler:
                                                         ({returnRecord, error in
-                                                            if let err = error {
+                                                            if error != nil {
                                                                 DispatchQueue.main.async() {
                                                                     print(error!)
                                                                 }
                                                             } else {
-                                                                DispatchQueue.main.async() {
-                                                                    
-                                                                }
                                                             }
                                                         }))
                                                     
                                                     DispatchQueue.main.async {
                                                         self.performSegue(withIdentifier: "done", sender: self)
                                                     }
-                                                    
                                                 } else {
-                                                    
                                                 }
                                                 
                                             } else {
-                                                DispatchQueue.main.async() {
-                                                    
-                                                }
                                             }
                                         }
                                      }))

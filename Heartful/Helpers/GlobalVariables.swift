@@ -22,12 +22,17 @@ open class globalVariable {
     public static var numberOfRestingHeartRate = Int()
     public static var outOfZone = Int()
     public static var stableHeartRate = Int()
+    public static var numberOfDanger = Int()
     public static var noRecentWorkoutHeartRate = Bool()
     public static var workoutCount = Int()
     public static var workoutName = [String]()
-    public static var numberOfDanger = Int()
     public static var workoutHeartRateToSave = [Int]()
     public static var fetchedSavedWorkoutNames: [CKRecord] = []
     public static var fetchedSavedWorkoutIDs = [CKRecord.ID]()
     public static var row = Int()
+    public static var detailed = Bool()
+    public static var bpmDuringWorkoutShorten = [Double]()
+    public static var startDate2Display = [String]()
+    public static var workoutCount2Display = Int()
+    public static var devAlertDismissed = false
 }

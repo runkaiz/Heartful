@@ -18,6 +18,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let gcmMessageIDKey = "gcm.message_id"
     
+    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        
+        if shortcutItem.type == "weekly_report" {
+            
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            let targetVC = storyboard.instantiateViewController(withIdentifier :"reportViewController") as! ReportViewController
+            
+            completionHandler(true)
+        } else {
+            completionHandler(false)
+        }
+        
+    }
+    
     internal func application(_ app: UIApplication, open url: URL,
                      options: [UIApplication.OpenURLOptionsKey : Any]) -> Bool {
         let sourceApplication = options[UIApplication.OpenURLOptionsKey.sourceApplication] as! String?
@@ -48,7 +62,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         application.registerForRemoteNotifications()
         
+        application.statusBarStyle = .lightContent
         // [END register_for_notifications]
+
         return true
     }
     

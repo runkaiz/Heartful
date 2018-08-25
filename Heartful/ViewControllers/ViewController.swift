@@ -11,13 +11,26 @@ import HealthKit
 import ResearchKit
 import SCLAlertView
 import AudioToolbox
+import Numeric_Design_Toolkit
+import Lottie
+
+struct VersionFetch: Codable {
+    let code: String?
+    
+    private enum CodingKeys: String, CodingKey {
+        case code
+    }
+}
 
 class ViewController: UIViewController {
 
+    @IBOutlet var calcButton: UIButton!
     let healthStore = HKHealthStore()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        tools.roundButtonMagic(calcButton)
         
         registerSettingsBundle()
         NotificationCenter.default.addObserver(self, selector: #selector(ViewController.defaultsChanged), name: UserDefaults.didChangeNotification, object: nil)
@@ -37,6 +50,18 @@ class ViewController: UIViewController {
         
         
         HealthKitManager().requestAge()
+        
+        /*
+        let animationView = LOTAnimationView(name: "heartBeat")
+        self.calcButton.addSubview(animationView)
+        animationView.play{ (finished) in
+            // Do Something
+        }
+ */
+    }
+    
+    func addCalcButton() {
+        
         
     }
     
@@ -69,6 +94,31 @@ class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
+        guard let url = URL(string: "http://numericdesign.org/services/QRSharingIdentificationCodeService.php") else { return }
+        URLSession.shared.dataTask(with: url) { (data, response
+            , error) in
+            guard let data = data else { return }
+            do {
+                let decoder = JSONDecoder()
+                
+                let backToString = String(data: data, encoding: String.Encoding.utf8)
+                
+                let modified1 = String((backToString?.dropFirst())!)
+                let modified2 = String(modified1.dropLast())
+                
+                let finalised = modified2.data(using: String.Encoding.utf8)
+                
+                let verionData = try decoder.decode(VersionFetch.self, from: finalised!)
+                
+                print(verionData.code!)
+                
+                globalVariable.verionData = verionData.code!
+                
+            } catch let err {
+                print("Err", err)
+            }
+            }.resume()
+        
         if globalVariable.devAlertDismissed == false {
             let alertAppearance = SCLAlertView.SCLAppearance(
             
@@ -93,6 +143,7 @@ class ViewController: UIViewController {
     }
     
     public func fetchWorkoutData() {
+        
         let endDate = Date()
         let predicate = HKQuery.predicateForSamples(withStart: Date.distantPast, end: endDate)
         let workout = HKWorkoutType.workoutType()
@@ -115,12 +166,8 @@ class ViewController: UIViewController {
                     
                     let input = workout.workoutActivityType.rawValue
                     
-                    //print(input)
-                    
                     workoutNameDictionary.id2Type(input: input)
-                    //print(HKWorkoutActivityType.archery.rawValue)
                     globalVariable.workoutCount = globalVariable.workoutCount + 1
-                    //print(globalVariable.workoutCount)
                 }
             }
             

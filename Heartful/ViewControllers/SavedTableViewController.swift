@@ -68,7 +68,7 @@ class SavedTableViewController: UITableViewController {
         
         edit.backgroundColor = UIColor.blue
         
-        let delete = UITableViewRowAction(style: .normal, title: "Delete") {action, indexPath in
+        let delete = UITableViewRowAction(style: .destructive, title: "Delete") {action, indexPath in
             
             let appearance = SCLAlertView.SCLAppearance(
             
@@ -143,8 +143,6 @@ class SavedTableViewController: UITableViewController {
             _ = alert.showWarning("Warning", subTitle: "You are deleting an record, this action cannot be recovered.")
         }
         
-        delete.backgroundColor = UIColor.red
-        
         return [delete, edit]
     }
     
@@ -193,21 +191,8 @@ class SavedTableViewController: UITableViewController {
             globalVariable.bpmDuringWorkout = []
             globalVariable.bpmDuringWorkout = bpmDuringWorkout as! [Int]
             
-            let bpmCount = bpmDuringWorkout as! NSArray
-            globalVariable.bpmDuringWorkoutShorten = []
-            let numberOfShorten = Int(bpmCount.count / 15)
-            var count = 0
-            var counter = 0
-            
-            for i in count...14 {
-                
-                
-                globalVariable.bpmDuringWorkoutShorten.append(bpmCount[indexPath.row] as! Double)
-                
-                counter = counter + numberOfShorten
-                count = count + 1
-            }
             self.fetchRestingHeartRateData(date: globalVariable.fetchedSavedWorkoutNames[indexPath.row]["date"]!, bpmDuringWorkout: bpmDuringWorkout)
+            globalVariable.row = indexPath.row
         })
 
     }
@@ -294,6 +279,8 @@ class SavedTableViewController: UITableViewController {
         } else {
             globalVariable.noRecentWorkoutHeartRate = true
         }
+        
+        globalVariable.isFromCloud = true
         
         DispatchQueue.main.async {
             self.performSegue(withIdentifier: "savedResults", sender: self)

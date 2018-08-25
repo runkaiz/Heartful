@@ -10,8 +10,10 @@ import UIKit
 import ResearchKit
 import AudioToolbox
 import SCLAlertView
+import ScrollableGraphView
 
 class DashboardTableViewController: UITableViewController {
+    
     // MARK: Properties
     
     let impact = UINotificationFeedbackGenerator()
@@ -20,14 +22,11 @@ class DashboardTableViewController: UITableViewController {
     
     @IBOutlet weak var pieChart: ORKPieChartView!
     
-    @IBOutlet weak var lineGraph: ORKLineGraphChartView!
-    
     var allCharts: [UIView] {
-        return [pieChart, lineGraph]
+        return [pieChart]
     }
     
     let pieChartDataSource = PieChartDataSource()
-    let lineGraphDataSource = LineGraphDataSource()
     
     // MARK: UIViewController
     
@@ -35,10 +34,10 @@ class DashboardTableViewController: UITableViewController {
         super.viewWillAppear(animated)
         
         if globalVariable.detailed == true {
-            lineGraph.isHidden = false
+            
         }
         else {
-            lineGraph.isHidden = true
+            
         }
     }
     
@@ -47,15 +46,12 @@ class DashboardTableViewController: UITableViewController {
         
         // Set the data source for each graph
         pieChart.dataSource = pieChartDataSource
-        lineGraph.dataSource = lineGraphDataSource
+        
+        self.tableView.separatorStyle = .none
         
         // Set the table view to automatically calculate the height of cells.
         tableView.estimatedRowHeight = tableView.rowHeight
         tableView.rowHeight = UITableView.automaticDimension
-        lineGraph.animate(withDuration: 1.0)
-        lineGraph.backgroundColor = UIColor.black
-        lineGraph.showsVerticalReferenceLines = false
-        lineGraph.showsHorizontalReferenceLines = true
         pieChart.animate(withDuration: 1.0)
         pieChart.lineWidth = 14
         pieChart.radiusScaleFactor = 0.5
@@ -69,7 +65,6 @@ class DashboardTableViewController: UITableViewController {
             pieChart.showsPercentageLabels = false
         }
         
-        tableView.backgroundColor = UIColor.black
         impact.prepare()
     }
     

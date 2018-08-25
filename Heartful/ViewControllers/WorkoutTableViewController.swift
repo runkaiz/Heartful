@@ -42,6 +42,7 @@ class WorkoutTableViewController: UITableViewController {
         globalVariable.startDate2Display = [String]()
         tableView.tableFooterView = UIView(frame: CGRect.zero)
         self.tableView.separatorColor = UIColor.clear
+        self.tableView.reloadData()
     }
     
     @IBAction func saved(_ sender: Any) {
@@ -54,13 +55,20 @@ class WorkoutTableViewController: UITableViewController {
         globalVariable.workoutCount2Display = globalVariable.workoutCount
         globalVariable.startDate2Display = globalVariable.startDates
         
-        tableView.reloadData(
+        if globalVariable.isFirstTimeReload == true {
+            tableView.reloadData(
             with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
                           constantDelay: 0))
+            globalVariable.isFirstTimeReload = false
+            let alert = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
+        }
+        else {
+            tableView.reloadData()
+        }
     }
     
     override func tableView(_ tableView: UITableView, shouldHighlightRowAt indexPath: IndexPath) -> Bool {
-        return false
+        return true
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -71,7 +79,7 @@ class WorkoutTableViewController: UITableViewController {
         SVProgressHUD.show()
         DispatchQueue.global(qos: .default).async(execute: {
             // time-consuming task
-            self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row)
+            self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: false)
             DispatchQueue.main.async(execute: {
                 SVProgressHUD.dismiss()
             })
@@ -117,7 +125,7 @@ class WorkoutTableViewController: UITableViewController {
         let endDate = globalVariable.endDates[indexPath.row]
         
         
-        let save = UITableViewRowAction(style: .normal, title: "Save") { action, index in
+        let save = UITableViewRowAction(style: .normal, title: "Save") {action, index in
             
             CKContainer.default().accountStatus(completionHandler: { accountStatus, error in
                 if accountStatus == .noAccount {
@@ -140,14 +148,25 @@ class WorkoutTableViewController: UITableViewController {
         
         save.backgroundColor = UIColor.green
         
-        return [save]
+        let share = UITableViewRowAction(style: .normal, title: "Share") {action, index in
+            
+            SVProgressHUD.show()
+            DispatchQueue.global(qos: .default).async(execute: {
+                // time-consuming task
+                self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: true)
+            })
+        }
+        
+        share.backgroundColor = UIColor.gray
+        
+        return [save, share]
     }
     
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 150
     }
     
-    func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int) {
+    func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int, simple: Bool) {
         
         globalVariable.bpmDuringWorkout = []
         
@@ -173,22 +192,9 @@ class WorkoutTableViewController: UITableViewController {
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
             }
             
-            globalVariable.bpmDuringWorkoutShorten = []
-            let numberOfShorten = Int(globalVariable.bpmDuringWorkout.count / 15)
-            var count = 0
-            var counter = 0
-            
-            for i in count...14 {
-                
-                
-                globalVariable.bpmDuringWorkoutShorten.append(Double(globalVariable.bpmDuringWorkout[counter]))
-                
-                counter = counter + numberOfShorten
-                count = count + 1
-            }
             
             let date = formatter.date(from: globalVariable.endDates[row])
-            self.fetchRestingHeartRateData(date: date!)
+            self.fetchRestingHeartRateData(date: date!, simple: simple)
         }
         
         HealthKitManager.healthStore.execute(query)
@@ -250,7 +256,7 @@ class WorkoutTableViewController: UITableViewController {
     }
     
     
-    private func calcTimesOfStable() {
+    private func calcTimesOfStable(simple: Bool) {
         
         let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
@@ -296,12 +302,36 @@ class WorkoutTableViewController: UITableViewController {
             globalVariable.noRecentWorkoutHeartRate = true
         }
         
-        DispatchQueue.main.async {
-            self.performSegue(withIdentifier: "loading", sender: self)
+        globalVariable.isFromCloud = false
+        
+        if simple == false {
+            DispatchQueue.main.async {
+                self.performSegue(withIdentifier: "loading", sender: self)
+            }
+        }
+        else {
+                
+            DispatchQueue.main.async {
+                CKContainer.default().requestApplicationPermission(.userDiscoverability) { (status, error) in
+                    CKContainer.default().fetchUserRecordID { (record, error) in
+                        CKContainer.default().discoverUserIdentity(withUserRecordID: record!, completionHandler:{ (userID, error) in
+                                
+                            globalVariable.userName = (userID?.nameComponents?.givenName)! + " " + (userID?.nameComponents?.familyName)!
+                            
+                            DispatchQueue.main.async {
+                                self.performSegue(withIdentifier: "qr", sender: self)
+                                DispatchQueue.main.async(execute: {
+                                    SVProgressHUD.dismiss()
+                                })
+                            }
+                        })
+                    }
+                }
+            }
         }
     }
     
-    private func fetchRestingHeartRateData(date: Date) {
+    private func fetchRestingHeartRateData(date: Date, simple: Bool) {
         //print("Fetching resting heart rate data")
         
         let endDate = date
@@ -328,7 +358,7 @@ class WorkoutTableViewController: UITableViewController {
             globalVariable.numberOfDanger = 0
             globalVariable.noRecentWorkoutHeartRate = false
             
-            self.calcTimesOfStable()
+            self.calcTimesOfStable(simple: simple)
         }
         
         HealthKitManager.healthStore.execute(query);

@@ -31,8 +31,12 @@ open class globalVariable {
     public static var fetchedSavedWorkoutIDs = [CKRecord.ID]()
     public static var row = Int()
     public static var detailed = Bool()
-    public static var bpmDuringWorkoutShorten = [Double]()
     public static var startDate2Display = [String]()
     public static var workoutCount2Display = Int()
     public static var devAlertDismissed = false
+    public static var friends = [Int: String]()
+    public static var isFromCloud = Bool()
+    public static var isFirstTimeReload = true
+    public static var userName = String()
+    public static var verionData = String()
 }

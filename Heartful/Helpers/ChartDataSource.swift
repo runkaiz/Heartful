@@ -7,6 +7,7 @@
 //
 
 import ResearchKit
+import ScrollableGraphView
 
 class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     // MARK: Types
@@ -43,60 +44,5 @@ class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     
     func pieChartView(_ pieChartView: ORKPieChartView, titleForSegmentAt index: Int) -> String {
         return segments[index].title
-    }
-}
-
-class LineGraphDataSource: NSObject, ORKValueRangeGraphChartViewDataSource {
-    
-    var plotPoints =
-        [
-            [
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[0])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[1])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[2])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[3])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[4])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[5])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[6])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[7])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[8])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[9])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[10])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[11])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[12])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[13])),
-                ORKValueRange(value: Double(globalVariable.bpmDuringWorkoutShorten[14]))
-                ]
-    ]
-    
-    func numberOfPlots(in graphChartView: ORKGraphChartView) -> Int {
-        return plotPoints.count
-    }
-    
-    func graphChartView(_ graphChartView: ORKGraphChartView, dataPointForPointIndex pointIndex: Int, plotIndex: Int) -> ORKValueRange {
-        return plotPoints[plotIndex][pointIndex]
-    }
-    
-    func graphChartView(_ graphChartView: ORKGraphChartView, numberOfDataPointsForPlotIndex plotIndex: Int) -> Int {
-        return 15
-    }
-    
-    func maximumValue(for graphChartView: ORKGraphChartView) -> Double {
-        return 200
-    }
-    
-    func minimumValue(for graphChartView: ORKGraphChartView) -> Double {
-        return Double(globalVariable.bpmDuringWorkout.min()!)
-    }
-    
-    func graphChartView(_ graphChartView: ORKGraphChartView, titleForXAxisAtPointIndex pointIndex: Int) -> String? {
-        return "\(pointIndex + 1)"
-    }
-    
-    func graphChartView(_ graphChartView: ORKGraphChartView, drawsPointIndicatorsForPlotIndex plotIndex: Int) -> Bool {
-        if plotIndex == 1 {
-            return false
-        }
-        return true
     }
 }

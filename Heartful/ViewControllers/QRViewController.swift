@@ -48,20 +48,11 @@ class QRViewController: UIViewController {
                 name = globalVariable.userName
             }
             
-            var identity = String()
-            
-            if globalVariable.verionData == QRSharingIdentificationHistoryMenu.original.rawValue {
-                
-                identity = QRSharingIdentificationHistoryMenu.original.rawValue
-            }
-            
             var array = String()
             
-            array = identity + seperator + numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name
+            array = "heartful" + seperator + numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name
             
             let data = array.data(using: String.Encoding.isoLatin1, allowLossyConversion: false)
-            
-            print("-------------\(array)-------------")
             
             let filter = CIFilter(name: "CIQRCodeGenerator")
             

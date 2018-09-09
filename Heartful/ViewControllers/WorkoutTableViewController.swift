@@ -60,7 +60,7 @@ class WorkoutTableViewController: UITableViewController {
             with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
                           constantDelay: 0))
             globalVariable.isFirstTimeReload = false
-            let alert = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
+            _ = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
         }
         else {
             tableView.reloadData()
@@ -272,7 +272,7 @@ class WorkoutTableViewController: UITableViewController {
         
         if totalCount != -1 {
             
-            for i in 0...totalCount {
+            for _ in 0...totalCount {
                 
                 if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
                     globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1

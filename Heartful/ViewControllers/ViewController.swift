@@ -94,48 +94,6 @@ class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        guard let url = URL(string: "http://numericdesign.org/services/QRSharingIdentificationCodeService.php") else { return }
-        URLSession.shared.dataTask(with: url) { (data, response
-            , error) in
-            guard let data = data else { return }
-            do {
-                let decoder = JSONDecoder()
-                
-                let backToString = String(data: data, encoding: String.Encoding.utf8)
-                
-                let modified1 = String((backToString?.dropFirst())!)
-                let modified2 = String(modified1.dropLast())
-                
-                let finalised = modified2.data(using: String.Encoding.utf8)
-                
-                let verionData = try decoder.decode(VersionFetch.self, from: finalised!)
-                
-                print(verionData.code!)
-                
-                globalVariable.verionData = verionData.code!
-                
-            } catch let err {
-                print("Err", err)
-            }
-            }.resume()
-        
-        if globalVariable.devAlertDismissed == false {
-            let alertAppearance = SCLAlertView.SCLAppearance(
-            
-                showCloseButton: false
-            )
-            
-            let alert = SCLAlertView(appearance: alertAppearance)
-            
-            alert.addButton("Dismiss") {
-                
-                globalVariable.devAlertDismissed = true
-            }
-            
-            UINotificationFeedbackGenerator().notificationOccurred(.warning)
-            
-            alert.showWarning("Alert!", subTitle: "This is an app in development, if you have any concern of its functionalities, please contact the developer.")
-        }
     }
     
     @objc func updateGraph(notification: Notification) {

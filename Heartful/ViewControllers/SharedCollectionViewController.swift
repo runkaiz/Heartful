@@ -9,32 +9,25 @@
 import UIKit
 import QRCodeReader
 import AVFoundation
+import SCLAlertView
+import SVProgressHUD
+import CloudKit
 
 private let reuseIdentifier = "cell"
 
 class SharedCollectionViewController: UICollectionViewController, QRCodeReaderViewControllerDelegate {
-
+    
+    var record:[CKRecord] = []
+    var string = [String.SubSequence]()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Uncomment the following line to preserve selection between presentations
-        // self.clearsSelectionOnViewWillAppear = false
-
+        
         // Register cell classes
         self.collectionView!.register(UICollectionViewCell.self, forCellWithReuseIdentifier: reuseIdentifier)
 
         // Do any additional setup after loading the view.
     }
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using [segue destinationViewController].
-        // Pass the selected object to the new view controller.
-    }
-    */
 
     // MARK: UICollectionViewDataSource
 
@@ -53,40 +46,9 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: reuseIdentifier, for: indexPath)
     
         // Configure the cell
-    
+        
         return cell
     }
-
-    // MARK: UICollectionViewDelegate
-
-    /*
-    // Uncomment this method to specify if the specified item should be highlighted during tracking
-    override func collectionView(_ collectionView: UICollectionView, shouldHighlightItemAt indexPath: IndexPath) -> Bool {
-        return true
-    }
-    */
-
-    /*
-    // Uncomment this method to specify if the specified item should be selected
-    override func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
-        return true
-    }
-    */
-
-    /*
-    // Uncomment these methods to specify if an action menu should be displayed for the specified item, and react to actions performed on the item
-    override func collectionView(_ collectionView: UICollectionView, shouldShowMenuForItemAt indexPath: IndexPath) -> Bool {
-        return false
-    }
-
-    override func collectionView(_ collectionView: UICollectionView, canPerformAction action: Selector, forItemAt indexPath: IndexPath, withSender sender: Any?) -> Bool {
-        return false
-    }
-
-    override func collectionView(_ collectionView: UICollectionView, performAction action: Selector, forItemAt indexPath: IndexPath, withSender sender: Any?) {
-    
-    }
-    */
     
     lazy var reader: QRCodeReader = QRCodeReader()
     lazy var readerVC: QRCodeReaderViewController = {
@@ -142,7 +104,18 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         
         readerVC.completionBlock = { (result: QRCodeReaderResult?) in
             if let result = result {
-                print("Completion with result: \(result.value) of type \(result.metadataType)")
+                
+                self.string = result.value.split(separator: "-")
+                
+                if self.string[0] == "heartful" {
+                    
+                    let alert = SCLAlertView()
+                    alert.showSuccess("Successfully scanned!", subTitle: "Would you like to save this record?")
+                    alert.addButton("Yep", action: {
+                        self.fetchRecords()
+                    })
+                    alert.addButton("No", action: {})
+                }
             }
         }
         
@@ -166,14 +139,92 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         }
     }
     
-    func reader(_ reader: QRCodeReaderViewController, didSwitchCamera newCaptureDevice: AVCaptureDeviceInput) {
-        print("Switching capturing to: \(newCaptureDevice.device.localizedName)")
-    }
-    
     func readerDidCancel(_ reader: QRCodeReaderViewController) {
         reader.stopScanning()
         
         dismiss(animated: true, completion: nil)
     }
-
+    
+    func fetchRecords() {
+        // Fetch the record from the database
+        
+        SVProgressHUD.show()
+        DispatchQueue.global(qos: .default).async(execute: {
+            // time-consuming task
+            
+            globalVariable.fetchedSavedWorkoutNames = []
+            globalVariable.fetchedSavedWorkoutIDs = []
+            let predicate = NSPredicate(value: true)
+            let query = CKQuery(recordType: "Friends", predicate: predicate)
+            let operation = CKQueryOperation(query: query)
+            
+            var friendRecords: [CKRecord] = []
+            
+            operation.recordFetchedBlock = { record in
+                friendRecords.append(record)
+            }
+            
+            operation.queryCompletionBlock = { cursor, error in
+            
+                self.record = friendRecords
+                
+                DispatchQueue.main.async {
+                    if self.detect() == false {
+                        
+                        self.saveNew()
+                    }
+                    
+                }
+            }
+            
+            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+        })
+    }
+    
+    func detect() -> Bool {
+        
+        if record[0]["name"] != nil {
+            for i in record {
+                
+                let str = i["name"] as! String
+                
+                if str == self.string[6] {
+                    return true
+                }
+            }
+            
+            return false
+        }
+        else {
+            return false
+        }
+    }
+    
+    func saveNew() {
+        
+        let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
+        let record = CKRecord(recordType: "Friends")
+        record["name"] = self.string[6] as NSString
+        record["numberOfDanger"] = Int(self.string[2])
+        record["numberOfRestingHeartRate"] = Int(self.string[3])
+        record["outOfZone"] = Int(self.string[4])
+        record["stableHeartRate"] = Int(self.string[5])
+        
+        container.privateCloudDatabase.save(record) {[unowned self] _, error in
+            DispatchQueue.main.async {
+                
+                if let error = error {
+                    
+                    _ = SCLAlertView().showError("CloudKit error", subTitle: error.localizedDescription)
+                    
+                    
+                } else {
+                    _ = SCLAlertView().showSuccess("Saved", subTitle: "Operation Successful")
+                }
+            }
+        }
+        
+        SVProgressHUD.dismiss()
+    }
+    
 }

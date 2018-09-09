@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  Heartful
+
+  Created by Runkai Zhang on 7/1/18.
+  Copyright © 2018 Numeric Design. All rights reserved.
+*/
+
+"CFBundleDisplayName" = "心跳";
+"CFBundleName" = "心跳";

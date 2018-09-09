@@ -8,9 +8,17 @@
 
 import UIKit
 import ResearchKit
+import AudioToolbox
+import SCLAlertView
+import ScrollableGraphView
 
 class DashboardTableViewController: UITableViewController {
+    
     // MARK: Properties
+    
+    let impact = UINotificationFeedbackGenerator()
+    
+    @IBOutlet weak var lineCell: UITableViewCell!
     
     @IBOutlet weak var pieChart: ORKPieChartView!
     
@@ -22,46 +30,48 @@ class DashboardTableViewController: UITableViewController {
     
     // MARK: UIViewController
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
-                
-        // Set the data source for each graph
-        pieChart.dataSource = pieChartDataSource
-        // Set the table view to automatically calculate the height of cells.
-        tableView.estimatedRowHeight = tableView.rowHeight
-        tableView.rowHeight = UITableView.automaticDimension
-    }
-    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        // Animate any visible charts
-        let visibleCells = tableView.visibleCells
-        let visibleAnimatableCharts = visibleCells.compactMap { animatableChartInCell($0) }
+        if globalVariable.detailed == true {
+            
+        }
+        else {
+            
+        }
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
         
-        for chart in visibleAnimatableCharts {
-            chart.animateWithDuration(0.5)
-        }
-    }
-    
-    // MARK: UITableViewDelegate
-    
-    override func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        // Animate charts as they're scrolled into view.
-        if let animatableChart = animatableChartInCell(cell) {
-            animatableChart.animateWithDuration(0.5)
-        }
-    }
-    
-    // MARK: Convenience
-    
-    func animatableChartInCell(_ cell: UITableViewCell) -> AnimatableChart? {
-        for chart in allCharts {
-            guard let animatableChart = chart as? AnimatableChart, chart.isDescendant(of: cell) else { continue }
-            return animatableChart
+        // Set the data source for each graph
+        pieChart.dataSource = pieChartDataSource
+        
+        self.tableView.separatorStyle = .none
+        
+        // Set the table view to automatically calculate the height of cells.
+        tableView.estimatedRowHeight = tableView.rowHeight
+        tableView.rowHeight = UITableView.automaticDimension
+        pieChart.animate(withDuration: 1.0)
+        pieChart.lineWidth = 14
+        pieChart.radiusScaleFactor = 0.5
+        pieChart.title = "\(Int(HeartRateStabilityCalculator.getLeastTarget()))bpm ~ \(Int(HeartRateStabilityCalculator.getMostTarget()))bpm"
+        pieChart.text = globalVariable.startDates[0]
+        pieChart.noDataText = "You do not have any data"
+        pieChart.drawsClockwise = true
+        
+        if globalVariable.noRecentWorkoutHeartRate == true {
+            
+            pieChart.showsPercentageLabels = false
         }
         
-        return nil
+        impact.prepare()
     }
-
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        impact.notificationOccurred(.success)
+    }
+    
 }

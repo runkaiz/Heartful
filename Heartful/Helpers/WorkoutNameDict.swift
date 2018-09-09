@@ -13,9 +13,9 @@ open class workoutNameDictionary {
 
     public static func id2Type(input: UInt) {
         
-        if input == HKWorkoutActivityType.archery.rawValue {
+        if input == HKWorkoutActivityType.gymnastics.rawValue {
             
-            globalVariable.workoutName.append("Archery")
+            globalVariable.workoutName.append("Gymnastics")
         }
         
         if input == HKWorkoutActivityType.americanFootball.rawValue {
@@ -33,14 +33,44 @@ open class workoutNameDictionary {
             globalVariable.workoutName.append("Running")
         }
         
-        let archery = HKWorkoutActivityType.archery.rawValue
-        let americanFootball = HKWorkoutActivityType.americanFootball.rawValue
-        let walking = HKWorkoutActivityType.walking.rawValue
-        let running = HKWorkoutActivityType.running.rawValue
-        
-        if input != archery && input != americanFootball && input != walking && input != running {
+        if input == HKWorkoutActivityType.tennis.rawValue {
             
-            globalVariable.workoutName.append("Not supported!")
+            globalVariable.workoutName.append("Tennis")
+        }
+        
+        if input == HKWorkoutActivityType.swimming.rawValue {
+            
+            globalVariable.workoutName.append("Swimming")
+        }
+        
+        if input == HKWorkoutActivityType.wheelchairRunPace.rawValue {
+            
+            globalVariable.workoutName.append("Wheelchair Running")
+        }
+        
+        if input == HKWorkoutActivityType.wheelchairWalkPace.rawValue {
+            
+            globalVariable.workoutName.append("Wheelchair Walking")
+        }
+        
+        if input == HKWorkoutActivityType.basketball.rawValue {
+            
+            globalVariable.workoutName.append("Basketball")
+        }
+        
+        if input == HKWorkoutActivityType.other.rawValue {
+            
+            globalVariable.workoutName.append("Other")
+        }
+        
+        if input == HKWorkoutActivityType.hiking.rawValue {
+            
+            globalVariable.workoutName.append("Hiking")
+        }
+        
+        if input == HKWorkoutActivityType.cycling.rawValue {
+            
+            globalVariable.workoutName.append("Cycling")
         }
     }
     

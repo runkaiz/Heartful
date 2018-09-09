@@ -32,4 +32,11 @@ public class HeartRateStabilityCalculator {
         
         return mostTarget
     }
+    
+    public static func getDangerZone() -> Double {
+        
+        let MaximumRate = 220 - globalVariable.age
+        
+        return Double(MaximumRate)
+    }
 }

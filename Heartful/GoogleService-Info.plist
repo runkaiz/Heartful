@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.152971649052-1l13d1d7jon9jd0s3gochhdtib09kno9</string>
+			</array>
+			<key>CFBundleURLName</key>
+			<string></string>
+		</dict>
+	</array>
+	<key>AD_UNIT_ID_FOR_BANNER_TEST</key>
+	<string>ca-app-pub-3940256099942544/2934735716</string>
+	<key>AD_UNIT_ID_FOR_INTERSTITIAL_TEST</key>
+	<string>ca-app-pub-3940256099942544/4411468910</string>
+	<key>CLIENT_ID</key>
+	<string>152971649052-1l13d1d7jon9jd0s3gochhdtib09kno9.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.152971649052-1l13d1d7jon9jd0s3gochhdtib09kno9</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDwXU6N_w45Ramd8Y5e0NJkFrLEgV2IRhg</string>
+	<key>GCM_SENDER_ID</key>
+	<string>152971649052</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.numericdesign.Heartful</string>
+	<key>PROJECT_ID</key>
+	<string>heartful-numericdesign</string>
+	<key>STORAGE_BUCKET</key>
+	<string>heartful-numericdesign.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<true/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<false/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:152971649052:ios:83c5b379cdfea01a</string>
+	<key>DATABASE_URL</key>
+	<string>https://heartful-numericdesign.firebaseio.com</string>
+</dict>
+</plist>

@@ -1,0 +1,33 @@
+{
+  'version': 0,
+  'case-sensitive': 'false',
+  'roots': [
+    {
+      'type': 'directory',
+      'name': "/Users/runkai/Documents/Xcode Projects/Heartful/build/Debug-iphoneos/Spring/Spring.framework/Headers",
+      'contents': [
+        {
+          'type': 'file',
+          'name': "Spring-Swift.h",
+          'external-contents': "/Users/runkai/Documents/Xcode Projects/Heartful/build/Debug-iphoneos/Spring/Spring.framework/Headers/Spring-Swift.h"
+        },
+        {
+          'type': 'file',
+          'name': "Spring-umbrella.h",
+          'external-contents': "/Users/runkai/Documents/Xcode Projects/Heartful/Pods/Target Support Files/Spring/Spring-umbrella.h"
+        }
+      ]
+    },
+    {
+      'type': 'directory',
+      'name': "/Users/runkai/Documents/Xcode Projects/Heartful/build/Debug-iphoneos/Spring/Spring.framework/Modules",
+      'contents': [
+        {
+          'type': 'file',
+          'name': "module.modulemap",
+          'external-contents': "/Users/runkai/Documents/Xcode Projects/Heartful/Pods/../build/Pods.build/Debug-iphoneos/Spring.build/module.modulemap"
+        }
+      ]
+    }
+  ]
+}

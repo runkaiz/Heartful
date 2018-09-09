@@ -1,0 +1,10 @@
+framework module MKRingProgressView {
+  umbrella header "MKRingProgressView-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module MKRingProgressView.__Swift {
+    exclude header "MKRingProgressView-Swift.h"
+}

@@ -53,10 +53,10 @@ class DashboardTableViewController: UITableViewController {
         tableView.estimatedRowHeight = tableView.rowHeight
         tableView.rowHeight = UITableView.automaticDimension
         pieChart.animate(withDuration: 1.0)
-        pieChart.lineWidth = 14
+        pieChart.lineWidth = 25
         pieChart.radiusScaleFactor = 0.5
         pieChart.title = "\(Int(HeartRateStabilityCalculator.getLeastTarget()))bpm ~ \(Int(HeartRateStabilityCalculator.getMostTarget()))bpm"
-        pieChart.text = globalVariable.startDates[0]
+        pieChart.text = globalVariable.startDates[globalVariable.row]
         pieChart.noDataText = "You do not have any data"
         pieChart.drawsClockwise = true
         

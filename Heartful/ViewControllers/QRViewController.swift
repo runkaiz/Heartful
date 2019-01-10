@@ -11,6 +11,7 @@ import UIKit
 class QRViewController: UIViewController {
 
     @IBOutlet var QRCode: UIImageView!
+    @IBOutlet var shareButton: UIButton!
     
     var qrcodeImage: CIImage!
     @IBOutlet var slider: UISlider!
@@ -19,6 +20,7 @@ class QRViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        shareButton.layer.cornerRadius = 4
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -48,16 +50,9 @@ class QRViewController: UIViewController {
                 name = globalVariable.userName
             }
             
-            var identity = String()
-            
-            if globalVariable.verionData == QRSharingIdentificationHistoryMenu.original.rawValue {
-                
-                identity = QRSharingIdentificationHistoryMenu.original.rawValue
-            }
-            
             var array = String()
             
-            array = identity + seperator + numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name
+            array = numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name
             
             let data = array.data(using: String.Encoding.isoLatin1, allowLossyConversion: false)
             
@@ -102,5 +97,17 @@ class QRViewController: UIViewController {
     @IBAction func changeImageViewScale(_ sender: Any) {
         
         QRCode.transform = CGAffineTransform(scaleX: CGFloat(slider.value), y: CGFloat(slider.value))
+    }
+    
+    @IBAction func shareClicked(_ sender: UIButton) {
+        let imageToShare = [ QRCode.image! ]
+        let activityViewController = UIActivityViewController(activityItems: imageToShare, applicationActivities: nil)
+        activityViewController.popoverPresentationController?.sourceView = self.view // so that iPads won't crash
+        
+        // exclude some activity types from the list (optional)
+        activityViewController.excludedActivityTypes = [UIActivity.ActivityType.airDrop]
+        
+        // present the view controller
+        self.present(activityViewController, animated: true, completion: nil)
     }
 }

@@ -60,7 +60,6 @@ class WorkoutTableViewController: UITableViewController {
             with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
                           constantDelay: 0))
             globalVariable.isFirstTimeReload = false
-            _ = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
         }
         else {
             tableView.reloadData()
@@ -75,15 +74,12 @@ class WorkoutTableViewController: UITableViewController {
         
         let startDate = globalVariable.startDates[indexPath.row]
         let endDate = globalVariable.endDates[indexPath.row]
+        globalVariable.row = indexPath.row
         
-        SVProgressHUD.show()
-        DispatchQueue.global(qos: .default).async(execute: {
+        DispatchQueue.main.async {
             // time-consuming task
             self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: false)
-            DispatchQueue.main.async(execute: {
-                SVProgressHUD.dismiss()
-            })
-        })
+        }
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -110,7 +106,6 @@ class WorkoutTableViewController: UITableViewController {
     }
     
     func tableView(tableView: UITableView, canEditRowAtIndexPath indexPath: NSIndexPath) -> Bool {
-        
         return true
     }
     
@@ -149,8 +144,7 @@ class WorkoutTableViewController: UITableViewController {
         
         let share = UITableViewRowAction(style: .normal, title: "Share") {action, index in
             
-            SVProgressHUD.show()
-            DispatchQueue.global(qos: .default).async(execute: {
+            DispatchQueue.main.async(execute: {
                 // time-consuming task
                 self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: true)
             })
@@ -187,7 +181,6 @@ class WorkoutTableViewController: UITableViewController {
             }
             for sample in samples {
                 let bpmDuringWorkout = sample.quantity.doubleValue(for: HKUnit.heartRate())
-                
                 globalVariable.bpmDuringWorkout.append(Int(bpmDuringWorkout))
             }
             
@@ -317,10 +310,10 @@ class WorkoutTableViewController: UITableViewController {
                             globalVariable.userName = (userID?.nameComponents?.givenName)! + " " + (userID?.nameComponents?.familyName)!
                             
                             DispatchQueue.main.async {
-                                self.performSegue(withIdentifier: "qr", sender: self)
                                 DispatchQueue.main.async(execute: {
                                     SVProgressHUD.dismiss()
                                 })
+                                self.performSegue(withIdentifier: "qr", sender: self)
                             }
                         })
                     }

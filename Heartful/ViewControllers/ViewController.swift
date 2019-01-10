@@ -81,27 +81,6 @@ class ViewController: UIViewController {
         
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        if globalVariable.devAlertDismissed == false {
-            let alertAppearance = SCLAlertView.SCLAppearance(
-                showCloseButton: false
-            )
-            
-            let alert = SCLAlertView(appearance: alertAppearance)
-            
-            alert.addButton("Dismiss") {
-                
-                globalVariable.devAlertDismissed = true
-            }
-            
-            UINotificationFeedbackGenerator().notificationOccurred(.warning)
-            
-            alert.showWarning("Alert!", subTitle: "This is an app in development, if you have any concern of its functionalities, please contact the developer.")
-        }
-    }
-    
     @objc func updateGraph(notification: Notification) {
         print(notification.object!)
     }

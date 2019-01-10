@@ -3,14 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 51;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		B2008E2420F48498002F1B30 /* LineGraphTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2008E2320F48498002F1B30 /* LineGraphTableViewCell.swift */; };
 		B2008E2620F48B8B002F1B30 /* UIColor+colorFromHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2008E2520F48B8B002F1B30 /* UIColor+colorFromHex.swift */; };
 		B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */; };
-		B223FDC321E55CCD00566D69 /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B223FDC221E55CCD00566D69 /* ResearchKit.framework */; };
 		B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28B20C8699E00F3CB7C /* AppDelegate.swift */; };
 		B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B231A28D20C8699E00F3CB7C /* ViewController.swift */; };
 		B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B231A29220C869A000F3CB7C /* Assets.xcassets */; };
@@ -22,6 +21,9 @@
 		B252D696211484C9000FCD0C /* Numeric_Design_Toolkit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B252D68F211484C9000FCD0C /* Numeric_Design_Toolkit.framework */; };
 		B252D697211484C9000FCD0C /* Numeric_Design_Toolkit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B252D68F211484C9000FCD0C /* Numeric_Design_Toolkit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B252D69D211484F4000FCD0C /* Numeric Tool.swift in Sources */ = {isa = PBXBuildFile; fileRef = B252D69C211484F4000FCD0C /* Numeric Tool.swift */; };
+		B28F00DD21E6D5E50049D5C9 /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B223FDC221E55CCD00566D69 /* ResearchKit.framework */; settings = {ATTRIBUTES = (Required, ); }; };
+		B28F00DE21E6D6D70049D5C9 /* ResearchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B223FDC221E55CCD00566D69 /* ResearchKit.framework */; };
+		B28F00DF21E6D6D70049D5C9 /* ResearchKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B223FDC221E55CCD00566D69 /* ResearchKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B292567B20C887920032A26B /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567A20C887920032A26B /* HealthKitManager.swift */; };
 		B292567D20C887950032A26B /* UnitConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292567C20C887940032A26B /* UnitConverter.swift */; };
 		B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */; };
@@ -62,6 +64,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				B28F00DF21E6D6D70049D5C9 /* ResearchKit.framework in Embed Frameworks */,
 				B252D697211484C9000FCD0C /* Numeric_Design_Toolkit.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
@@ -99,6 +102,12 @@
 		B252D691211484C9000FCD0C /* Numeric_Design_Toolkit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Numeric_Design_Toolkit.h; sourceTree = "<group>"; };
 		B252D692211484C9000FCD0C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B252D69C211484F4000FCD0C /* Numeric Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Numeric Tool.swift"; sourceTree = "<group>"; };
+		B28F00D121E6D5E50049D5C9 /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28F00D321E6D5E50049D5C9 /* QRCodeReader.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = QRCodeReader.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28F00D521E6D5E50049D5C9 /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28F00D721E6D5E50049D5C9 /* ScrollableGraphView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ScrollableGraphView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28F00D921E6D5E50049D5C9 /* SVProgressHUD.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SVProgressHUD.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28F00DB21E6D5E50049D5C9 /* TableViewReloadAnimation.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TableViewReloadAnimation.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B292567A20C887920032A26B /* HealthKitManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		B292567C20C887940032A26B /* UnitConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConverter.swift; sourceTree = "<group>"; };
 		B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateStabilityCalculator.swift; sourceTree = "<group>"; };
@@ -132,8 +141,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B223FDC321E55CCD00566D69 /* ResearchKit.framework in Frameworks */,
+				B28F00DD21E6D5E50049D5C9 /* ResearchKit.framework in Frameworks */,
 				B252D696211484C9000FCD0C /* Numeric_Design_Toolkit.framework in Frameworks */,
+				B28F00DE21E6D6D70049D5C9 /* ResearchKit.framework in Frameworks */,
 				B23ADA3120EA5AE5007F080A /* CloudKit.framework in Frameworks */,
 				B231A2A020C869F200F3CB7C /* HealthKit.framework in Frameworks */,
 				BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */,
@@ -182,6 +192,12 @@
 		B231A29E20C869F200F3CB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B28F00D121E6D5E50049D5C9 /* MKRingProgressView.framework */,
+				B28F00D321E6D5E50049D5C9 /* QRCodeReader.framework */,
+				B28F00D521E6D5E50049D5C9 /* SCLAlertView.framework */,
+				B28F00D721E6D5E50049D5C9 /* ScrollableGraphView.framework */,
+				B28F00D921E6D5E50049D5C9 /* SVProgressHUD.framework */,
+				B28F00DB21E6D5E50049D5C9 /* TableViewReloadAnimation.framework */,
 				B223FDC221E55CCD00566D69 /* ResearchKit.framework */,
 				B23ADA3020EA5AE5007F080A /* CloudKit.framework */,
 				B231A29F20C869F200F3CB7C /* HealthKit.framework */,
@@ -338,7 +354,7 @@
 				};
 			};
 			buildConfigurationList = B231A28320C8699E00F3CB7C /* Build configuration list for PBXProject "Heartful" */;
-			compatibilityVersion = "Xcode 9.3";
+			compatibilityVersion = "Xcode 10.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (

@@ -7,10 +7,10 @@
 //
 
 import UIKit
-import ResearchKit
 import AudioToolbox
 import SCLAlertView
 import ScrollableGraphView
+import ResearchKit
 
 class DashboardTableViewController: UITableViewController {
     

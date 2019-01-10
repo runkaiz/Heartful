@@ -1,90 +1,25 @@
 PODS:
-  - AAViewAnimator (0.1.1)
-  - Firebase/Auth (5.4.1):
-    - Firebase/CoreOnly
-    - FirebaseAuth (= 5.0.2)
-  - Firebase/Core (5.4.1):
-    - Firebase/CoreOnly
-    - FirebaseAnalytics (= 5.0.1)
-  - Firebase/CoreOnly (5.4.1):
-    - FirebaseCore (= 5.0.6)
-  - Firebase/Messaging (5.4.1):
-    - Firebase/CoreOnly
-    - FirebaseMessaging (= 3.0.3)
-  - FirebaseAnalytics (5.0.1):
-    - FirebaseCore (~> 5.0)
-    - FirebaseInstanceID (~> 3.0)
-    - "GoogleToolboxForMac/NSData+zlib (~> 2.1)"
-    - nanopb (~> 0.3)
-  - FirebaseAuth (5.0.2):
-    - FirebaseCore (~> 5.0)
-    - GTMSessionFetcher/Core (~> 1.1)
-  - FirebaseCore (5.0.6):
-    - "GoogleToolboxForMac/NSData+zlib (~> 2.1)"
-  - FirebaseInstanceID (3.1.1):
-    - FirebaseCore (~> 5.0)
-  - FirebaseMessaging (3.0.3):
-    - FirebaseCore (~> 5.0)
-    - FirebaseInstanceID (~> 3.0)
-    - GoogleToolboxForMac/Logger (~> 2.1)
-    - Protobuf (~> 3.1)
-  - FirebaseUI/Auth (5.1.2):
-    - Firebase/Auth (~> 5.0)
-  - GoogleToolboxForMac/Defines (2.1.4)
-  - GoogleToolboxForMac/Logger (2.1.4):
-    - GoogleToolboxForMac/Defines (= 2.1.4)
-  - "GoogleToolboxForMac/NSData+zlib (2.1.4)":
-    - GoogleToolboxForMac/Defines (= 2.1.4)
-  - GTMSessionFetcher/Core (1.1.15)
-  - lottie-ios (2.5.0)
-  - MKRingProgressView (2.0.1)
-  - nanopb (0.3.8):
-    - nanopb/decode (= 0.3.8)
-    - nanopb/encode (= 0.3.8)
-  - nanopb/decode (0.3.8)
-  - nanopb/encode (0.3.8)
-  - Protobuf (3.6.0)
-  - QRCodeReader.swift (8.2.0)
-  - ResearchKit (1.5.2)
+  - MKRingProgressView (2.2)
+  - QRCodeReader.swift (9.0.1)
   - SCLAlertView (0.8)
-  - ScrollableGraphView (4.0.5)
+  - ScrollableGraphView (4.0.6)
   - SVProgressHUD (2.2.5)
-  - SwiftLint (0.26.0)
+  - SwiftLint (0.29.3)
   - TableViewReloadAnimation (0.0.5)
 
 DEPENDENCIES:
-  - AAViewAnimator
-  - Firebase/Core
-  - Firebase/Messaging
-  - FirebaseUI/Auth
-  - lottie-ios
-  - MKRingProgressView
-  - QRCodeReader.swift (= 8.2.0)
-  - ResearchKit
-  - SCLAlertView
-  - ScrollableGraphView
-  - SVProgressHUD
+  - MKRingProgressView (~> 2.2)
+  - QRCodeReader.swift
+  - SCLAlertView (~> 0.8)
+  - ScrollableGraphView (~> 4.0.6)
+  - SVProgressHUD (~> 2.2.5)
   - SwiftLint
   - TableViewReloadAnimation (~> 0.0.5)
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
-    - AAViewAnimator
-    - Firebase
-    - FirebaseAnalytics
-    - FirebaseAuth
-    - FirebaseCore
-    - FirebaseInstanceID
-    - FirebaseMessaging
-    - FirebaseUI
-    - GoogleToolboxForMac
-    - GTMSessionFetcher
-    - lottie-ios
     - MKRingProgressView
-    - nanopb
-    - Protobuf
     - QRCodeReader.swift
-    - ResearchKit
     - SCLAlertView
     - ScrollableGraphView
     - SVProgressHUD
@@ -92,28 +27,14 @@ SPEC REPOS:
     - TableViewReloadAnimation
 
 SPEC CHECKSUMS:
-  AAViewAnimator: e9e3095db16f89e76dc4ad9b42f45e47155df1a5
-  Firebase: 355bd535bfdacaa82a7fe8d9784115edefd6fc03
-  FirebaseAnalytics: b3628aea54c50464c32c393fb2ea032566e7ecc2
-  FirebaseAuth: 096e457cdd4274412a66c4a35874787e411f5a03
-  FirebaseCore: 4c28e3b9708ba48a765e76515f913a71596eb5dd
-  FirebaseInstanceID: f3f0657372592ecdfdfe2cac604a5a75758376a6
-  FirebaseMessaging: f43eb0c0e1da096e659de6f713038e74862a62cd
-  FirebaseUI: c930d31e685bc8839d5eef17ab5405a1bd473240
-  GoogleToolboxForMac: 91c824d21e85b31c2aae9bb011c5027c9b4e738f
-  GTMSessionFetcher: 5fa5b80fd20e439ef5f545fb2cb3ca6c6714caa2
-  lottie-ios: d699fdee68d7b63e721d949388b015fef1aaa4ac
-  MKRingProgressView: a2adeddfff0ea03f0fb7f8b108f3f77176db3bb5
-  nanopb: 5601e6bca2dbf1ed831b519092ec110f66982ca3
-  Protobuf: 0fc0ad8bec688b2a3017a139953e01374fedbd5f
-  QRCodeReader.swift: 003eb32f18a5a675b936ec82ba0ff368cddbff45
-  ResearchKit: a5770681dd61afddd3d1f24d232b9abf00cba454
+  MKRingProgressView: 6a8eb219f65d1f7ac27ad1986a4f42160b2f7640
+  QRCodeReader.swift: 96292a5612fbc2fd9a0b26f93fa5164c8d02f59d
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
-  ScrollableGraphView: 6386dbae8d92e8ec9fda9f386f2ba6e2c90c59a3
+  ScrollableGraphView: 4af35d4ea9ecdec665d34a74da51da161ddff8ac
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
-  SwiftLint: f6b83e8d95ee1e91e11932d843af4fdcbf3fc764
+  SwiftLint: bfa7ca7b4d170cfaf0d236ca3ffd969e88a2f002
   TableViewReloadAnimation: f3a4c4048efbc56331be98075f26a2e533a14c16
 
-PODFILE CHECKSUM: 2814ee25fb9a3b97bf3efd2cdbc3ba330e3fc301
+PODFILE CHECKSUM: 41eef916414a7f2490a6611fcc333d726b84e125
 
 COCOAPODS: 1.5.2

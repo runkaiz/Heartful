@@ -6,8 +6,8 @@
 //  Copyright © 2018 Numeric Design. All rights reserved.
 //
 
-import ResearchKit
 import ScrollableGraphView
+import ResearchKit
 
 class PieChartDataSource: NSObject, ORKPieChartViewDataSource {
     // MARK: Types

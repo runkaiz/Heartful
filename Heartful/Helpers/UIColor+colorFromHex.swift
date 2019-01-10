@@ -14,7 +14,8 @@ extension UIColor {
             
             // Remove the leading "#"
             if(hexString[hexString.startIndex] == "#") {
-                cleanedHexString = hexString.substring(from: hexString.index(hexString.startIndex, offsetBy: 1))
+                let reqIndex = hexString.index(hexString.startIndex, offsetBy: 1)
+                cleanedHexString = String(hexString[..<reqIndex])
             }
             
             // TODO: Other cleanup. Allow for a "short" hex string, i.e., "#fff"

@@ -8,11 +8,9 @@
 
 import UIKit
 import HealthKit
-import ResearchKit
 import SCLAlertView
 import AudioToolbox
 import Numeric_Design_Toolkit
-import Lottie
 
 struct VersionFetch: Codable {
     let code: String?
@@ -27,6 +25,10 @@ class ViewController: UIViewController {
     @IBOutlet var calcButton: UIButton!
     let healthStore = HKHealthStore()
     
+    override var preferredStatusBarStyle : UIStatusBarStyle {
+        return .lightContent
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -40,24 +42,12 @@ class ViewController: UIViewController {
             HealthKitManager.requestPermissions()
             //print("Yes, HealthKit is Available")
         } else {
-            //print("There is a problem accessing HealthKit")
+            print("There is a problem accessing HealthKit")
         }
         
-        NotificationCenter.default.addObserver(self,
-                                               selector: #selector(updateGraph(notification:)),
-                                               name: NSNotification.Name(rawValue: "HeartRateDataAvailable"),
-                                               object: nil)
-        
+        NotificationCenter.default.addObserver(self, selector: #selector(updateGraph(notification:)), name: NSNotification.Name(rawValue: "HeartRateDataAvailable"), object: nil)
         
         HealthKitManager().requestAge()
-        
-        /*
-        let animationView = LOTAnimationView(name: "heartBeat")
-        self.calcButton.addSubview(animationView)
-        animationView.play{ (finished) in
-            // Do Something
-        }
- */
     }
     
     func addCalcButton() {
@@ -94,34 +84,8 @@ class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        guard let url = URL(string: "http://numericdesign.org/services/QRSharingIdentificationCodeService.php") else { return }
-        URLSession.shared.dataTask(with: url) { (data, response
-            , error) in
-            guard let data = data else { return }
-            do {
-                let decoder = JSONDecoder()
-                
-                let backToString = String(data: data, encoding: String.Encoding.utf8)
-                
-                let modified1 = String((backToString?.dropFirst())!)
-                let modified2 = String(modified1.dropLast())
-                
-                let finalised = modified2.data(using: String.Encoding.utf8)
-                
-                let verionData = try decoder.decode(VersionFetch.self, from: finalised!)
-                
-                print(verionData.code!)
-                
-                globalVariable.verionData = verionData.code!
-                
-            } catch let err {
-                print("Err", err)
-            }
-            }.resume()
-        
         if globalVariable.devAlertDismissed == false {
             let alertAppearance = SCLAlertView.SCLAppearance(
-            
                 showCloseButton: false
             )
             

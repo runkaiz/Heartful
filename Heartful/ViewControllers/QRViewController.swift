@@ -61,8 +61,6 @@ class QRViewController: UIViewController {
             
             let data = array.data(using: String.Encoding.isoLatin1, allowLossyConversion: false)
             
-            print("-------------\(array)-------------")
-            
             let filter = CIFilter(name: "CIQRCodeGenerator")
             
             filter?.setValue(data, forKey: "inputMessage")

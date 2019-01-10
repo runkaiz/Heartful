@@ -7,10 +7,7 @@
 //
 
 import UIKit
-import Firebase
 import UserNotifications
-import FirebaseMessaging
-import FirebaseUI
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -23,7 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         if shortcutItem.type == "weekly_report" {
             
             let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            let targetVC = storyboard.instantiateViewController(withIdentifier :"reportViewController") as! ReportViewController
+            _ = storyboard.instantiateViewController(withIdentifier :"reportViewController") as! ReportViewController
             
             completionHandler(true)
         } else {
@@ -32,20 +29,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
     }
     
-    internal func application(_ app: UIApplication, open url: URL,
-                     options: [UIApplication.OpenURLOptionsKey : Any]) -> Bool {
-        let sourceApplication = options[UIApplication.OpenURLOptionsKey.sourceApplication] as! String?
-        if FUIAuth.defaultAuthUI()?.handleOpen(url, sourceApplication: sourceApplication) ?? false {
-            return true
-        }
-        // other URL handling goes here.
-        return false
-    }
-    
-    internal func application(_ application: UIApplication,
-                             didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        FirebaseApp.configure()
-        Messaging.messaging().delegate = self
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         if #available(iOS 10.0, *) {
             // For iOS 10 display notification (sent via APNS)
             UNUserNotificationCenter.current().delegate = self
@@ -61,9 +45,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         application.registerForRemoteNotifications()
-        
-        application.statusBarStyle = .lightContent
-        // [END register_for_notifications]
 
         return true
     }
@@ -134,18 +115,5 @@ extension AppDelegate : UNUserNotificationCenterDelegate {
         
         completionHandler()
     }
-}
-// [END ios_10_message_handling]
-
-extension AppDelegate : MessagingDelegate {
-    // [START refresh_token]
-    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String) {
-        print("Firebase registration token: \(fcmToken)")
-    }
-    
-    func messaging(_ messaging: Messaging, didReceive remoteMessage: MessagingRemoteMessage) {
-        print("Received data message: \(remoteMessage.appData)")
-    }
-    // [END ios_10_data_message]
 }
 

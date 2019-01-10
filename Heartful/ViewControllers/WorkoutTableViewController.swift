@@ -60,7 +60,7 @@ class WorkoutTableViewController: UITableViewController {
             with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
                           constantDelay: 0))
             globalVariable.isFirstTimeReload = false
-            let alert = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
+            _ = SCLAlertView().showNotice("Notice", subTitle: "The app is going request permission to look you up by email, the only information we are using is your name. But if you are worried or uncleared about this feature, please go to this site: http://www.heartful.numericdesign.org/forum/t/2")
         }
         else {
             tableView.reloadData()
@@ -87,7 +87,6 @@ class WorkoutTableViewController: UITableViewController {
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
-        
         return 1
     }
 
@@ -229,13 +228,13 @@ class WorkoutTableViewController: UITableViewController {
             dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
             let date = dateFormatter.date(from: startDate)!
             
-            let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
+            let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner")
             let record = CKRecord(recordType: "Workout")
             record[.title] = globalVariable.workoutName[row]
             record[.date] = date
             record[.information] = globalVariable.workoutHeartRateToSave
             
-            container.privateCloudDatabase.save(record) {[unowned self] _, error in
+            container.privateCloudDatabase.save(record) {_, error in
                 DispatchQueue.main.async {
                     
                     if let error = error {
@@ -248,7 +247,6 @@ class WorkoutTableViewController: UITableViewController {
                     }
                 }
             }
-            
         }
         
         HealthKitManager.healthStore.execute(query)
@@ -272,7 +270,7 @@ class WorkoutTableViewController: UITableViewController {
         
         if totalCount != -1 {
             
-            for i in 0...totalCount {
+            for _ in 0...totalCount {
                 
                 if bpmDuringWorkout[counter] <= Int(mostTarget) && bpmDuringWorkout[counter] >= Int(leastTarget) {
                     globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1
@@ -397,7 +395,7 @@ class WorkoutTableViewController: UITableViewController {
                 }
             }
             
-            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
         })
     }
 }

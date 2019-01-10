@@ -22,10 +22,26 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera is needed to scan QR Codes</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>This app requires your heart rate and workout data to provide accurate and useful information and improve user experiances. And this app needs your personal informations like your age to provide you better calculated results.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app requires your heart rate and workout data to provide accurate and useful information and improve user experiances. And this app needs your personal informations like your age to provide you better calculated results.</string>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Weekly Report</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>weekly_report</string>
+		</dict>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -34,27 +50,11 @@
 	<array>
 		<string>armv7</string>
 	</array>
-	<key>UIApplicationShortcutItems</key>
-	<array>
-		<dict>
-			<key>UIApplicationShortcutItemType</key>
-			<string>weekly_report</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Weekly Report</string>
-		</dict>
-	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>The camera is needed to scan QR Codes</string>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
-	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<false/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
 </dict>
 </plist>

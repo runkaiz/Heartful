@@ -13,7 +13,7 @@ import SCLAlertView
 
 class EditViewController: UIViewController {
 
-    let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
+    let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner")
     var privateDatabase: CKDatabase?
     var currentRecord: CKRecord?
     var recordZone: CKRecordZone?

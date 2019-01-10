@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5D2659262937FC12CA1F1960A17FA484"
+               BlueprintIdentifier = "D9A5C2DBC506D7D90AEAA5F6787922B1"
                BlueprintName = "QRCodeReader.swift"
                ReferencedContainer = "container:Pods.xcodeproj"
                BuildableName = "QRCodeReader.swift.framework">

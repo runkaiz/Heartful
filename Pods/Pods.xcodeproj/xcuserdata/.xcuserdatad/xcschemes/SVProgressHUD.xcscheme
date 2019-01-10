@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0E5CA4B3BCB92C139A37D6E1627A4C0D"
+               BlueprintIdentifier = "C4A6364A8BB3FC83C88AE8B72F4EE28B"
                BlueprintName = "SVProgressHUD"
                ReferencedContainer = "container:Pods.xcodeproj"
                BuildableName = "SVProgressHUD.framework">

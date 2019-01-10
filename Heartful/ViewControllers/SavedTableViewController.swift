@@ -11,7 +11,6 @@ import CloudKit
 import SVProgressHUD
 import SCLAlertView
 import HealthKit
-import AAViewAnimator
 import AudioToolbox
 
 class SavedTableViewController: UITableViewController {
@@ -88,11 +87,11 @@ class SavedTableViewController: UITableViewController {
                         
                         let recordID = globalVariable.fetchedSavedWorkoutIDs[indexPath.row]
                         
-                        let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
+                        let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner")
                         let privateDB = container.privateCloudDatabase
                         
                         privateDB.delete(withRecordID: recordID) { (recordID, error) -> Void in
-                            guard let recordID = recordID else {
+                            guard recordID != nil else {
                                 print("Error deleting record: ", error!)
                                 return
                             }
@@ -123,7 +122,7 @@ class SavedTableViewController: UITableViewController {
                             }
                         }
                         
-                        CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+                        CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
                         
                         DispatchQueue.main.async(execute: {
                             SVProgressHUD.dismiss()
@@ -178,7 +177,7 @@ class SavedTableViewController: UITableViewController {
                 }
             }
             
-            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
+            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
         })
     }
     
@@ -250,7 +249,7 @@ class SavedTableViewController: UITableViewController {
         
         if totalCount != -1 {
             
-            for i in 0...totalCount {
+            for _ in 0...totalCount {
                 
                 if bpm[counter] <= Int(mostTarget) && bpm[counter] >= Int(leastTarget) {
                     globalVariable.stableHeartRate = globalVariable.stableHeartRate + 1

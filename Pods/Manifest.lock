@@ -3,18 +3,14 @@ PODS:
   - QRCodeReader.swift (9.0.1)
   - SCLAlertView (0.8)
   - ScrollableGraphView (4.0.6)
-  - SVProgressHUD (2.2.5)
-  - SwiftLint (0.29.3)
   - TableViewReloadAnimation (0.0.5)
 
 DEPENDENCIES:
-  - MKRingProgressView (~> 2.2)
+  - MKRingProgressView
   - QRCodeReader.swift
-  - SCLAlertView (~> 0.8)
-  - ScrollableGraphView (~> 4.0.6)
-  - SVProgressHUD (~> 2.2.5)
-  - SwiftLint
-  - TableViewReloadAnimation (~> 0.0.5)
+  - SCLAlertView
+  - ScrollableGraphView
+  - TableViewReloadAnimation
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
@@ -22,8 +18,6 @@ SPEC REPOS:
     - QRCodeReader.swift
     - SCLAlertView
     - ScrollableGraphView
-    - SVProgressHUD
-    - SwiftLint
     - TableViewReloadAnimation
 
 SPEC CHECKSUMS:
@@ -31,10 +25,8 @@ SPEC CHECKSUMS:
   QRCodeReader.swift: 96292a5612fbc2fd9a0b26f93fa5164c8d02f59d
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   ScrollableGraphView: 4af35d4ea9ecdec665d34a74da51da161ddff8ac
-  SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
-  SwiftLint: bfa7ca7b4d170cfaf0d236ca3ffd969e88a2f002
   TableViewReloadAnimation: f3a4c4048efbc56331be98075f26a2e533a14c16
 
-PODFILE CHECKSUM: 41eef916414a7f2490a6611fcc333d726b84e125
+PODFILE CHECKSUM: 9ef75977cef9ab01019c3e6e0a18d8f3f1cf544e
 
 COCOAPODS: 1.5.2

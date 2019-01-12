@@ -37,4 +37,5 @@ open class globalVariable {
     public static var isFromCloud = Bool()
     public static var isFirstTimeReload = true
     public static var userName = String()
+    public static var recievedData = [[String]]()
 }

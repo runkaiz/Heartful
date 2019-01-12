@@ -30,17 +30,6 @@ class DashboardTableViewController: UITableViewController {
     
     // MARK: UIViewController
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        if globalVariable.detailed == true {
-            
-        }
-        else {
-            
-        }
-    }
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         

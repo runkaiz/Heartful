@@ -50,11 +50,6 @@ class ViewController: UIViewController {
         HealthKitManager().requestAge()
     }
     
-    func addCalcButton() {
-        
-        
-    }
-    
     func registerSettingsBundle() {
         let appDefaults = [String:AnyObject]()
         UserDefaults.standard.register(defaults: appDefaults)
@@ -71,9 +66,8 @@ class ViewController: UIViewController {
         }
     }
     
-    @IBAction func calc(_ sender: Any) {
+    @IBAction func calc(_ sender: UIButton) {
         fetchWorkoutData()
-        
     }
     
     override func didReceiveMemoryWarning() {

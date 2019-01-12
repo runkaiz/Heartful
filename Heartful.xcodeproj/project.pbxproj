@@ -31,19 +31,17 @@
 		B295082620E66D6D005A809B /* WorkoutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */; };
 		B29D607620CCA09E00788D9B /* DashboardTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */; };
 		B29D607920CCA32000788D9B /* ChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D607820CCA31F00788D9B /* ChartDataSource.swift */; };
-		B2AD45A62100728100A07296 /* ReportViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AD45A52100728100A07296 /* ReportViewController.swift */; };
 		B2AD45AA21007EA600A07296 /* SharedCollectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AD45A921007EA600A07296 /* SharedCollectionViewController.swift */; };
 		B2AF162120F21AEE002534F1 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2AF162020F21AEE002534F1 /* Notifications.swift */; };
 		B2B2CBC4210B043F003C5507 /* QRViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B2CBC3210B043F003C5507 /* QRViewController.swift */; };
-		B2B2CBC6210DDA3E003C5507 /* QRSharingIdentificationHistoryMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B2CBC5210DDA3E003C5507 /* QRSharingIdentificationHistoryMenu.swift */; };
 		B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */; };
-		B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BA44E620ECFC0E009437A7 /* EditViewController.swift */; };
 		B2C4E0E920E88F9C001E5F3B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0E820E88F9C001E5F3B /* Settings.bundle */; };
 		B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C4E0EE20E8965E001E5F3B /* InfoPlist.strings */; };
 		B2CBAD5320EF848600A7A49C /* SettingsBundleHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CBAD5220EF848600A7A49C /* SettingsBundleHelper.swift */; };
 		B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */; };
-		B2F8F36F2110589200A14F53 /* buttonOff.json in Resources */ = {isa = PBXBuildFile; fileRef = B2F8F36E2110589200A14F53 /* buttonOff.json */; };
-		B2F8F3712110589D00A14F53 /* buttonOn.json in Resources */ = {isa = PBXBuildFile; fileRef = B2F8F3702110589D00A14F53 /* buttonOn.json */; };
+		B2F2A38F21E82DE000BF3213 /* SharedCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F2A38E21E82DE000BF3213 /* SharedCollectionViewCell.swift */; };
+		B2F2A39121E97C8300BF3213 /* ResultRecievedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F2A39021E97C8300BF3213 /* ResultRecievedViewController.swift */; };
+		B2F2A39321EA669F00BF3213 /* RecievedChartDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F2A39221EA669F00BF3213 /* RecievedChartDataSource.swift */; };
 		BD2C2B4D5B9EF2FD84DBB212 /* Pods_Heartful.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */; };
 /* End PBXBuildFile section */
 
@@ -115,14 +113,11 @@
 		B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTableViewCell.swift; sourceTree = "<group>"; };
 		B29D607520CCA09D00788D9B /* DashboardTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardTableViewController.swift; sourceTree = "<group>"; };
 		B29D607820CCA31F00788D9B /* ChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChartDataSource.swift; sourceTree = "<group>"; };
-		B2AD45A52100728100A07296 /* ReportViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportViewController.swift; sourceTree = "<group>"; };
 		B2AD45A921007EA600A07296 /* SharedCollectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCollectionViewController.swift; sourceTree = "<group>"; };
 		B2AED4D920F2233E0094B175 /* Heartful.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartful.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2AF162020F21AEE002534F1 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		B2B2CBC3210B043F003C5507 /* QRViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QRViewController.swift; sourceTree = "<group>"; };
-		B2B2CBC5210DDA3E003C5507 /* QRSharingIdentificationHistoryMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRSharingIdentificationHistoryMenu.swift; sourceTree = "<group>"; };
 		B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedTableViewController.swift; sourceTree = "<group>"; };
-		B2BA44E620ECFC0E009437A7 /* EditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditViewController.swift; sourceTree = "<group>"; };
 		B2C4E0E820E88F9C001E5F3B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		B2C4E0ED20E8965E001E5F3B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2C4E0EF20E8977E001E5F3B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
@@ -131,8 +126,9 @@
 		B2C4E0F720E8982D001E5F3B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2CBAD5220EF848600A7A49C /* SettingsBundleHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBundleHelper.swift; sourceTree = "<group>"; };
 		B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariables.swift; sourceTree = "<group>"; };
-		B2F8F36E2110589200A14F53 /* buttonOff.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = buttonOff.json; sourceTree = "<group>"; };
-		B2F8F3702110589D00A14F53 /* buttonOn.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = buttonOn.json; sourceTree = "<group>"; };
+		B2F2A38E21E82DE000BF3213 /* SharedCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCollectionViewCell.swift; sourceTree = "<group>"; };
+		B2F2A39021E97C8300BF3213 /* ResultRecievedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultRecievedViewController.swift; sourceTree = "<group>"; };
+		B2F2A39221EA669F00BF3213 /* RecievedChartDataSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecievedChartDataSource.swift; sourceTree = "<group>"; };
 		CCD03CA0A74081A18EFF3600 /* Pods_Heartful.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Heartful.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -219,10 +215,9 @@
 		B292567F20C88D660032A26B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
-				B2F8F372211058B100A14F53 /* Animation */,
 				B2F1B4B620CCCDC800E10A62 /* GlobalVariables.swift */,
-				B2B2CBC5210DDA3E003C5507 /* QRSharingIdentificationHistoryMenu.swift */,
 				B29D607820CCA31F00788D9B /* ChartDataSource.swift */,
+				B2F2A39221EA669F00BF3213 /* RecievedChartDataSource.swift */,
 				B292567C20C887940032A26B /* UnitConverter.swift */,
 				B292567A20C887920032A26B /* HealthKitManager.swift */,
 				B292568020C88E370032A26B /* HeartRateStabilityCalculator.swift */,
@@ -243,21 +238,12 @@
 				B20BFDEC20D7A93600F7ECE9 /* WorkoutTableViewController.swift */,
 				B295082520E66D6D005A809B /* WorkoutTableViewCell.swift */,
 				B2BA44C620EAF4C1009437A7 /* SavedTableViewController.swift */,
-				B2BA44E620ECFC0E009437A7 /* EditViewController.swift */,
-				B2AD45A52100728100A07296 /* ReportViewController.swift */,
 				B2AD45A921007EA600A07296 /* SharedCollectionViewController.swift */,
+				B2F2A38E21E82DE000BF3213 /* SharedCollectionViewCell.swift */,
+				B2F2A39021E97C8300BF3213 /* ResultRecievedViewController.swift */,
 				B2B2CBC3210B043F003C5507 /* QRViewController.swift */,
 			);
 			path = ViewControllers;
-			sourceTree = "<group>";
-		};
-		B2F8F372211058B100A14F53 /* Animation */ = {
-			isa = PBXGroup;
-			children = (
-				B2F8F36E2110589200A14F53 /* buttonOff.json */,
-				B2F8F3702110589D00A14F53 /* buttonOn.json */,
-			);
-			path = Animation;
 			sourceTree = "<group>";
 		};
 		DE2F554413691B75C6643A0C /* Pods */ = {
@@ -420,11 +406,9 @@
 			files = (
 				B2C4E0E920E88F9C001E5F3B /* Settings.bundle in Resources */,
 				B231A2A220C86A2D00F3CB7C /* Main.storyboard in Resources */,
-				B2F8F36F2110589200A14F53 /* buttonOff.json in Resources */,
 				B231A29620C869A000F3CB7C /* LaunchScreen.storyboard in Resources */,
 				B231A29320C869A000F3CB7C /* Assets.xcassets in Resources */,
 				B2C4E0EC20E8965E001E5F3B /* InfoPlist.strings in Resources */,
-				B2F8F3712110589D00A14F53 /* buttonOn.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -448,7 +432,6 @@
 				"${BUILT_PRODUCTS_DIR}/MKRingProgressView/MKRingProgressView.framework",
 				"${BUILT_PRODUCTS_DIR}/QRCodeReader.swift/QRCodeReader.framework",
 				"${BUILT_PRODUCTS_DIR}/SCLAlertView/SCLAlertView.framework",
-				"${BUILT_PRODUCTS_DIR}/SVProgressHUD/SVProgressHUD.framework",
 				"${BUILT_PRODUCTS_DIR}/ScrollableGraphView/ScrollableGraphView.framework",
 				"${BUILT_PRODUCTS_DIR}/TableViewReloadAnimation/TableViewReloadAnimation.framework",
 			);
@@ -457,7 +440,6 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MKRingProgressView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/QRCodeReader.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SCLAlertView.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SVProgressHUD.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ScrollableGraphView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TableViewReloadAnimation.framework",
 			);
@@ -492,15 +474,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				B2AF162120F21AEE002534F1 /* Notifications.swift in Sources */,
-				B2AD45A62100728100A07296 /* ReportViewController.swift in Sources */,
 				B2CBAD5320EF848600A7A49C /* SettingsBundleHelper.swift in Sources */,
 				B20BFDED20D7A93600F7ECE9 /* WorkoutTableViewController.swift in Sources */,
+				B2F2A39321EA669F00BF3213 /* RecievedChartDataSource.swift in Sources */,
 				B292567D20C887950032A26B /* UnitConverter.swift in Sources */,
 				B2BA44C720EAF4C1009437A7 /* SavedTableViewController.swift in Sources */,
 				B2F1B4B720CCCDC800E10A62 /* GlobalVariables.swift in Sources */,
+				B2F2A39121E97C8300BF3213 /* ResultRecievedViewController.swift in Sources */,
 				B231A28E20C8699E00F3CB7C /* ViewController.swift in Sources */,
 				B292568120C88E370032A26B /* HeartRateStabilityCalculator.swift in Sources */,
-				B2BA44E720ECFC0E009437A7 /* EditViewController.swift in Sources */,
+				B2F2A38F21E82DE000BF3213 /* SharedCollectionViewCell.swift in Sources */,
 				B29D607920CCA32000788D9B /* ChartDataSource.swift in Sources */,
 				B2B2CBC4210B043F003C5507 /* QRViewController.swift in Sources */,
 				B231A28C20C8699E00F3CB7C /* AppDelegate.swift in Sources */,
@@ -510,7 +493,6 @@
 				B295082220E2369B005A809B /* WorkoutNameDict.swift in Sources */,
 				B292567B20C887920032A26B /* HealthKitManager.swift in Sources */,
 				B2AD45AA21007EA600A07296 /* SharedCollectionViewController.swift in Sources */,
-				B2B2CBC6210DDA3E003C5507 /* QRSharingIdentificationHistoryMenu.swift in Sources */,
 				B2008E2620F48B8B002F1B30 /* UIColor+colorFromHex.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

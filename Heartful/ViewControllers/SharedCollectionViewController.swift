@@ -9,35 +9,46 @@
 import UIKit
 import QRCodeReader
 import AVFoundation
-
-private let reuseIdentifier = "cell"
+import SCLAlertView
 
 class SharedCollectionViewController: UICollectionViewController, QRCodeReaderViewControllerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Register cell classes
-        self.collectionView!.register(UICollectionViewCell.self, forCellWithReuseIdentifier: reuseIdentifier)
-
         // Do any additional setup after loading the view.
+        if isKeyPresentInUserDefaults(key: "storedSharingData") == true {
+            globalVariable.recievedData = UserDefaults.standard.array(forKey: "storedSharingData") as! [[String]]
+        }
     }
 
     override func numberOfSections(in collectionView: UICollectionView) -> Int {
-        return globalVariable.friends.count
+        return 1
     }
 
 
     override func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 1
+        if isKeyPresentInUserDefaults(key: "storedSharingData") != true {
+            return 0
+        } else {
+            return (UserDefaults.standard.array(forKey: "storedSharingData")?.count)!
+        }
     }
 
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: reuseIdentifier, for: indexPath)
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! SharedCollectionViewCell
     
         // Configure the cell
-    
+        cell.title.text = globalVariable.recievedData[indexPath.row][6]
+        cell.name.text = globalVariable.recievedData[indexPath.row][5]
+        globalVariable.row = indexPath.row
+        
         return cell
+    }
+    
+    override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        globalVariable.row = indexPath.row
+        performSegue(withIdentifier: "recievedLoading", sender: self)
     }
     
     lazy var reader: QRCodeReader = QRCodeReader()
@@ -107,15 +118,32 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         reader.stopScanning()
         
         dismiss(animated: true) { [weak self] in
-            let alert = UIAlertController(
-                title: "QRCodeReader",
-                message: String (format:"%@ (of type %@)", result.value, result.metadataType),
-                preferredStyle: .alert
-            )
-            alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
+            let index = result.value.index(result.value.startIndex, offsetBy: 8)
+            let id = result.value[..<index]
             
-            self?.present(alert, animated: true, completion: nil)
+            if id == "Heartful" {
+                let data = result.value.components(separatedBy: "-")
+                globalVariable.recievedData.append(data)
+                if self!.isKeyPresentInUserDefaults(key: "storedSharingData") == false {
+                    UserDefaults.standard.set(globalVariable.recievedData, forKey: "storedSharingData")
+                } else {
+                    var dataToSave = UserDefaults.standard.array(forKey: "storedSharingData") as! [[String]]
+                    dataToSave.append(data)
+                    UserDefaults.standard.set(dataToSave, forKey: "storedSharingData")
+                }
+                
+                let alert = SCLAlertView()
+                alert.showSuccess("Yes!", subTitle: "Successfully imported!")
+                self!.collectionView.reloadData()
+            } else {
+                let alert = SCLAlertView()
+                alert.showError("Oh oh", subTitle: "This is not a correct QR code!")
+            }
         }
+    }
+    
+    func isKeyPresentInUserDefaults(key: String) -> Bool {
+        return UserDefaults.standard.object(forKey: key) != nil
     }
     
     func reader(_ reader: QRCodeReaderViewController, didSwitchCamera newCaptureDevice: AVCaptureDeviceInput) {

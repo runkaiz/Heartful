@@ -8,38 +8,36 @@
 
 import UIKit
 import CloudKit
-import SVProgressHUD
 import SCLAlertView
 import HealthKit
 import AudioToolbox
+import TableViewReloadAnimation
 
 class SavedTableViewController: UITableViewController {
+    
+    let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful")
+    var privateDatabase: CKDatabase?
+    var currentRecord: CKRecord?
+    var recordZone: CKRecordZone?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.tableView.reloadData()
+        privateDatabase = container.privateCloudDatabase
+        recordZone = CKRecordZone(zoneName: "_defaultZone")
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
+        super.viewWillAppear(true)
         
-        self.tableView.reloadData()
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        self.tableView.reloadData()
+        tableView.reloadData(with: .spring(duration: 0.45, damping: 0.65, velocity: 1, direction: .top(useCellsFrame: false), constantDelay: 0))
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
-        
         return 1
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        
         return globalVariable.fetchedSavedWorkoutNames.count
     }
     
@@ -59,20 +57,32 @@ class SavedTableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
         
-        let edit = UITableViewRowAction(style: .normal , title: "Edit") { (action, indexPath) in
+        let startDate = globalVariable.startDates[indexPath.row]
+        let endDate = globalVariable.endDates[indexPath.row]
+        
+        let share = UITableViewRowAction(style: .normal, title: "Share") {action, index in
             
-            globalVariable.row = indexPath.row
-            self.performSegue(withIdentifier: "edit", sender: self)
+            DispatchQueue.main.async {
+                WorkoutTableViewController().fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: true, sender: self)
+            }
         }
         
+        let edit = UITableViewRowAction(style: .normal , title: "Edit") { (action, indexPath) in
+            let alert = SCLAlertView()
+            let result = alert.addTextField()
+            alert.addButton("Save", action: {
+                self.editName(newName: result.text!)
+            })
+            alert.showEdit("Edit name", subTitle: "Please enter the new name below")
+        }
+        
+        share.backgroundColor = UIColor.green
         edit.backgroundColor = UIColor.blue
         
         let delete = UITableViewRowAction(style: .destructive, title: "Delete") {action, indexPath in
             
             let appearance = SCLAlertView.SCLAppearance(
-            
                 showCloseButton: false
-            
             )
             
             let alert = SCLAlertView(appearance: appearance)
@@ -81,13 +91,12 @@ class SavedTableViewController: UITableViewController {
             alert.addButton("Confirm", action: {
                 if CONFIRM.text == "CONFIRM" {
                     
-                    SVProgressHUD.show()
                     DispatchQueue.global(qos: .default).async(execute: {
                         // time-consuming task
                         
                         let recordID = globalVariable.fetchedSavedWorkoutIDs[indexPath.row]
                         
-                        let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner")
+                        let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful")
                         let privateDB = container.privateCloudDatabase
                         
                         privateDB.delete(withRecordID: recordID) { (recordID, error) -> Void in
@@ -118,15 +127,11 @@ class SavedTableViewController: UITableViewController {
                             globalVariable.fetchedSavedWorkoutNames = workoutRecords
                             
                             DispatchQueue.main.async {
-                                self.tableView.reloadData()
+                                self.reloadTable()
                             }
                         }
                         
-                        CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
-                        
-                        DispatchQueue.main.async(execute: {
-                            SVProgressHUD.dismiss()
-                        })
+                        CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful").privateCloudDatabase.add(operation)
                     })
                 } else {
                     
@@ -142,12 +147,14 @@ class SavedTableViewController: UITableViewController {
             _ = alert.showWarning("Warning", subTitle: "You are deleting an record, this action cannot be recovered.")
         }
         
-        return [delete, edit]
+        return [delete, edit, share]
     }
     
     @IBAction func reload(_ sender: Any) {
-        
-        SVProgressHUD.show()
+        reloadTable()
+    }
+    
+    private func reloadTable() {
         DispatchQueue.global(qos: .default).async(execute: {
             // time-consuming task
             
@@ -171,18 +178,15 @@ class SavedTableViewController: UITableViewController {
                 globalVariable.fetchedSavedWorkoutNames = workoutRecords
                 
                 DispatchQueue.main.async {
-                    
-                    self.tableView.reloadData()
-                    SVProgressHUD.dismiss()
+                    self.tableView.reloadData(with: .spring(duration: 0.45, damping: 0.65, velocity: 1, direction: .top(useCellsFrame: false), constantDelay: 0))
                 }
             }
             
-            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
+            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful").privateCloudDatabase.add(operation)
         })
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        SVProgressHUD.show()
         DispatchQueue.global(qos: .default).async(execute: {
             // time-consuming task
             let bpmDuringWorkout = globalVariable.fetchedSavedWorkoutNames[indexPath.row]["information"]
@@ -224,7 +228,6 @@ class SavedTableViewController: UITableViewController {
             globalVariable.noRecentWorkoutHeartRate = false
             
             self.calcTimesOfStable(bpmDuringWorkout: bpmDuringWorkout)
-            SVProgressHUD.dismiss()
         }
         
         HealthKitManager.healthStore.execute(query);
@@ -244,8 +247,6 @@ class SavedTableViewController: UITableViewController {
         let mostTarget = HeartRateStabilityCalculator.getMostTarget()
         
         let dangerZone = HeartRateStabilityCalculator.getDangerZone()
-        
-        print(bpm[5])
         
         if totalCount != -1 {
             
@@ -284,6 +285,50 @@ class SavedTableViewController: UITableViewController {
         DispatchQueue.main.async {
             self.performSegue(withIdentifier: "savedResults", sender: self)
         }
+    }
+    
+    private func editName(newName:String) {
+        let predicate = NSPredicate(format: "TRUEPREDICATE")
+        
+        let query = CKQuery(recordType: "Workout", predicate: predicate)
+        
+        self.privateDatabase?.perform(query, inZoneWith: self.recordZone?.zoneID, completionHandler: ({results, error in
+                                        
+            if (error != nil) {
+                DispatchQueue.main.async() {
+                    print(error!)
+                }
+            } else {
+                if results!.count > 0 {
+                                                
+                    let record = results![globalVariable.row]
+                    self.currentRecord = record
+                                                
+                    if let record = self.currentRecord {
+                                                    
+                        DispatchQueue.main.async {
+                            record.setObject(newName as CKRecordValue?, forKey: "title")
+                        }
+                        
+                        self.privateDatabase?.save(record, completionHandler: ({returnRecord, error in
+                            if error != nil {
+                                    DispatchQueue.main.async() {
+                                        print(error!)
+                                    }
+                            } else {
+                                DispatchQueue.main.async {
+                                    let alert = SCLAlertView()
+                                    alert.addButton("Reload Now", action: {
+                                        self.reloadTable()
+                                    })
+                                    alert.showSuccess("Renamed!", subTitle: "You have successfully renamed the record.", closeButtonTitle: "Later")
+                                }
+                            }
+                        }))
+                    }
+                }
+            }
+        }))
     }
 }
 

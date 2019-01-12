@@ -33,11 +33,16 @@ class QRViewController: UIViewController {
         if globalVariable.noRecentWorkoutHeartRate == false {
             
             let seperator = "-"
+            let brand = "Heartful"
+            
+            shareButton.isHidden = false
+            slider.isHidden = false
             
             let numberOfRestingHeartRate = "\(globalVariable.numberOfRestingHeartRate)"
             let numberOfDanger = "\(globalVariable.numberOfDanger)"
             let outOfZone = "\(globalVariable.outOfZone)"
             let stableHeartRate = "\(globalVariable.stableHeartRate)"
+            let workoutName = "\(globalVariable.workoutName[globalVariable.row])"
             
             var name = String()
             
@@ -52,7 +57,7 @@ class QRViewController: UIViewController {
             
             var array = String()
             
-            array = numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name
+            array = brand + seperator + numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name + seperator + workoutName
             
             let data = array.data(using: String.Encoding.isoLatin1, allowLossyConversion: false)
             
@@ -65,7 +70,7 @@ class QRViewController: UIViewController {
             self.displayQRCodeImage()
         }
         else {
-            
+            shareButton.isHidden = true
             slider.isHidden = true
             QRCode.image = UIImage(named: "no data QR")
         }

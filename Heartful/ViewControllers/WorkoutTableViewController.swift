@@ -11,7 +11,6 @@ import HealthKit
 import SCLAlertView
 import CloudKit
 import AudioToolbox
-import SVProgressHUD
 import TableViewReloadAnimation
 
 enum WorkoutKey: String {
@@ -35,6 +34,8 @@ extension CKRecord {
 
 class WorkoutTableViewController: UITableViewController {
     
+    @IBOutlet var saveButton: UIBarButtonItem!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -42,11 +43,10 @@ class WorkoutTableViewController: UITableViewController {
         globalVariable.startDate2Display = [String]()
         tableView.tableFooterView = UIView(frame: CGRect.zero)
         self.tableView.separatorColor = UIColor.clear
-        self.tableView.reloadData()
     }
     
     @IBAction func saved(_ sender: Any) {
-        
+        saveButton.isEnabled = false
         fetchWorkouts()
     }
     
@@ -56,9 +56,7 @@ class WorkoutTableViewController: UITableViewController {
         globalVariable.startDate2Display = globalVariable.startDates
         
         if globalVariable.isFirstTimeReload == true {
-            tableView.reloadData(
-            with: .simple(duration: 0.75, direction: .rotation3D(type: .ironMan),
-                          constantDelay: 0))
+            tableView.reloadData(with: .spring(duration: 0.45, damping: 0.65, velocity: 1, direction: .right(useCellsFrame: false), constantDelay: 0))
             globalVariable.isFirstTimeReload = false
         }
         else {
@@ -77,8 +75,7 @@ class WorkoutTableViewController: UITableViewController {
         globalVariable.row = indexPath.row
         
         DispatchQueue.main.async {
-            // time-consuming task
-            self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: false)
+            self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: false, sender: self)
         }
     }
     
@@ -144,10 +141,9 @@ class WorkoutTableViewController: UITableViewController {
         
         let share = UITableViewRowAction(style: .normal, title: "Share") {action, index in
             
-            DispatchQueue.main.async(execute: {
-                // time-consuming task
-                self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: true)
-            })
+            DispatchQueue.main.async {
+                self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: true, sender: self)
+            }
         }
         
         share.backgroundColor = UIColor.gray
@@ -159,7 +155,7 @@ class WorkoutTableViewController: UITableViewController {
         return 150
     }
     
-    func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int, simple: Bool) {
+    func fetchHeartWorkoutRateData(startDate: String, endDate: String, row: Int, simple: Bool, sender:UIViewController) {
         
         globalVariable.bpmDuringWorkout = []
         
@@ -186,7 +182,7 @@ class WorkoutTableViewController: UITableViewController {
             
             
             let date = formatter.date(from: globalVariable.endDates[row])
-            self.fetchRestingHeartRateData(date: date!, simple: simple)
+            self.fetchRestingHeartRateData(date: date!, simple: simple, sender: sender)
         }
         
         HealthKitManager.healthStore.execute(query)
@@ -221,7 +217,7 @@ class WorkoutTableViewController: UITableViewController {
             dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
             let date = dateFormatter.date(from: startDate)!
             
-            let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner")
+            let container = CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful")
             let record = CKRecord(recordType: "Workout")
             record[.title] = globalVariable.workoutName[row]
             record[.date] = date
@@ -247,7 +243,7 @@ class WorkoutTableViewController: UITableViewController {
     }
     
     
-    private func calcTimesOfStable(simple: Bool) {
+    private func calcTimesOfStable(simple: Bool, sender:UIViewController) {
         
         let totalCount = globalVariable.bpmDuringWorkout.count - 1
         
@@ -297,10 +293,9 @@ class WorkoutTableViewController: UITableViewController {
         
         if simple == false {
             DispatchQueue.main.async {
-                self.performSegue(withIdentifier: "loading", sender: self)
+                sender.performSegue(withIdentifier: "loading", sender: self)
             }
-        }
-        else {
+        } else {
                 
             DispatchQueue.main.async {
                 CKContainer.default().requestApplicationPermission(.userDiscoverability) { (status, error) in
@@ -310,10 +305,7 @@ class WorkoutTableViewController: UITableViewController {
                             globalVariable.userName = (userID?.nameComponents?.givenName)! + " " + (userID?.nameComponents?.familyName)!
                             
                             DispatchQueue.main.async {
-                                DispatchQueue.main.async(execute: {
-                                    SVProgressHUD.dismiss()
-                                })
-                                self.performSegue(withIdentifier: "qr", sender: self)
+                                sender.performSegue(withIdentifier: "qr", sender: self)
                             }
                         })
                     }
@@ -322,7 +314,7 @@ class WorkoutTableViewController: UITableViewController {
         }
     }
     
-    private func fetchRestingHeartRateData(date: Date, simple: Bool) {
+    private func fetchRestingHeartRateData(date: Date, simple: Bool, sender:UIViewController) {
         //print("Fetching resting heart rate data")
         
         let endDate = date
@@ -349,7 +341,7 @@ class WorkoutTableViewController: UITableViewController {
             globalVariable.numberOfDanger = 0
             globalVariable.noRecentWorkoutHeartRate = false
             
-            self.calcTimesOfStable(simple: simple)
+            self.calcTimesOfStable(simple: simple, sender: sender)
         }
         
         HealthKitManager.healthStore.execute(query);
@@ -359,7 +351,6 @@ class WorkoutTableViewController: UITableViewController {
     private func fetchWorkouts() {
         // Fetch the record from the database
         
-        SVProgressHUD.show()
         DispatchQueue.global(qos: .default).async(execute: {
             // time-consuming task
             
@@ -383,12 +374,12 @@ class WorkoutTableViewController: UITableViewController {
                 globalVariable.fetchedSavedWorkoutNames = workoutRecords
                 
                 DispatchQueue.main.async {
+                    self.saveButton.isEnabled = true
                     self.performSegue(withIdentifier: "saved", sender: self)
-                    SVProgressHUD.dismiss()
                 }
             }
             
-            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful-Runner").privateCloudDatabase.add(operation)
+            CKContainer(identifier: "iCloud.xyz.runkaizhang.Heartful").privateCloudDatabase.add(operation)
         })
     }
 }

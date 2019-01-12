@@ -22,7 +22,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5uL-vQ-lLa">
-                                <rect key="frame" x="94.666666666666686" y="243" width="186" height="186"/>
+                                <rect key="frame" x="94.666666666666686" y="175" width="186" height="186"/>
                                 <color key="backgroundColor" red="1" green="0.1764705882352941" blue="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="186" id="8En-GX-Kl3"/>
@@ -36,8 +36,8 @@
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="5uL-vQ-lLa" firstAttribute="top" secondItem="umL-Va-KDq" secondAttribute="bottom" constant="175" id="Okg-JX-5aj"/>
                             <constraint firstItem="5uL-vQ-lLa" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Y1Y-Bm-cT2"/>
-                            <constraint firstItem="5uL-vQ-lLa" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="mIr-D8-aJh"/>
                         </constraints>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
@@ -51,6 +51,43 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3973.5999999999999" y="91.304347826086968"/>
+        </scene>
+        <!--Result Recieved View Controller-->
+        <scene sceneID="f1T-NN-Ju9">
+            <objects>
+                <viewController id="8Bh-WE-YhI" customClass="ResultRecievedViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="sER-3C-uvi"/>
+                        <viewControllerLayoutGuide type="bottom" id="h2u-nO-8bJ"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="9FZ-ce-VHh">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jv4-CS-2Wy" customClass="ORKPieChartView">
+                                <rect key="frame" x="16" y="96" width="343" height="302"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="jv4-CS-2Wy" secondAttribute="height" multiplier="343:302" id="IrZ-ZQ-CrX"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="343" id="hmE-9O-94k"/>
+                                    <constraint firstAttribute="height" constant="302" id="wR8-2K-eVY"/>
+                                    <constraint firstAttribute="width" constant="343" id="zen-ba-sHf"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="jv4-CS-2Wy" firstAttribute="top" secondItem="sER-3C-uvi" secondAttribute="bottom" constant="8" id="HcO-m0-MRE"/>
+                            <constraint firstItem="jv4-CS-2Wy" firstAttribute="centerX" secondItem="9FZ-ce-VHh" secondAttribute="centerX" id="iYc-pS-sEu"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="GB2-zn-z5f"/>
+                    <connections>
+                        <outlet property="pieChart" destination="jv4-CS-2Wy" id="cPA-ol-ceF"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="c4v-ir-MBq" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4881" y="-596"/>
         </scene>
         <!--Saved-->
         <scene sceneID="9gk-Iy-YVX">
@@ -103,13 +140,13 @@
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
-                        <segue destination="32a-EX-dwd" kind="push" identifier="edit" id="6d6-P9-h4F"/>
                         <segue destination="uou-ej-wP3" kind="push" identifier="savedResults" id="61d-Dg-RVe"/>
+                        <segue destination="gbX-Ig-aHr" kind="push" identifier="qr" id="gUd-C4-ygQ"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CvJ-Hy-ARG" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4859.1999999999998" y="916.64167916041981"/>
+            <point key="canvasLocation" x="4858" y="873"/>
         </scene>
         <!--Workouts-->
         <scene sceneID="Tbr-Ve-ICw">
@@ -181,6 +218,7 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="saveButton" destination="73k-y2-zgm" id="CmU-Lx-fqI"/>
                         <segue destination="gbX-Ig-aHr" kind="push" identifier="qr" id="e8O-de-bed"/>
                         <segue destination="rEf-uz-qfj" kind="push" identifier="saved" id="S6F-kk-vcd"/>
                         <segue destination="uou-ej-wP3" kind="push" identifier="loading" id="JbD-Hj-07J"/>
@@ -266,7 +304,7 @@
             </objects>
             <point key="canvasLocation" x="5628" y="91.625615763546804"/>
         </scene>
-        <!-- -Sharing- -->
+        <!--Sharing-->
         <scene sceneID="Zsp-LR-Zgi">
             <objects>
                 <viewController id="gbX-Ig-aHr" customClass="QRViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
@@ -286,7 +324,7 @@
                                 </constraints>
                             </imageView>
                             <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.75" minValue="0.0" maxValue="1.5" translatesAutoresizingMaskIntoConstraints="NO" id="n3Z-1A-XIA">
-                                <rect key="frame" x="74" y="617" width="227" height="31"/>
+                                <rect key="frame" x="74" y="573" width="227" height="31"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="CKw-Dt-fPV"/>
                                     <constraint firstAttribute="width" constant="223" id="gAh-S7-TfV"/>
@@ -319,7 +357,7 @@
                             <constraint firstItem="mKE-p3-9cu" firstAttribute="centerY" secondItem="iLP-rW-zZ8" secondAttribute="centerY" id="wFp-q0-teP"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="-------Sharing------" id="GPU-hk-pi8">
+                    <navigationItem key="navigationItem" title="Sharing" id="GPU-hk-pi8">
                         <barButtonItem key="backBarButtonItem" title="Back" id="Vje-S5-gfE"/>
                     </navigationItem>
                     <connections>
@@ -360,48 +398,6 @@
             </objects>
             <point key="canvasLocation" x="3018.4000000000001" y="91.304347826086968"/>
         </scene>
-        <!--Edit Title-->
-        <scene sceneID="hGY-yQ-BqH">
-            <objects>
-                <viewController id="32a-EX-dwd" customClass="EditViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
-                    <layoutGuides>
-                        <viewControllerLayoutGuide type="top" id="5Pg-1T-ea7"/>
-                        <viewControllerLayoutGuide type="bottom" id="GvO-Pq-VYV"/>
-                    </layoutGuides>
-                    <view key="view" contentMode="scaleToFill" id="K2A-SI-Lan">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Place your new name here" textAlignment="natural" clearsOnBeginEditing="YES" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="lz1-bW-gUc">
-                                <rect key="frame" x="16" y="240" width="343" height="30"/>
-                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="textColor"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="yes" spellCheckingType="yes" keyboardAppearance="alert" returnKeyType="done" textContentType="nickname"/>
-                            </textField>
-                        </subviews>
-                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        <constraints>
-                            <constraint firstItem="lz1-bW-gUc" firstAttribute="leading" secondItem="K2A-SI-Lan" secondAttribute="leadingMargin" id="Koc-Zb-kz2"/>
-                            <constraint firstItem="lz1-bW-gUc" firstAttribute="trailing" secondItem="K2A-SI-Lan" secondAttribute="trailingMargin" id="LAX-2L-Chz"/>
-                            <constraint firstItem="lz1-bW-gUc" firstAttribute="top" secondItem="5Pg-1T-ea7" secondAttribute="bottom" constant="100" id="a84-jz-1Ph"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" title="Edit Title" id="zn1-4h-K30">
-                        <barButtonItem key="rightBarButtonItem" systemItem="save" id="I4j-50-sxO">
-                            <connections>
-                                <action selector="save:" destination="32a-EX-dwd" id="UQ6-mz-e4k"/>
-                            </connections>
-                        </barButtonItem>
-                    </navigationItem>
-                    <connections>
-                        <outlet property="textInput" destination="lz1-bW-gUc" id="UGX-UY-tPw"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="thF-Ix-GE4" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="5628.8000000000002" y="916.64167916041981"/>
-        </scene>
         <!--Shared-->
         <scene sceneID="GHu-Pr-vhw">
             <objects>
@@ -411,19 +407,45 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="AvM-wU-9A4">
-                            <size key="itemSize" width="50" height="50"/>
+                            <size key="itemSize" width="374" height="95"/>
                             <size key="headerReferenceSize" width="0.0" height="0.0"/>
                             <size key="footerReferenceSize" width="0.0" height="0.0"/>
                             <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                         </collectionViewFlowLayout>
                         <cells>
-                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="cell" id="SyY-7J-abw">
-                                <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="cell" id="PxU-Kl-GLj" customClass="SharedCollectionViewCell" customModule="Heartful" customModuleProvider="target">
+                                <rect key="frame" x="0.66666666666666663" y="0.0" width="374" height="95"/>
+                                <autoresizingMask key="autoresizingMask"/>
                                 <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO">
-                                    <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="374" height="95"/>
                                     <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7ie-xW-4hd">
+                                            <rect key="frame" x="20" y="20" width="48" height="24"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qPP-sr-6la">
+                                            <rect key="frame" x="20" y="57" width="38" height="18"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
                                 </view>
+                                <constraints>
+                                    <constraint firstAttribute="trailingMargin" relation="lessThanOrEqual" secondItem="7ie-xW-4hd" secondAttribute="trailing" constant="305" id="0mN-4N-Jds"/>
+                                    <constraint firstItem="7ie-xW-4hd" firstAttribute="leading" secondItem="PxU-Kl-GLj" secondAttribute="leadingMargin" constant="12" id="2lD-NJ-Pdc"/>
+                                    <constraint firstItem="qPP-sr-6la" firstAttribute="leading" secondItem="PxU-Kl-GLj" secondAttribute="leadingMargin" constant="12" id="Q17-2r-76r"/>
+                                    <constraint firstAttribute="trailingMargin" relation="lessThanOrEqual" secondItem="qPP-sr-6la" secondAttribute="trailing" constant="309" id="TPQ-uX-U4a"/>
+                                    <constraint firstItem="7ie-xW-4hd" firstAttribute="top" secondItem="PxU-Kl-GLj" secondAttribute="topMargin" constant="12" id="qJB-WO-Jvn"/>
+                                    <constraint firstAttribute="bottomMargin" secondItem="qPP-sr-6la" secondAttribute="bottom" constant="12" id="uej-qV-Jjj"/>
+                                </constraints>
+                                <connections>
+                                    <outlet property="name" destination="qPP-sr-6la" id="XKE-YG-nCh"/>
+                                    <outlet property="title" destination="7ie-xW-4hd" id="04w-6U-eIZ"/>
+                                </connections>
                             </collectionViewCell>
                         </cells>
                         <connections>
@@ -438,16 +460,19 @@
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <segue destination="8Bh-WE-YhI" kind="push" identifier="recievedLoading" id="Vb7-Hg-KOS"/>
+                    </connections>
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3B8-gt-EgT" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3973.5999999999999" y="-595.05247376311854"/>
+            <point key="canvasLocation" x="3973.5999999999999" y="-595.56650246305423"/>
         </scene>
         <!--Shared-->
         <scene sceneID="fXY-xj-Fge">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="xsB-kp-56b" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Shared" image="blog" id="NOt-Bs-usm"/>
+                    <tabBarItem key="tabBarItem" title="Shared" image="recieved" id="NOt-Bs-usm"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="mHG-c4-zbg">
                         <rect key="frame" x="0.0" y="44" width="375" height="44"/>
@@ -492,11 +517,12 @@
         </scene>
     </scenes>
     <resources>
-        <image name="blog" width="24" height="24"/>
-        <image name="my" width="27" height="27"/>
+        <image name="my" width="30" height="30"/>
+        <image name="recieved" width="30" height="30"/>
         <image name="saved" width="72" height="72"/>
     </resources>
     <inferredMetricsTieBreakers>
-        <segue reference="JbD-Hj-07J"/>
+        <segue reference="gUd-C4-ygQ"/>
+        <segue reference="61d-Dg-RVe"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "992A84D2C949D59B9E141CA5F9339675"
+               BlueprintIdentifier = "D699D5FF2D3CBA6DAE2260E3C8A30C2E"
                BlueprintName = "SCLAlertView"
                ReferencedContainer = "container:Pods.xcodeproj"
                BuildableName = "SCLAlertView.framework">

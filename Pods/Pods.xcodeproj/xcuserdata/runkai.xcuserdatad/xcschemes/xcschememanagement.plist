@@ -132,7 +132,7 @@
 		<key>MKRingProgressView.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>4</integer>
+			<integer>3</integer>
 		</dict>
 		<key>MaterialComponents.xcscheme</key>
 		<dict>
@@ -202,7 +202,7 @@
 		<key>SVProgressHUD.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>9</integer>
+			<integer>5</integer>
 		</dict>
 		<key>ScrollableGraphView.xcscheme</key>
 		<dict>
@@ -227,7 +227,7 @@
 		<key>TableViewReloadAnimation.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>10</integer>
+			<integer>9</integer>
 		</dict>
 		<key>expanding-collection.xcscheme</key>
 		<dict>

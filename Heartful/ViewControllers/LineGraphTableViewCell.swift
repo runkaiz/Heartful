@@ -92,7 +92,7 @@ class LineGraphTableViewCell: UITableViewCell, ScrollableGraphViewDataSource {
         referenceLines.dataPointLabelColor = UIColor.white.withAlphaComponent(0.5)
         
         // Setup the graph
-        graphView.backgroundFillColor = UIColor.colorFromHex("#333333")
+        graphView.backgroundFillColor = UIColor.colorFromHex("#000000")
         graphView.dataPointSpacing = 80
         
         graphView.shouldAnimateOnStartup = true

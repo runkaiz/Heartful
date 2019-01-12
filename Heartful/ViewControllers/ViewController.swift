@@ -8,11 +8,9 @@
 
 import UIKit
 import HealthKit
-import ResearchKit
 import SCLAlertView
 import AudioToolbox
 import Numeric_Design_Toolkit
-import Lottie
 
 struct VersionFetch: Codable {
     let code: String?
@@ -27,6 +25,10 @@ class ViewController: UIViewController {
     @IBOutlet var calcButton: UIButton!
     let healthStore = HKHealthStore()
     
+    override var preferredStatusBarStyle : UIStatusBarStyle {
+        return .lightContent
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -40,29 +42,12 @@ class ViewController: UIViewController {
             HealthKitManager.requestPermissions()
             //print("Yes, HealthKit is Available")
         } else {
-            //print("There is a problem accessing HealthKit")
+            print("There is a problem accessing HealthKit")
         }
         
-        NotificationCenter.default.addObserver(self,
-                                               selector: #selector(updateGraph(notification:)),
-                                               name: NSNotification.Name(rawValue: "HeartRateDataAvailable"),
-                                               object: nil)
-        
+        NotificationCenter.default.addObserver(self, selector: #selector(updateGraph(notification:)), name: NSNotification.Name(rawValue: "HeartRateDataAvailable"), object: nil)
         
         HealthKitManager().requestAge()
-        
-        /*
-        let animationView = LOTAnimationView(name: "heartBeat")
-        self.calcButton.addSubview(animationView)
-        animationView.play{ (finished) in
-            // Do Something
-        }
- */
-    }
-    
-    func addCalcButton() {
-        
-        
     }
     
     func registerSettingsBundle() {
@@ -81,21 +66,20 @@ class ViewController: UIViewController {
         }
     }
     
-    @IBAction func calc(_ sender: Any) {
+    @IBAction func calc(_ sender: UIButton) {
         fetchWorkoutData()
-        
     }
     
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
     }
-    
+  
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
     }
-    
+  
     @objc func updateGraph(notification: Notification) {
         print(notification.object!)
     }

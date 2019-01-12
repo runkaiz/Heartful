@@ -7,10 +7,10 @@
 //
 
 import UIKit
-import ResearchKit
 import AudioToolbox
 import SCLAlertView
 import ScrollableGraphView
+import ResearchKit
 
 class DashboardTableViewController: UITableViewController {
     
@@ -30,17 +30,6 @@ class DashboardTableViewController: UITableViewController {
     
     // MARK: UIViewController
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        if globalVariable.detailed == true {
-            
-        }
-        else {
-            
-        }
-    }
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -53,10 +42,10 @@ class DashboardTableViewController: UITableViewController {
         tableView.estimatedRowHeight = tableView.rowHeight
         tableView.rowHeight = UITableView.automaticDimension
         pieChart.animate(withDuration: 1.0)
-        pieChart.lineWidth = 14
+        pieChart.lineWidth = 25
         pieChart.radiusScaleFactor = 0.5
         pieChart.title = "\(Int(HeartRateStabilityCalculator.getLeastTarget()))bpm ~ \(Int(HeartRateStabilityCalculator.getMostTarget()))bpm"
-        pieChart.text = globalVariable.startDates[0]
+        pieChart.text = globalVariable.startDates[globalVariable.row]
         pieChart.noDataText = "You do not have any data"
         pieChart.drawsClockwise = true
         

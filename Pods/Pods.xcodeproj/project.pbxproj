@@ -1,0 +1,1368 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		019353C235B156C30C98B5B918B9B4B7 /* QRCodeReader.swift-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 0F00F9B287162A2019A30225695011C9 /* QRCodeReader.swift-dummy.m */; };
+		0BA2F0793B8EFA3B3D53C60ED2A470B6 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6FEE77C30CADE29D0363F1A36F5E98E4 /* AVFoundation.framework */; };
+		0E0C680B0879C8426EECD877EF1EFAA3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		143B24B72A22189F2A46E5FA6F220F7A /* BarPlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D932B054DD1AC86F091F834F0958110 /* BarPlot.swift */; };
+		23A5937E3CA6DD727B571448946B6A33 /* TableViewReloadAnimation-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C86B61B98F8C1BB6C8742832F983A8 /* TableViewReloadAnimation-dummy.m */; };
+		2574EA189F92BF801DC39D5D5EB8FF94 /* SCLAlertView-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 84605A2CA496C99F760BB2E9B1A16795 /* SCLAlertView-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		38B9856082FA63326D47BFDD2B232A76 /* Plot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAC565DC02EA485D3756D061F455668 /* Plot.swift */; };
+		39E2A615F91BCC3EBBBC7B9FE557560B /* TableViewReloadAnimation-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = B3CF72D48C37FB4E7A06605F53DDFB6C /* TableViewReloadAnimation-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		431354C30DDB2FFA46E6A477737BDF0B /* UITableView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 170B0F8A7769511CCA35931062BCE757 /* UITableView+Extension.swift */; };
+		4A9AB7A7FA5EA9178E3133F2835304D0 /* ScrollableGraphView-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 369C7C0130320BE50D898029BB2E9895 /* ScrollableGraphView-dummy.m */; };
+		4E2B8D1546590C225121E61EC16D36F8 /* MKRingProgressView-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 37B69588B4CBCC8DB1139897ECCA2AFE /* MKRingProgressView-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		50AC50A38BDAC17BC9B7CB9557466362 /* DotPlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFAE74340C1496479069FFD4DDC154E /* DotPlot.swift */; };
+		513014E9546DA7D8D9FBF1CB1E903C73 /* Pods-Heartful-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 0FF051BEED751A9D5C9247B5F1541A00 /* Pods-Heartful-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		52478899EA2DB634F0C4ED322AAC3372 /* ReferenceLineDrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9597001BC268572C37EB8ABEE4EC497 /* ReferenceLineDrawingView.swift */; };
+		585EE4B67DEAB5AEE0F9AFE92560487E /* MKRingProgressView-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 28177314E4F1E156E8295AA58CB1B366 /* MKRingProgressView-dummy.m */; };
+		5A1420E86D244A85DEBBFC92649074FE /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA12E98CA9F3F0E6B3E8B17E0B954C58 /* UIKit.framework */; };
+		5C2A6CA14731F2AB0166415921AFB985 /* MKGradientGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3BD2B89107DDADB6F22438412ADF016 /* MKGradientGenerator.swift */; };
+		6614790C729DF87A3C2CD29441404B09 /* MKRingProgressLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84CED45D7FB1C6A26AD3A68EA79A9D4 /* MKRingProgressLayer.swift */; };
+		6B3923AB124BECEE35D9D1115116A0C2 /* ToggleTorchButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BE6D27C0B99D82B6091ED5963BBC1E1 /* ToggleTorchButton.swift */; };
+		70FBC535D49723216EE22F5A1E11848D /* SCLAlertView-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5B4B2773BFE6AF3B26895DF16498EF7C /* SCLAlertView-dummy.m */; };
+		71661702D26BEA5550480AEAD32B3B7B /* BarDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 827E82F1D43014A130E90C850D4E3065 /* BarDrawingLayer.swift */; };
+		7C4678F07623C4139B0CADC61DB8E3F6 /* QRCodeReaderViewControllerBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7979AD6AB5F2550316443024F2766F /* QRCodeReaderViewControllerBuilder.swift */; };
+		8525FFD07A8457DD252B80E3B1950A12 /* QRCodeReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0F6D38008A164F428829D02D93E35F /* QRCodeReader.swift */; };
+		866FE396A2E4583DDA7590B1DDAF08E0 /* QRCodeReaderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5380E9D666A45FD9EC10C405EA536972 /* QRCodeReaderViewController.swift */; };
+		878131F8F16247ED2F3C06B06DB820F8 /* SwitchCameraButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB83DDAAC8AFB287671F6F7EB1D0C71 /* SwitchCameraButton.swift */; };
+		8C3F7FC822B18D026E1A170CAB7EA399 /* GraphPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC2C6D65B061201199D73920C563A61 /* GraphPoint.swift */; };
+		93B2679027421A6B4F47F4539F633594 /* ScrollableGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F4CA4CB0337FBDAAB91D9E7191FEC4E /* ScrollableGraphView.swift */; };
+		9446DDB9A642B367212664733D6A4227 /* MKRingProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C04D9963B3D8DC56BCCEFAC17E74D2BD /* MKRingProgressView.swift */; };
+		9D8DD2FD3B13397BE492B4D211A6DE16 /* ScrollableGraphViewDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80EF488CF91F85ADC419057DEC7F3283 /* ScrollableGraphViewDataSource.swift */; };
+		A05C248C253654D273B0055DF3779F7F /* QRCodeReaderViewControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EBC4D6AD0C0504DF52EC0ECF5398F2 /* QRCodeReaderViewControllerDelegate.swift */; };
+		A188DFD21B4DED93B2827DDF4413E570 /* GraphPointAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7ED51E10037CBDEDDCE965478F3188 /* GraphPointAnimation.swift */; };
+		A199318687649179C60D09EFCB9F6656 /* ScrollableGraphViewDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE47C18883F6EC5E5DADCD8FE044DA1 /* ScrollableGraphViewDrawingLayer.swift */; };
+		B04D91475F883E6DAE191BF0EC8317FA /* FillDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EA0D578E495879D8F6B214D3DC90E0C /* FillDrawingLayer.swift */; };
+		B11F90A97A409E370BACCB762E9FDAFF /* ScrollableGraphViewDrawingDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2A057281349C380BF93DF9E65D10B8 /* ScrollableGraphViewDrawingDelegate.swift */; };
+		B40BEE28FF354F3F809D34280CA2C2B8 /* SCLExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB003C9DB02D49D319CDC2EEE73C2183 /* SCLExtensions.swift */; };
+		B5FB8E58CFEB2A307A158440BEEC8FB3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		B976C3D1D6332EC7469742A3EAF5CF07 /* QRCodeReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251256E919B3C0834E74EA6AD67C2AA5 /* QRCodeReaderView.swift */; };
+		BBB92AE81229DF74CB30E92A3438E620 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		BC2B81384454B376150DF8975AD8074A /* QRCodeReader.swift-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C653B8A750051EA01C3A7B24344984A /* QRCodeReader.swift-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BEE6C8598BDCB59D7B66E76F669E3CF7 /* ScrollableGraphView-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E24E6AACBCEDE132FA346FA837C2F19 /* ScrollableGraphView-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C2B9685E4CC8017D945C47DA2851F178 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		CC8206449DC6131A045FDEFBBB853172 /* DotDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F099692A3A187CF4FE90FEF8DB4F3C5 /* DotDrawingLayer.swift */; };
+		D270521BC65F099C303B56320E464A14 /* ReaderOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E855DC4C6208D2AAA90A575BECDEC898 /* ReaderOverlayView.swift */; };
+		D45E1312724E4F3F99ED961DA56BE39D /* LabelPool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76668B150A1FAB81982EAA48695EB298 /* LabelPool.swift */; };
+		D6C8CFA3A654BF24BABDFEF707E864C6 /* SCLAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F834719B3CD417C17C8D2E1BBDFA88D /* SCLAlertView.swift */; };
+		DBCC0E25ED1CC45046DB6E428AC30DA6 /* ReferenceLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F3F8C00A22AD09CBC8816C8439BB26 /* ReferenceLines.swift */; };
+		DCEEDF49477C986C88C7D818907B2A82 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		DFE7402D39727CF614BD2AC9E43C6D97 /* LineDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2404B79F33D1F26B2D30E067465DF2D5 /* LineDrawingLayer.swift */; };
+		E3A4EF55A334F42BC87E010457744892 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */; };
+		E43E5D3DCC82EFD566E58B261243030D /* LinePlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF1795E105C5EAFB3D3D459699F10D5 /* LinePlot.swift */; };
+		E4DF339F6A1C02174E96CF2C139AEDD9 /* GradientDrawingLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E87040401694E1B9FCE2FD575A404ED /* GradientDrawingLayer.swift */; };
+		E55853EDEC21DF62268F44AC20CB3182 /* Pods-Heartful-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DEF5C4208E6D98C12487ECCE62AC25A /* Pods-Heartful-dummy.m */; };
+		EA21D1E79FE86931972EF19E531A7B7D /* QRCodeReaderResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D7AC87246C80E30F2DB9EEB454B3B9 /* QRCodeReaderResult.swift */; };
+		F49123AE4B8FA4EC6F90A6B88159D495 /* QRCodeReaderViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C2E0225461199CB612FFE7F53B0E8F /* QRCodeReaderViewContainer.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		27DFAFDF7778BD626E22D8CBC8EE921C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D699D5FF2D3CBA6DAE2260E3C8A30C2E;
+			remoteInfo = SCLAlertView;
+		};
+		354247A6203BEE3142B63E53883A1B90 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4A76069102670584F030749916C30FF;
+			remoteInfo = TableViewReloadAnimation;
+		};
+		E78C4FD3F04E24C85D86F4E3BAB68A00 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9D23DD0650C6A3FFA47EEAA7BD4402C7;
+			remoteInfo = QRCodeReader.swift;
+		};
+		F46B388296C76FDAF12F6E6A5EEDB809 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 274F35F2135D6FF71582D443D84227CD;
+			remoteInfo = MKRingProgressView;
+		};
+		FE9876FD5496091C99B9D3F226C30D05 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FE4545E97F928E6C9F941A9013703384;
+			remoteInfo = ScrollableGraphView;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		048CAD37E9C562F76B67F64987A2F4B8 /* MKRingProgressView.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MKRingProgressView.xcconfig; sourceTree = "<group>"; };
+		097780C1E7B6D2B14003497B9141F44F /* ScrollableGraphView.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = ScrollableGraphView.xcconfig; sourceTree = "<group>"; };
+		0BAC565DC02EA485D3756D061F455668 /* Plot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Plot.swift; path = Classes/Plots/Plot.swift; sourceTree = "<group>"; };
+		0D932B054DD1AC86F091F834F0958110 /* BarPlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BarPlot.swift; path = Classes/Plots/BarPlot.swift; sourceTree = "<group>"; };
+		0F00F9B287162A2019A30225695011C9 /* QRCodeReader.swift-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "QRCodeReader.swift-dummy.m"; sourceTree = "<group>"; };
+		0FF051BEED751A9D5C9247B5F1541A00 /* Pods-Heartful-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Heartful-umbrella.h"; sourceTree = "<group>"; };
+		13EBC4D6AD0C0504DF52EC0ECF5398F2 /* QRCodeReaderViewControllerDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderViewControllerDelegate.swift; path = Sources/QRCodeReaderViewControllerDelegate.swift; sourceTree = "<group>"; };
+		1573EE3E866DDFAD01B49A6443815865 /* QRCodeReader.swift.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = QRCodeReader.swift.xcconfig; sourceTree = "<group>"; };
+		16426258B02B497A9FA9C98DB096AD0D /* QRCodeReader.swift-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "QRCodeReader.swift-prefix.pch"; sourceTree = "<group>"; };
+		170B0F8A7769511CCA35931062BCE757 /* UITableView+Extension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UITableView+Extension.swift"; path = "TableViewReloadAnimation/UITableView+Extension.swift"; sourceTree = "<group>"; };
+		17F3F8C00A22AD09CBC8816C8439BB26 /* ReferenceLines.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReferenceLines.swift; path = Classes/Reference/ReferenceLines.swift; sourceTree = "<group>"; };
+		1AF1795E105C5EAFB3D3D459699F10D5 /* LinePlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LinePlot.swift; path = Classes/Plots/LinePlot.swift; sourceTree = "<group>"; };
+		1BE6D27C0B99D82B6091ED5963BBC1E1 /* ToggleTorchButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ToggleTorchButton.swift; path = Sources/ToggleTorchButton.swift; sourceTree = "<group>"; };
+		1C653B8A750051EA01C3A7B24344984A /* QRCodeReader.swift-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "QRCodeReader.swift-umbrella.h"; sourceTree = "<group>"; };
+		1DEF5C4208E6D98C12487ECCE62AC25A /* Pods-Heartful-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Heartful-dummy.m"; sourceTree = "<group>"; };
+		1E87040401694E1B9FCE2FD575A404ED /* GradientDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GradientDrawingLayer.swift; path = Classes/Drawing/GradientDrawingLayer.swift; sourceTree = "<group>"; };
+		1F2F64B2F8675D72E1E786AB7DDA34C4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		22D7AC87246C80E30F2DB9EEB454B3B9 /* QRCodeReaderResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderResult.swift; path = Sources/QRCodeReaderResult.swift; sourceTree = "<group>"; };
+		2404B79F33D1F26B2D30E067465DF2D5 /* LineDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LineDrawingLayer.swift; path = Classes/Drawing/LineDrawingLayer.swift; sourceTree = "<group>"; };
+		251256E919B3C0834E74EA6AD67C2AA5 /* QRCodeReaderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderView.swift; path = Sources/QRCodeReaderView.swift; sourceTree = "<group>"; };
+		28177314E4F1E156E8295AA58CB1B366 /* MKRingProgressView-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "MKRingProgressView-dummy.m"; sourceTree = "<group>"; };
+		28B5AF705B44218D76D1C60506CBDA11 /* QRCodeReader.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = QRCodeReader.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2AC2C6D65B061201199D73920C563A61 /* GraphPoint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GraphPoint.swift; path = Classes/Plots/Animation/GraphPoint.swift; sourceTree = "<group>"; };
+		2FE47C18883F6EC5E5DADCD8FE044DA1 /* ScrollableGraphViewDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScrollableGraphViewDrawingLayer.swift; path = Classes/Drawing/ScrollableGraphViewDrawingLayer.swift; sourceTree = "<group>"; };
+		340A75E19D2F2D9226321F74AACD0B80 /* TableViewReloadAnimation.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = TableViewReloadAnimation.xcconfig; sourceTree = "<group>"; };
+		354428BD954D5B79D0360A6A54E754AC /* Pods_Heartful.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Heartful.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		369C7C0130320BE50D898029BB2E9895 /* ScrollableGraphView-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "ScrollableGraphView-dummy.m"; sourceTree = "<group>"; };
+		37B69588B4CBCC8DB1139897ECCA2AFE /* MKRingProgressView-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MKRingProgressView-umbrella.h"; sourceTree = "<group>"; };
+		3E24E6AACBCEDE132FA346FA837C2F19 /* ScrollableGraphView-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "ScrollableGraphView-umbrella.h"; sourceTree = "<group>"; };
+		3EA0D578E495879D8F6B214D3DC90E0C /* FillDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FillDrawingLayer.swift; path = Classes/Drawing/FillDrawingLayer.swift; sourceTree = "<group>"; };
+		45DD7327B3862973F14A069F3040D79E /* Pods-Heartful.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Heartful.debug.xcconfig"; sourceTree = "<group>"; };
+		46B610E8FABCFE2041404172DDF00CD1 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		47BFE47394C98852E9C417EF9B3B6774 /* QRCodeReader.swift.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = QRCodeReader.swift.modulemap; sourceTree = "<group>"; };
+		50B3E70557272D492EF6F978B165DCBF /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5380E9D666A45FD9EC10C405EA536972 /* QRCodeReaderViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderViewController.swift; path = Sources/QRCodeReaderViewController.swift; sourceTree = "<group>"; };
+		54C86B61B98F8C1BB6C8742832F983A8 /* TableViewReloadAnimation-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "TableViewReloadAnimation-dummy.m"; sourceTree = "<group>"; };
+		5B4B2773BFE6AF3B26895DF16498EF7C /* SCLAlertView-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "SCLAlertView-dummy.m"; sourceTree = "<group>"; };
+		5E54AFC7D62D66F87A7C8C152CE253F5 /* Pods-Heartful-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-Heartful-frameworks.sh"; sourceTree = "<group>"; };
+		5F4CA4CB0337FBDAAB91D9E7191FEC4E /* ScrollableGraphView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScrollableGraphView.swift; path = Classes/ScrollableGraphView.swift; sourceTree = "<group>"; };
+		6530C09BB4247BC3C0AC373A525891CC /* Pods-Heartful-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Heartful-acknowledgements.plist"; sourceTree = "<group>"; };
+		6C7979AD6AB5F2550316443024F2766F /* QRCodeReaderViewControllerBuilder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderViewControllerBuilder.swift; path = Sources/QRCodeReaderViewControllerBuilder.swift; sourceTree = "<group>"; };
+		6CE1412DB8C1178D9D408E9A1DBFCBBA /* Pods-Heartful.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Heartful.modulemap"; sourceTree = "<group>"; };
+		6FEE77C30CADE29D0363F1A36F5E98E4 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS11.3.sdk/System/Library/Frameworks/AVFoundation.framework; sourceTree = DEVELOPER_DIR; };
+		7288EDAFC5EE728EE1D2BD60383BF3B9 /* MKRingProgressView-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MKRingProgressView-prefix.pch"; sourceTree = "<group>"; };
+		76668B150A1FAB81982EAA48695EB298 /* LabelPool.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LabelPool.swift; path = Classes/Reference/LabelPool.swift; sourceTree = "<group>"; };
+		78CF6B64D7A37D03469EB53373AD6B2C /* MKRingProgressView.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = MKRingProgressView.modulemap; sourceTree = "<group>"; };
+		7C07CF4F6654A42994A70A739CE7CEB8 /* MKRingProgressView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MKRingProgressView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E7ED51E10037CBDEDDCE965478F3188 /* GraphPointAnimation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GraphPointAnimation.swift; path = Classes/Plots/Animation/GraphPointAnimation.swift; sourceTree = "<group>"; };
+		7F099692A3A187CF4FE90FEF8DB4F3C5 /* DotDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DotDrawingLayer.swift; path = Classes/Drawing/DotDrawingLayer.swift; sourceTree = "<group>"; };
+		80EF488CF91F85ADC419057DEC7F3283 /* ScrollableGraphViewDataSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScrollableGraphViewDataSource.swift; path = Classes/Protocols/ScrollableGraphViewDataSource.swift; sourceTree = "<group>"; };
+		827E82F1D43014A130E90C850D4E3065 /* BarDrawingLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BarDrawingLayer.swift; path = Classes/Drawing/BarDrawingLayer.swift; sourceTree = "<group>"; };
+		84605A2CA496C99F760BB2E9B1A16795 /* SCLAlertView-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SCLAlertView-umbrella.h"; sourceTree = "<group>"; };
+		84F165B8E5D0428EC30322B8AA5D2A99 /* SCLAlertView.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = SCLAlertView.modulemap; sourceTree = "<group>"; };
+		8B2A057281349C380BF93DF9E65D10B8 /* ScrollableGraphViewDrawingDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScrollableGraphViewDrawingDelegate.swift; path = Classes/Protocols/ScrollableGraphViewDrawingDelegate.swift; sourceTree = "<group>"; };
+		8DAB402365BDA9419AE3EF1864FA672A /* ScrollableGraphView.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = ScrollableGraphView.modulemap; sourceTree = "<group>"; };
+		8FB83DDAAC8AFB287671F6F7EB1D0C71 /* SwitchCameraButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SwitchCameraButton.swift; path = Sources/SwitchCameraButton.swift; sourceTree = "<group>"; };
+		900D9800F1F75422C37BFC7B10C95AF3 /* SCLAlertView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SCLAlertView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9212A36C9C5338D321420CA2943CA186 /* Pods-Heartful-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Heartful-acknowledgements.markdown"; sourceTree = "<group>"; };
+		93A4A3777CF96A4AAC1D13BA6DCCEA73 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		98B79BAD443E36A3BEFD9454FBD71EB3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9F834719B3CD417C17C8D2E1BBDFA88D /* SCLAlertView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SCLAlertView.swift; path = SCLAlertView/SCLAlertView.swift; sourceTree = "<group>"; };
+		9FFAE74340C1496479069FFD4DDC154E /* DotPlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DotPlot.swift; path = Classes/Plots/DotPlot.swift; sourceTree = "<group>"; };
+		A3BD2B89107DDADB6F22438412ADF016 /* MKGradientGenerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MKGradientGenerator.swift; path = MKRingProgressView/MKGradientGenerator.swift; sourceTree = "<group>"; };
+		A65812494DDBDB84939FE4DE9435CFC9 /* TableViewReloadAnimation-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "TableViewReloadAnimation-prefix.pch"; sourceTree = "<group>"; };
+		A6B0962835A79814FC57CFE7E1BF160E /* SCLAlertView.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SCLAlertView.xcconfig; sourceTree = "<group>"; };
+		AC79CA6A7E2FDBF8D707B17217A4A1FC /* Pods-Heartful.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Heartful.release.xcconfig"; sourceTree = "<group>"; };
+		B3CF72D48C37FB4E7A06605F53DDFB6C /* TableViewReloadAnimation-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "TableViewReloadAnimation-umbrella.h"; sourceTree = "<group>"; };
+		B9597001BC268572C37EB8ABEE4EC497 /* ReferenceLineDrawingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReferenceLineDrawingView.swift; path = Classes/Drawing/ReferenceLineDrawingView.swift; sourceTree = "<group>"; };
+		BB003C9DB02D49D319CDC2EEE73C2183 /* SCLExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SCLExtensions.swift; path = SCLAlertView/SCLExtensions.swift; sourceTree = "<group>"; };
+		BD319F52948D51E4F101C93DAFB93A00 /* Pods-Heartful-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-Heartful-resources.sh"; sourceTree = "<group>"; };
+		C04D9963B3D8DC56BCCEFAC17E74D2BD /* MKRingProgressView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MKRingProgressView.swift; path = MKRingProgressView/MKRingProgressView.swift; sourceTree = "<group>"; };
+		C84CED45D7FB1C6A26AD3A68EA79A9D4 /* MKRingProgressLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MKRingProgressLayer.swift; path = MKRingProgressView/MKRingProgressLayer.swift; sourceTree = "<group>"; };
+		CD0F6D38008A164F428829D02D93E35F /* QRCodeReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReader.swift; path = Sources/QRCodeReader.swift; sourceTree = "<group>"; };
+		D1C2E0225461199CB612FFE7F53B0E8F /* QRCodeReaderViewContainer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeReaderViewContainer.swift; path = Sources/QRCodeReaderViewContainer.swift; sourceTree = "<group>"; };
+		D212C7E35E4C9617FA4A0BD61B0A6C1E /* ScrollableGraphView.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ScrollableGraphView.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D37AECFBC2AB076DC238CE2E2285E772 /* TableViewReloadAnimation.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TableViewReloadAnimation.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7EDCD3C30828968447FC522C16D8B51 /* ScrollableGraphView-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "ScrollableGraphView-prefix.pch"; sourceTree = "<group>"; };
+		E855DC4C6208D2AAA90A575BECDEC898 /* ReaderOverlayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReaderOverlayView.swift; path = Sources/ReaderOverlayView.swift; sourceTree = "<group>"; };
+		EA12E98CA9F3F0E6B3E8B17E0B954C58 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS11.3.sdk/System/Library/Frameworks/UIKit.framework; sourceTree = DEVELOPER_DIR; };
+		F164FC201D87DE6AA6030EE5F8DF16DA /* TableViewReloadAnimation.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = TableViewReloadAnimation.modulemap; sourceTree = "<group>"; };
+		F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS11.3.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F5A041325630E49AFA7B289C15553AAC /* SCLAlertView-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SCLAlertView-prefix.pch"; sourceTree = "<group>"; };
+		FA08784E8647F55CE55C8F91151D723E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FC937C919338E13A556B7520F436E9AD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1B669DF8E93A23E594477A7B19AE32B1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BA2F0793B8EFA3B3D53C60ED2A470B6 /* AVFoundation.framework in Frameworks */,
+				C2B9685E4CC8017D945C47DA2851F178 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		35709CBC4DCA376634AA07CDFC63B921 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3A4EF55A334F42BC87E010457744892 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FD1AEFF138ECAECF4A5B9B0F0B5512B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCEEDF49477C986C88C7D818907B2A82 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6DE24FF63618D0307EAA96BC27B43B54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBB92AE81229DF74CB30E92A3438E620 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71C4468C9AF158462003011B95844DAC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5FB8E58CFEB2A307A158440BEEC8FB3 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C3AC6DD5EC7851A4BEE7FB7AB8A4A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E0C680B0879C8426EECD877EF1EFAA3 /* Foundation.framework in Frameworks */,
+				5A1420E86D244A85DEBBFC92649074FE /* UIKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0CEF6AE21748EEF05BDF013C1F96152B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				6FEE77C30CADE29D0363F1A36F5E98E4 /* AVFoundation.framework */,
+				F2BF5E9D68EAC528D8EBCD934CA1A933 /* Foundation.framework */,
+				EA12E98CA9F3F0E6B3E8B17E0B954C58 /* UIKit.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		11ADAF132CBDD74A09CBC3A09735E2D7 /* ScrollableGraphView */ = {
+			isa = PBXGroup;
+			children = (
+				827E82F1D43014A130E90C850D4E3065 /* BarDrawingLayer.swift */,
+				0D932B054DD1AC86F091F834F0958110 /* BarPlot.swift */,
+				7F099692A3A187CF4FE90FEF8DB4F3C5 /* DotDrawingLayer.swift */,
+				9FFAE74340C1496479069FFD4DDC154E /* DotPlot.swift */,
+				3EA0D578E495879D8F6B214D3DC90E0C /* FillDrawingLayer.swift */,
+				1E87040401694E1B9FCE2FD575A404ED /* GradientDrawingLayer.swift */,
+				2AC2C6D65B061201199D73920C563A61 /* GraphPoint.swift */,
+				7E7ED51E10037CBDEDDCE965478F3188 /* GraphPointAnimation.swift */,
+				76668B150A1FAB81982EAA48695EB298 /* LabelPool.swift */,
+				2404B79F33D1F26B2D30E067465DF2D5 /* LineDrawingLayer.swift */,
+				1AF1795E105C5EAFB3D3D459699F10D5 /* LinePlot.swift */,
+				0BAC565DC02EA485D3756D061F455668 /* Plot.swift */,
+				B9597001BC268572C37EB8ABEE4EC497 /* ReferenceLineDrawingView.swift */,
+				17F3F8C00A22AD09CBC8816C8439BB26 /* ReferenceLines.swift */,
+				5F4CA4CB0337FBDAAB91D9E7191FEC4E /* ScrollableGraphView.swift */,
+				80EF488CF91F85ADC419057DEC7F3283 /* ScrollableGraphViewDataSource.swift */,
+				8B2A057281349C380BF93DF9E65D10B8 /* ScrollableGraphViewDrawingDelegate.swift */,
+				2FE47C18883F6EC5E5DADCD8FE044DA1 /* ScrollableGraphViewDrawingLayer.swift */,
+				9A653B8367B8F215D910477D20043BA7 /* Support Files */,
+			);
+			path = ScrollableGraphView;
+			sourceTree = "<group>";
+		};
+		122DA2E5084A4393C29BE363C764795C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0CEF6AE21748EEF05BDF013C1F96152B /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1CFDF031436B37B02E85353BE007256D /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				FC937C919338E13A556B7520F436E9AD /* Info.plist */,
+				F164FC201D87DE6AA6030EE5F8DF16DA /* TableViewReloadAnimation.modulemap */,
+				340A75E19D2F2D9226321F74AACD0B80 /* TableViewReloadAnimation.xcconfig */,
+				54C86B61B98F8C1BB6C8742832F983A8 /* TableViewReloadAnimation-dummy.m */,
+				A65812494DDBDB84939FE4DE9435CFC9 /* TableViewReloadAnimation-prefix.pch */,
+				B3CF72D48C37FB4E7A06605F53DDFB6C /* TableViewReloadAnimation-umbrella.h */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/TableViewReloadAnimation";
+			sourceTree = "<group>";
+		};
+		1F092EF560BC92BA036BA56F76F5D7D9 /* SCLAlertView */ = {
+			isa = PBXGroup;
+			children = (
+				9F834719B3CD417C17C8D2E1BBDFA88D /* SCLAlertView.swift */,
+				BB003C9DB02D49D319CDC2EEE73C2183 /* SCLExtensions.swift */,
+				EB8DC527085782E780F2D8A709ACC174 /* Support Files */,
+			);
+			path = SCLAlertView;
+			sourceTree = "<group>";
+		};
+		63F79B86A8DE29B65855370B43E902DB /* MKRingProgressView */ = {
+			isa = PBXGroup;
+			children = (
+				A3BD2B89107DDADB6F22438412ADF016 /* MKGradientGenerator.swift */,
+				C84CED45D7FB1C6A26AD3A68EA79A9D4 /* MKRingProgressLayer.swift */,
+				C04D9963B3D8DC56BCCEFAC17E74D2BD /* MKRingProgressView.swift */,
+				8EE6E58BC490C2D64C64FA90A508C37E /* Support Files */,
+			);
+			path = MKRingProgressView;
+			sourceTree = "<group>";
+		};
+		6E177DA9E73819C6A51BCDA49FC27C6F /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				63F79B86A8DE29B65855370B43E902DB /* MKRingProgressView */,
+				76C3274DDB6E15748CF18129DB3E19A5 /* QRCodeReader.swift */,
+				1F092EF560BC92BA036BA56F76F5D7D9 /* SCLAlertView */,
+				11ADAF132CBDD74A09CBC3A09735E2D7 /* ScrollableGraphView */,
+				AF185EBA928535EA62FFB5C3B515B98F /* TableViewReloadAnimation */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		76C3274DDB6E15748CF18129DB3E19A5 /* QRCodeReader.swift */ = {
+			isa = PBXGroup;
+			children = (
+				CD0F6D38008A164F428829D02D93E35F /* QRCodeReader.swift */,
+				22D7AC87246C80E30F2DB9EEB454B3B9 /* QRCodeReaderResult.swift */,
+				251256E919B3C0834E74EA6AD67C2AA5 /* QRCodeReaderView.swift */,
+				D1C2E0225461199CB612FFE7F53B0E8F /* QRCodeReaderViewContainer.swift */,
+				5380E9D666A45FD9EC10C405EA536972 /* QRCodeReaderViewController.swift */,
+				6C7979AD6AB5F2550316443024F2766F /* QRCodeReaderViewControllerBuilder.swift */,
+				13EBC4D6AD0C0504DF52EC0ECF5398F2 /* QRCodeReaderViewControllerDelegate.swift */,
+				E855DC4C6208D2AAA90A575BECDEC898 /* ReaderOverlayView.swift */,
+				8FB83DDAAC8AFB287671F6F7EB1D0C71 /* SwitchCameraButton.swift */,
+				1BE6D27C0B99D82B6091ED5963BBC1E1 /* ToggleTorchButton.swift */,
+				ACA2BFD3B5FC5D2B7985AF485604DCBD /* Support Files */,
+			);
+			path = QRCodeReader.swift;
+			sourceTree = "<group>";
+		};
+		7DB346D0F39D3F0E887471402A8071AB = {
+			isa = PBXGroup;
+			children = (
+				93A4A3777CF96A4AAC1D13BA6DCCEA73 /* Podfile */,
+				122DA2E5084A4393C29BE363C764795C /* Frameworks */,
+				6E177DA9E73819C6A51BCDA49FC27C6F /* Pods */,
+				BCD064300BF4C5515D4D7C577DFA9877 /* Products */,
+				9F60E499CCCB5C952450D357AEBF909D /* Targets Support Files */,
+			);
+			sourceTree = "<group>";
+		};
+		8EE6E58BC490C2D64C64FA90A508C37E /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				46B610E8FABCFE2041404172DDF00CD1 /* Info.plist */,
+				78CF6B64D7A37D03469EB53373AD6B2C /* MKRingProgressView.modulemap */,
+				048CAD37E9C562F76B67F64987A2F4B8 /* MKRingProgressView.xcconfig */,
+				28177314E4F1E156E8295AA58CB1B366 /* MKRingProgressView-dummy.m */,
+				7288EDAFC5EE728EE1D2BD60383BF3B9 /* MKRingProgressView-prefix.pch */,
+				37B69588B4CBCC8DB1139897ECCA2AFE /* MKRingProgressView-umbrella.h */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/MKRingProgressView";
+			sourceTree = "<group>";
+		};
+		9A653B8367B8F215D910477D20043BA7 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				1F2F64B2F8675D72E1E786AB7DDA34C4 /* Info.plist */,
+				8DAB402365BDA9419AE3EF1864FA672A /* ScrollableGraphView.modulemap */,
+				097780C1E7B6D2B14003497B9141F44F /* ScrollableGraphView.xcconfig */,
+				369C7C0130320BE50D898029BB2E9895 /* ScrollableGraphView-dummy.m */,
+				D7EDCD3C30828968447FC522C16D8B51 /* ScrollableGraphView-prefix.pch */,
+				3E24E6AACBCEDE132FA346FA837C2F19 /* ScrollableGraphView-umbrella.h */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/ScrollableGraphView";
+			sourceTree = "<group>";
+		};
+		9F60E499CCCB5C952450D357AEBF909D /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				E18B1760FC34383BCD13D3D26C8284A2 /* Pods-Heartful */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		ACA2BFD3B5FC5D2B7985AF485604DCBD /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				50B3E70557272D492EF6F978B165DCBF /* Info.plist */,
+				47BFE47394C98852E9C417EF9B3B6774 /* QRCodeReader.swift.modulemap */,
+				1573EE3E866DDFAD01B49A6443815865 /* QRCodeReader.swift.xcconfig */,
+				0F00F9B287162A2019A30225695011C9 /* QRCodeReader.swift-dummy.m */,
+				16426258B02B497A9FA9C98DB096AD0D /* QRCodeReader.swift-prefix.pch */,
+				1C653B8A750051EA01C3A7B24344984A /* QRCodeReader.swift-umbrella.h */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/QRCodeReader.swift";
+			sourceTree = "<group>";
+		};
+		AF185EBA928535EA62FFB5C3B515B98F /* TableViewReloadAnimation */ = {
+			isa = PBXGroup;
+			children = (
+				170B0F8A7769511CCA35931062BCE757 /* UITableView+Extension.swift */,
+				1CFDF031436B37B02E85353BE007256D /* Support Files */,
+			);
+			path = TableViewReloadAnimation;
+			sourceTree = "<group>";
+		};
+		BCD064300BF4C5515D4D7C577DFA9877 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C07CF4F6654A42994A70A739CE7CEB8 /* MKRingProgressView.framework */,
+				354428BD954D5B79D0360A6A54E754AC /* Pods_Heartful.framework */,
+				28B5AF705B44218D76D1C60506CBDA11 /* QRCodeReader.framework */,
+				900D9800F1F75422C37BFC7B10C95AF3 /* SCLAlertView.framework */,
+				D212C7E35E4C9617FA4A0BD61B0A6C1E /* ScrollableGraphView.framework */,
+				D37AECFBC2AB076DC238CE2E2285E772 /* TableViewReloadAnimation.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E18B1760FC34383BCD13D3D26C8284A2 /* Pods-Heartful */ = {
+			isa = PBXGroup;
+			children = (
+				FA08784E8647F55CE55C8F91151D723E /* Info.plist */,
+				6CE1412DB8C1178D9D408E9A1DBFCBBA /* Pods-Heartful.modulemap */,
+				9212A36C9C5338D321420CA2943CA186 /* Pods-Heartful-acknowledgements.markdown */,
+				6530C09BB4247BC3C0AC373A525891CC /* Pods-Heartful-acknowledgements.plist */,
+				1DEF5C4208E6D98C12487ECCE62AC25A /* Pods-Heartful-dummy.m */,
+				5E54AFC7D62D66F87A7C8C152CE253F5 /* Pods-Heartful-frameworks.sh */,
+				BD319F52948D51E4F101C93DAFB93A00 /* Pods-Heartful-resources.sh */,
+				0FF051BEED751A9D5C9247B5F1541A00 /* Pods-Heartful-umbrella.h */,
+				45DD7327B3862973F14A069F3040D79E /* Pods-Heartful.debug.xcconfig */,
+				AC79CA6A7E2FDBF8D707B17217A4A1FC /* Pods-Heartful.release.xcconfig */,
+			);
+			name = "Pods-Heartful";
+			path = "Target Support Files/Pods-Heartful";
+			sourceTree = "<group>";
+		};
+		EB8DC527085782E780F2D8A709ACC174 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				98B79BAD443E36A3BEFD9454FBD71EB3 /* Info.plist */,
+				84F165B8E5D0428EC30322B8AA5D2A99 /* SCLAlertView.modulemap */,
+				A6B0962835A79814FC57CFE7E1BF160E /* SCLAlertView.xcconfig */,
+				5B4B2773BFE6AF3B26895DF16498EF7C /* SCLAlertView-dummy.m */,
+				F5A041325630E49AFA7B289C15553AAC /* SCLAlertView-prefix.pch */,
+				84605A2CA496C99F760BB2E9B1A16795 /* SCLAlertView-umbrella.h */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/SCLAlertView";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		0848889F8A6AD7E0ABFEBE9F7A2E4B52 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEE6C8598BDCB59D7B66E76F669E3CF7 /* ScrollableGraphView-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F740A9799435AB1E9CCBDBDC5D4C9D5 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39E2A615F91BCC3EBBBC7B9FE557560B /* TableViewReloadAnimation-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D9EC6F8B6832C5533198575BE9FF754 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				513014E9546DA7D8D9FBF1CB1E903C73 /* Pods-Heartful-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		69B6D718852E0845B122F55F3CFF9938 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E2B8D1546590C225121E61EC16D36F8 /* MKRingProgressView-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A52E7B34658FE0089E57D19B6363488 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2574EA189F92BF801DC39D5D5EB8FF94 /* SCLAlertView-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D8E0D62FA1979149D5BBD8961AB01DE7 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC2B81384454B376150DF8975AD8074A /* QRCodeReader.swift-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		274F35F2135D6FF71582D443D84227CD /* MKRingProgressView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D11250D08C5DB85407D80C433F3BB39E /* Build configuration list for PBXNativeTarget "MKRingProgressView" */;
+			buildPhases = (
+				8D684FF1F4C1B5F040F2C3E10615625D /* Sources */,
+				B7C3AC6DD5EC7851A4BEE7FB7AB8A4A0 /* Frameworks */,
+				69B6D718852E0845B122F55F3CFF9938 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MKRingProgressView;
+			productName = MKRingProgressView;
+			productReference = 7C07CF4F6654A42994A70A739CE7CEB8 /* MKRingProgressView.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		39E7E62DD5E380C90276A590A8C96F7B /* Pods-Heartful */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9D977AD9BD2113E417ABA9247EC8B1AA /* Build configuration list for PBXNativeTarget "Pods-Heartful" */;
+			buildPhases = (
+				423DF6839153CED9C12F88ECB4626FC0 /* Sources */,
+				35709CBC4DCA376634AA07CDFC63B921 /* Frameworks */,
+				3D9EC6F8B6832C5533198575BE9FF754 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FA7205012B78CBD949D22810F621C97F /* PBXTargetDependency */,
+				22CAD19A06DF295EE37E5A29D99F5037 /* PBXTargetDependency */,
+				B9CDD47A73CD8E94F05EFCF43780C113 /* PBXTargetDependency */,
+				6C416005ED9B2541A90099C24A17FAAB /* PBXTargetDependency */,
+				1216F4AEE544D88454A9ED0293BC148B /* PBXTargetDependency */,
+			);
+			name = "Pods-Heartful";
+			productName = "Pods-Heartful";
+			productReference = 354428BD954D5B79D0360A6A54E754AC /* Pods_Heartful.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		9D23DD0650C6A3FFA47EEAA7BD4402C7 /* QRCodeReader.swift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90A53A91329A5B63E05E8A411775F0BA /* Build configuration list for PBXNativeTarget "QRCodeReader.swift" */;
+			buildPhases = (
+				C51C1CA7757EC296DF39019B58160CF5 /* Sources */,
+				1B669DF8E93A23E594477A7B19AE32B1 /* Frameworks */,
+				D8E0D62FA1979149D5BBD8961AB01DE7 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QRCodeReader.swift;
+			productName = QRCodeReader.swift;
+			productReference = 28B5AF705B44218D76D1C60506CBDA11 /* QRCodeReader.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		C4A76069102670584F030749916C30FF /* TableViewReloadAnimation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3019C5FBBDA03DA2AF8DDD136096C737 /* Build configuration list for PBXNativeTarget "TableViewReloadAnimation" */;
+			buildPhases = (
+				56A03F321D0264BF6A3990BEE42E6B8E /* Sources */,
+				3FD1AEFF138ECAECF4A5B9B0F0B5512B /* Frameworks */,
+				0F740A9799435AB1E9CCBDBDC5D4C9D5 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TableViewReloadAnimation;
+			productName = TableViewReloadAnimation;
+			productReference = D37AECFBC2AB076DC238CE2E2285E772 /* TableViewReloadAnimation.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		D699D5FF2D3CBA6DAE2260E3C8A30C2E /* SCLAlertView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64135A7F5E1A56353026AC56D0E50738 /* Build configuration list for PBXNativeTarget "SCLAlertView" */;
+			buildPhases = (
+				A54525DD7A71480122ED5A189FA27D89 /* Sources */,
+				71C4468C9AF158462003011B95844DAC /* Frameworks */,
+				9A52E7B34658FE0089E57D19B6363488 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SCLAlertView;
+			productName = SCLAlertView;
+			productReference = 900D9800F1F75422C37BFC7B10C95AF3 /* SCLAlertView.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		FE4545E97F928E6C9F941A9013703384 /* ScrollableGraphView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6480F2DC46618C6EACD11C264BB6909C /* Build configuration list for PBXNativeTarget "ScrollableGraphView" */;
+			buildPhases = (
+				F29B1342133398889C93C287905A5AEC /* Sources */,
+				6DE24FF63618D0307EAA96BC27B43B54 /* Frameworks */,
+				0848889F8A6AD7E0ABFEBE9F7A2E4B52 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScrollableGraphView;
+			productName = ScrollableGraphView;
+			productReference = D212C7E35E4C9617FA4A0BD61B0A6C1E /* ScrollableGraphView.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D41D8CD98F00B204E9800998ECF8427E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0930;
+				LastUpgradeCheck = 1010;
+			};
+			buildConfigurationList = 2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "Pods" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 7DB346D0F39D3F0E887471402A8071AB;
+			productRefGroup = BCD064300BF4C5515D4D7C577DFA9877 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				274F35F2135D6FF71582D443D84227CD /* MKRingProgressView */,
+				39E7E62DD5E380C90276A590A8C96F7B /* Pods-Heartful */,
+				9D23DD0650C6A3FFA47EEAA7BD4402C7 /* QRCodeReader.swift */,
+				D699D5FF2D3CBA6DAE2260E3C8A30C2E /* SCLAlertView */,
+				FE4545E97F928E6C9F941A9013703384 /* ScrollableGraphView */,
+				C4A76069102670584F030749916C30FF /* TableViewReloadAnimation */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		423DF6839153CED9C12F88ECB4626FC0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E55853EDEC21DF62268F44AC20CB3182 /* Pods-Heartful-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56A03F321D0264BF6A3990BEE42E6B8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23A5937E3CA6DD727B571448946B6A33 /* TableViewReloadAnimation-dummy.m in Sources */,
+				431354C30DDB2FFA46E6A477737BDF0B /* UITableView+Extension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D684FF1F4C1B5F040F2C3E10615625D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C2A6CA14731F2AB0166415921AFB985 /* MKGradientGenerator.swift in Sources */,
+				6614790C729DF87A3C2CD29441404B09 /* MKRingProgressLayer.swift in Sources */,
+				585EE4B67DEAB5AEE0F9AFE92560487E /* MKRingProgressView-dummy.m in Sources */,
+				9446DDB9A642B367212664733D6A4227 /* MKRingProgressView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A54525DD7A71480122ED5A189FA27D89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70FBC535D49723216EE22F5A1E11848D /* SCLAlertView-dummy.m in Sources */,
+				D6C8CFA3A654BF24BABDFEF707E864C6 /* SCLAlertView.swift in Sources */,
+				B40BEE28FF354F3F809D34280CA2C2B8 /* SCLExtensions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C51C1CA7757EC296DF39019B58160CF5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8525FFD07A8457DD252B80E3B1950A12 /* QRCodeReader.swift in Sources */,
+				019353C235B156C30C98B5B918B9B4B7 /* QRCodeReader.swift-dummy.m in Sources */,
+				EA21D1E79FE86931972EF19E531A7B7D /* QRCodeReaderResult.swift in Sources */,
+				B976C3D1D6332EC7469742A3EAF5CF07 /* QRCodeReaderView.swift in Sources */,
+				F49123AE4B8FA4EC6F90A6B88159D495 /* QRCodeReaderViewContainer.swift in Sources */,
+				866FE396A2E4583DDA7590B1DDAF08E0 /* QRCodeReaderViewController.swift in Sources */,
+				7C4678F07623C4139B0CADC61DB8E3F6 /* QRCodeReaderViewControllerBuilder.swift in Sources */,
+				A05C248C253654D273B0055DF3779F7F /* QRCodeReaderViewControllerDelegate.swift in Sources */,
+				D270521BC65F099C303B56320E464A14 /* ReaderOverlayView.swift in Sources */,
+				878131F8F16247ED2F3C06B06DB820F8 /* SwitchCameraButton.swift in Sources */,
+				6B3923AB124BECEE35D9D1115116A0C2 /* ToggleTorchButton.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F29B1342133398889C93C287905A5AEC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71661702D26BEA5550480AEAD32B3B7B /* BarDrawingLayer.swift in Sources */,
+				143B24B72A22189F2A46E5FA6F220F7A /* BarPlot.swift in Sources */,
+				CC8206449DC6131A045FDEFBBB853172 /* DotDrawingLayer.swift in Sources */,
+				50AC50A38BDAC17BC9B7CB9557466362 /* DotPlot.swift in Sources */,
+				B04D91475F883E6DAE191BF0EC8317FA /* FillDrawingLayer.swift in Sources */,
+				E4DF339F6A1C02174E96CF2C139AEDD9 /* GradientDrawingLayer.swift in Sources */,
+				8C3F7FC822B18D026E1A170CAB7EA399 /* GraphPoint.swift in Sources */,
+				A188DFD21B4DED93B2827DDF4413E570 /* GraphPointAnimation.swift in Sources */,
+				D45E1312724E4F3F99ED961DA56BE39D /* LabelPool.swift in Sources */,
+				DFE7402D39727CF614BD2AC9E43C6D97 /* LineDrawingLayer.swift in Sources */,
+				E43E5D3DCC82EFD566E58B261243030D /* LinePlot.swift in Sources */,
+				38B9856082FA63326D47BFDD2B232A76 /* Plot.swift in Sources */,
+				52478899EA2DB634F0C4ED322AAC3372 /* ReferenceLineDrawingView.swift in Sources */,
+				DBCC0E25ED1CC45046DB6E428AC30DA6 /* ReferenceLines.swift in Sources */,
+				4A9AB7A7FA5EA9178E3133F2835304D0 /* ScrollableGraphView-dummy.m in Sources */,
+				93B2679027421A6B4F47F4539F633594 /* ScrollableGraphView.swift in Sources */,
+				9D8DD2FD3B13397BE492B4D211A6DE16 /* ScrollableGraphViewDataSource.swift in Sources */,
+				B11F90A97A409E370BACCB762E9FDAFF /* ScrollableGraphViewDrawingDelegate.swift in Sources */,
+				A199318687649179C60D09EFCB9F6656 /* ScrollableGraphViewDrawingLayer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1216F4AEE544D88454A9ED0293BC148B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TableViewReloadAnimation;
+			target = C4A76069102670584F030749916C30FF /* TableViewReloadAnimation */;
+			targetProxy = 354247A6203BEE3142B63E53883A1B90 /* PBXContainerItemProxy */;
+		};
+		22CAD19A06DF295EE37E5A29D99F5037 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = QRCodeReader.swift;
+			target = 9D23DD0650C6A3FFA47EEAA7BD4402C7 /* QRCodeReader.swift */;
+			targetProxy = E78C4FD3F04E24C85D86F4E3BAB68A00 /* PBXContainerItemProxy */;
+		};
+		6C416005ED9B2541A90099C24A17FAAB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ScrollableGraphView;
+			target = FE4545E97F928E6C9F941A9013703384 /* ScrollableGraphView */;
+			targetProxy = FE9876FD5496091C99B9D3F226C30D05 /* PBXContainerItemProxy */;
+		};
+		B9CDD47A73CD8E94F05EFCF43780C113 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SCLAlertView;
+			target = D699D5FF2D3CBA6DAE2260E3C8A30C2E /* SCLAlertView */;
+			targetProxy = 27DFAFDF7778BD626E22D8CBC8EE921C /* PBXContainerItemProxy */;
+		};
+		FA7205012B78CBD949D22810F621C97F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MKRingProgressView;
+			target = 274F35F2135D6FF71582D443D84227CD /* MKRingProgressView */;
+			targetProxy = F46B388296C76FDAF12F6E6A5EEDB809 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		063198AB09B9CDB3A695432FC17AD8CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		4A0314D32B4B6B7D3BFBC82D72779965 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 097780C1E7B6D2B14003497B9141F44F /* ScrollableGraphView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/ScrollableGraphView/ScrollableGraphView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/ScrollableGraphView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/ScrollableGraphView/ScrollableGraphView.modulemap";
+				PRODUCT_MODULE_NAME = ScrollableGraphView;
+				PRODUCT_NAME = ScrollableGraphView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		4BDF6682A060C58FB9EB039C28213377 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6B0962835A79814FC57CFE7E1BF160E /* SCLAlertView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/SCLAlertView/SCLAlertView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/SCLAlertView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/SCLAlertView/SCLAlertView.modulemap";
+				PRODUCT_MODULE_NAME = SCLAlertView;
+				PRODUCT_NAME = SCLAlertView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		5E57F33C52E12AF8D4F755BDC0B90A0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1573EE3E866DDFAD01B49A6443815865 /* QRCodeReader.swift.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/QRCodeReader.swift/QRCodeReader.swift-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/QRCodeReader.swift/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/QRCodeReader.swift/QRCodeReader.swift.modulemap";
+				PRODUCT_MODULE_NAME = QRCodeReader;
+				PRODUCT_NAME = QRCodeReader;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		69320E3091510029A64A5E1B4B7EFB97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AC79CA6A7E2FDBF8D707B17217A4A1FC /* Pods-Heartful.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Heartful/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Heartful/Pods-Heartful.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		6E8A49AA882430EFCBEF1E87F56B67FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 097780C1E7B6D2B14003497B9141F44F /* ScrollableGraphView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/ScrollableGraphView/ScrollableGraphView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/ScrollableGraphView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/ScrollableGraphView/ScrollableGraphView.modulemap";
+				PRODUCT_MODULE_NAME = ScrollableGraphView;
+				PRODUCT_NAME = ScrollableGraphView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		87EAC867385563488A6D8F1E74AC46B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_DEBUG=1",
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Debug;
+		};
+		88BF9903786228A41E8C6A24C09BFA35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 048CAD37E9C562F76B67F64987A2F4B8 /* MKRingProgressView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/MKRingProgressView/MKRingProgressView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/MKRingProgressView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.2;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MKRingProgressView/MKRingProgressView.modulemap";
+				PRODUCT_MODULE_NAME = MKRingProgressView;
+				PRODUCT_NAME = MKRingProgressView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		8A293A2F4AB859FD057CD64C27AB9A67 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 340A75E19D2F2D9226321F74AACD0B80 /* TableViewReloadAnimation.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/TableViewReloadAnimation/TableViewReloadAnimation-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/TableViewReloadAnimation/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/TableViewReloadAnimation/TableViewReloadAnimation.modulemap";
+				PRODUCT_MODULE_NAME = TableViewReloadAnimation;
+				PRODUCT_NAME = TableViewReloadAnimation;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		91FBD6B34D9172566EDF91568584E838 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1573EE3E866DDFAD01B49A6443815865 /* QRCodeReader.swift.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/QRCodeReader.swift/QRCodeReader.swift-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/QRCodeReader.swift/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/QRCodeReader.swift/QRCodeReader.swift.modulemap";
+				PRODUCT_MODULE_NAME = QRCodeReader;
+				PRODUCT_NAME = QRCodeReader;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		A76CE1569AB585566A7E1A877D0630D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 048CAD37E9C562F76B67F64987A2F4B8 /* MKRingProgressView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/MKRingProgressView/MKRingProgressView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/MKRingProgressView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.2;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MKRingProgressView/MKRingProgressView.modulemap";
+				PRODUCT_MODULE_NAME = MKRingProgressView;
+				PRODUCT_NAME = MKRingProgressView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		A8928B6C46FA310135FF5FD7E8CAAB1B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 45DD7327B3862973F14A069F3040D79E /* Pods-Heartful.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Heartful/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Heartful/Pods-Heartful.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		ED3F9B2FCC60362F8EEAE3164F6FE5C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6B0962835A79814FC57CFE7E1BF160E /* SCLAlertView.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/SCLAlertView/SCLAlertView-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/SCLAlertView/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/SCLAlertView/SCLAlertView.modulemap";
+				PRODUCT_MODULE_NAME = SCLAlertView;
+				PRODUCT_NAME = SCLAlertView;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		F3C4AC7CC7CC97F0F159D37C748A16EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 340A75E19D2F2D9226321F74AACD0B80 /* TableViewReloadAnimation.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/TableViewReloadAnimation/TableViewReloadAnimation-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/TableViewReloadAnimation/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/TableViewReloadAnimation/TableViewReloadAnimation.modulemap";
+				PRODUCT_MODULE_NAME = TableViewReloadAnimation;
+				PRODUCT_NAME = TableViewReloadAnimation;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "Pods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87EAC867385563488A6D8F1E74AC46B4 /* Debug */,
+				063198AB09B9CDB3A695432FC17AD8CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3019C5FBBDA03DA2AF8DDD136096C737 /* Build configuration list for PBXNativeTarget "TableViewReloadAnimation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3C4AC7CC7CC97F0F159D37C748A16EF /* Debug */,
+				8A293A2F4AB859FD057CD64C27AB9A67 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		64135A7F5E1A56353026AC56D0E50738 /* Build configuration list for PBXNativeTarget "SCLAlertView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED3F9B2FCC60362F8EEAE3164F6FE5C9 /* Debug */,
+				4BDF6682A060C58FB9EB039C28213377 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6480F2DC46618C6EACD11C264BB6909C /* Build configuration list for PBXNativeTarget "ScrollableGraphView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A0314D32B4B6B7D3BFBC82D72779965 /* Debug */,
+				6E8A49AA882430EFCBEF1E87F56B67FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		90A53A91329A5B63E05E8A411775F0BA /* Build configuration list for PBXNativeTarget "QRCodeReader.swift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91FBD6B34D9172566EDF91568584E838 /* Debug */,
+				5E57F33C52E12AF8D4F755BDC0B90A0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9D977AD9BD2113E417ABA9247EC8B1AA /* Build configuration list for PBXNativeTarget "Pods-Heartful" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8928B6C46FA310135FF5FD7E8CAAB1B /* Debug */,
+				69320E3091510029A64A5E1B4B7EFB97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D11250D08C5DB85407D80C433F3BB39E /* Build configuration list for PBXNativeTarget "MKRingProgressView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88BF9903786228A41E8C6A24C09BFA35 /* Debug */,
+				A76CE1569AB585566A7E1A877D0630D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+}

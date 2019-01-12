@@ -21,10 +21,9 @@ class WorkoutTableViewCell: UITableViewCell {
         
         icon.layer.cornerRadius = 20.0
         icon.layer.shadowColor = UIColor.gray.cgColor
-        icon.layer.shadowOffset = CGSize(width: 0.0, height: 0.0)
-        icon.layer.shadowRadius = 12.0
+        icon.layer.shadowOffset = CGSize(width: 0.0, height: 2.0)
+        icon.layer.shadowRadius = 7.0
         icon.layer.shadowOpacity = 0.7
-        
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

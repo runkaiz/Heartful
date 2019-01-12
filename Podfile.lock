@@ -1,0 +1,32 @@
+PODS:
+  - MKRingProgressView (2.2)
+  - QRCodeReader.swift (9.0.1)
+  - SCLAlertView (0.8)
+  - ScrollableGraphView (4.0.6)
+  - TableViewReloadAnimation (0.0.5)
+
+DEPENDENCIES:
+  - MKRingProgressView
+  - QRCodeReader.swift
+  - SCLAlertView
+  - ScrollableGraphView
+  - TableViewReloadAnimation
+
+SPEC REPOS:
+  https://github.com/cocoapods/specs.git:
+    - MKRingProgressView
+    - QRCodeReader.swift
+    - SCLAlertView
+    - ScrollableGraphView
+    - TableViewReloadAnimation
+
+SPEC CHECKSUMS:
+  MKRingProgressView: 6a8eb219f65d1f7ac27ad1986a4f42160b2f7640
+  QRCodeReader.swift: 96292a5612fbc2fd9a0b26f93fa5164c8d02f59d
+  SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
+  ScrollableGraphView: 4af35d4ea9ecdec665d34a74da51da161ddff8ac
+  TableViewReloadAnimation: f3a4c4048efbc56331be98075f26a2e533a14c16
+
+PODFILE CHECKSUM: 9ef75977cef9ab01019c3e6e0a18d8f3f1cf544e
+
+COCOAPODS: 1.5.2

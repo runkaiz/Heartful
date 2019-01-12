@@ -72,6 +72,20 @@ open class workoutNameDictionary {
             
             globalVariable.workoutName.append("Cycling")
         }
+        
+        if input == HKWorkoutActivityType.elliptical.rawValue {
+            
+            globalVariable.workoutName.append("Elliptical")
+        }
+        
+        if input == HKWorkoutActivityType.highIntensityIntervalTraining.rawValue {
+            
+            globalVariable.workoutName.append("High Intensity Interval Training")
+        }
+        
+        if input == HKWorkoutActivityType.soccer.rawValue {
+            
+            globalVariable.workoutName.append("Soccer")
+        }
     }
-    
 }

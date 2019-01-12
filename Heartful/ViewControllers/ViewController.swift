@@ -74,7 +74,12 @@ class ViewController: UIViewController {
         super.didReceiveMemoryWarning()
         
     }
-    
+  
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+    }
+  
     @objc func updateGraph(notification: Notification) {
         print(notification.object!)
     }

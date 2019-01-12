@@ -56,7 +56,7 @@ class QRViewController: UIViewController {
             }
             
             var array = String()
-            
+          
             array = brand + seperator + numberOfRestingHeartRate + seperator + numberOfDanger + seperator + outOfZone + seperator + stableHeartRate + seperator + name + seperator + workoutName
             
             let data = array.data(using: String.Encoding.isoLatin1, allowLossyConversion: false)

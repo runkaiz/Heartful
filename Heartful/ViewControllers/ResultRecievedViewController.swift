@@ -30,8 +30,8 @@ class ResultRecievedViewController: UIViewController {
         pieChart.animate(withDuration: 1.0)
         pieChart.lineWidth = 25
         pieChart.radiusScaleFactor = 0.5
-        pieChart.title = globalVariable.recievedData[globalVariable.row][6]
-        pieChart.text = "Record from \(globalVariable.recievedData[globalVariable.row][5])"
+        pieChart.title = globalVariable.recievedData[status.row][6]
+        pieChart.text = "Record from \(globalVariable.recievedData[status.row][5])"
         pieChart.noDataText = "You do not have any data"
         pieChart.drawsClockwise = true
         

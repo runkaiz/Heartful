@@ -12,14 +12,6 @@ import SCLAlertView
 import AudioToolbox
 import Numeric_Design_Toolkit
 
-struct VersionFetch: Codable {
-    let code: String?
-    
-    private enum CodingKeys: String, CodingKey {
-        case code
-    }
-}
-
 class ViewController: UIViewController {
 
     @IBOutlet var calcButton: UIButton!

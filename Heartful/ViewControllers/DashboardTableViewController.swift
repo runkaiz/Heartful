@@ -45,7 +45,7 @@ class DashboardTableViewController: UITableViewController {
         pieChart.lineWidth = 25
         pieChart.radiusScaleFactor = 0.5
         pieChart.title = "\(Int(HeartRateStabilityCalculator.getLeastTarget()))bpm ~ \(Int(HeartRateStabilityCalculator.getMostTarget()))bpm"
-        pieChart.text = globalVariable.startDates[globalVariable.row]
+        pieChart.text = globalVariable.startDates[status.row]
         pieChart.noDataText = "You do not have any data"
         pieChart.drawsClockwise = true
         

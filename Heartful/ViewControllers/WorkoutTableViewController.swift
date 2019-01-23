@@ -72,7 +72,7 @@ class WorkoutTableViewController: UITableViewController {
         
         let startDate = globalVariable.startDates[indexPath.row]
         let endDate = globalVariable.endDates[indexPath.row]
-        globalVariable.row = indexPath.row
+        status.row = indexPath.row
         
         DispatchQueue.main.async {
             self.fetchHeartWorkoutRateData(startDate: startDate, endDate: endDate, row: indexPath.row, simple: false, sender: self)

@@ -42,7 +42,7 @@ class QRViewController: UIViewController {
             let numberOfDanger = "\(globalVariable.numberOfDanger)"
             let outOfZone = "\(globalVariable.outOfZone)"
             let stableHeartRate = "\(globalVariable.stableHeartRate)"
-            let workoutName = "\(globalVariable.workoutName[globalVariable.row])"
+            let workoutName = "\(globalVariable.workoutName[status.row])"
             
             var name = String()
             

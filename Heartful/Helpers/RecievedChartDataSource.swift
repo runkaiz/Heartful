@@ -21,10 +21,10 @@ class RecievedPieChartDataSource: NSObject, ORKPieChartViewDataSource {
     // MARK: Properties
     
     let segments = [
-        Segment(title: "Stable", value: Double(globalVariable.recievedData[globalVariable.row][4])!, color: UIColor.green),
-        Segment(title: "Unstable", value: Double(globalVariable.recievedData[globalVariable.row][3])!, color: UIColor.orange),
-        Segment(title: "Post Warm Up", value: Double(globalVariable.recievedData[globalVariable.row][1])!, color: UIColor.blue),
-        Segment(title: "Danger", value: Double(globalVariable.recievedData[globalVariable.row][2])!, color: UIColor.red)
+        Segment(title: "Stable", value: Double(globalVariable.recievedData[status.row][4])!, color: UIColor.green),
+        Segment(title: "Unstable", value: Double(globalVariable.recievedData[status.row][3])!, color: UIColor.orange),
+        Segment(title: "Post Warm Up", value: Double(globalVariable.recievedData[status.row][1])!, color: UIColor.blue),
+        Segment(title: "Danger", value: Double(globalVariable.recievedData[status.row][2])!, color: UIColor.red)
     ]
     
     // MARK: ORKPieChartViewDataSource

@@ -17,7 +17,7 @@ class LineGraphTableViewCell: UITableViewCell, ScrollableGraphViewDataSource {
         case "darkLine":
             
             if globalVariable.isFromCloud == true {
-                let count = globalVariable.fetchedSavedWorkoutNames[globalVariable.row]["information"] as! [Double]
+                let count = globalVariable.fetchedSavedWorkoutNames[status.row]["information"] as! [Double]
                 
                 return count[pointIndex]
             }
@@ -39,7 +39,7 @@ class LineGraphTableViewCell: UITableViewCell, ScrollableGraphViewDataSource {
         
         if globalVariable.isFromCloud == true {
         
-            let numberOfPoints = globalVariable.fetchedSavedWorkoutNames[globalVariable.row]["information"]! as NSArray
+            let numberOfPoints = globalVariable.fetchedSavedWorkoutNames[status.row]["information"]! as NSArray
             let points = numberOfPoints.count
             return points
         }

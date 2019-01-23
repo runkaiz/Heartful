@@ -13,7 +13,6 @@ import SCLAlertView
 
 class SharedCollectionViewController: UICollectionViewController, QRCodeReaderViewControllerDelegate {
     
-    var record:[CKRecord] = []
     var string = [String.SubSequence]()
     
     override func viewDidLoad() {
@@ -44,13 +43,13 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         // Configure the cell
         cell.title.text = globalVariable.recievedData[indexPath.row][6]
         cell.name.text = globalVariable.recievedData[indexPath.row][5]
-        globalVariable.row = indexPath.row
+        status.row = indexPath.row
         
         return cell
     }
     
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        globalVariable.row = indexPath.row
+        status.row = indexPath.row
         performSegue(withIdentifier: "recievedLoading", sender: self)
     }
     
@@ -107,20 +106,6 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         readerVC.delegate               = self
         
         readerVC.completionBlock = { (result: QRCodeReaderResult?) in
-            if let result = result {
-                
-                self.string = result.value.split(separator: "-")
-                
-                if self.string[0] == "heartful" {
-                    
-                    let alert = SCLAlertView()
-                    alert.showSuccess("Successfully scanned!", subTitle: "Would you like to save this record?")
-                    alert.addButton("Yep", action: {
-                        self.fetchRecords()
-                    })
-                    alert.addButton("No", action: {})
-                }
-            }
         }
         
         present(readerVC, animated: true, completion: nil)
@@ -168,87 +153,4 @@ class SharedCollectionViewController: UICollectionViewController, QRCodeReaderVi
         
         dismiss(animated: true, completion: nil)
     }
-    
-    func fetchRecords() {
-        // Fetch the record from the database
-        
-        SVProgressHUD.show()
-        DispatchQueue.global(qos: .default).async(execute: {
-            // time-consuming task
-            
-            globalVariable.fetchedSavedWorkoutNames = []
-            globalVariable.fetchedSavedWorkoutIDs = []
-            let predicate = NSPredicate(value: true)
-            let query = CKQuery(recordType: "Friends", predicate: predicate)
-            let operation = CKQueryOperation(query: query)
-            
-            var friendRecords: [CKRecord] = []
-            
-            operation.recordFetchedBlock = { record in
-                friendRecords.append(record)
-            }
-            
-            operation.queryCompletionBlock = { cursor, error in
-            
-                self.record = friendRecords
-                
-                DispatchQueue.main.async {
-                    if self.detect() == false {
-                        
-                        self.saveNew()
-                    }
-                    
-                }
-            }
-            
-            CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner").privateCloudDatabase.add(operation)
-        })
-    }
-    
-    func detect() -> Bool {
-        
-        if record[0]["name"] != nil {
-            for i in record {
-                
-                let str = i["name"] as! String
-                
-                if str == self.string[6] {
-                    return true
-                }
-            }
-            
-            return false
-        }
-        else {
-            return false
-        }
-    }
-    
-    func saveNew() {
-        
-        let container = CKContainer(identifier: "iCloud.org.numericdesign.Heartful-Runner")
-        let record = CKRecord(recordType: "Friends")
-        record["name"] = self.string[6] as NSString
-        record["numberOfDanger"] = Int(self.string[2])
-        record["numberOfRestingHeartRate"] = Int(self.string[3])
-        record["outOfZone"] = Int(self.string[4])
-        record["stableHeartRate"] = Int(self.string[5])
-        
-        container.privateCloudDatabase.save(record) {[unowned self] _, error in
-            DispatchQueue.main.async {
-                
-                if let error = error {
-                    
-                    _ = SCLAlertView().showError("CloudKit error", subTitle: error.localizedDescription)
-                    
-                    
-                } else {
-                    _ = SCLAlertView().showSuccess("Saved", subTitle: "Operation Successful")
-                }
-            }
-        }
-        
-        SVProgressHUD.dismiss()
-    }
-    
 }

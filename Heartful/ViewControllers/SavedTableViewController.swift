@@ -195,7 +195,7 @@ class SavedTableViewController: UITableViewController {
             globalVariable.bpmDuringWorkout = bpmDuringWorkout as! [Int]
             
             self.fetchRestingHeartRateData(date: globalVariable.fetchedSavedWorkoutNames[indexPath.row]["date"]!, bpmDuringWorkout: bpmDuringWorkout)
-            globalVariable.row = indexPath.row
+            status.row = indexPath.row
         })
 
     }
@@ -301,7 +301,7 @@ class SavedTableViewController: UITableViewController {
             } else {
                 if results!.count > 0 {
                                                 
-                    let record = results![globalVariable.row]
+                    let record = results![status.row]
                     self.currentRecord = record
                                                 
                     if let record = self.currentRecord {

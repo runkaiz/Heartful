@@ -1,4 +1,26 @@
 PODS:
+  - Contentful (4.2.4):
+    - Contentful/ImageOptions (= 4.2.4)
+  - Contentful/ImageOptions (4.2.4)
+  - Kingfisher (5.0.1)
+  - MaterialComponents/Cards (73.0.0):
+    - MaterialComponents/Ink
+    - MaterialComponents/private/Icons/ic_check_circle
+    - MaterialComponents/private/Math
+    - MaterialComponents/private/Shapes
+    - MaterialComponents/ShadowLayer
+  - MaterialComponents/Ink (73.0.0):
+    - MaterialComponents/private/Math
+  - MaterialComponents/private/Icons/Base (73.0.0)
+  - MaterialComponents/private/Icons/ic_check_circle (73.0.0):
+    - MaterialComponents/private/Icons/Base
+  - MaterialComponents/private/Math (73.0.0)
+  - MaterialComponents/private/Shapes (73.0.0):
+    - MaterialComponents/private/Math
+    - MaterialComponents/ShadowLayer
+  - MaterialComponents/ShadowElevations (73.0.0)
+  - MaterialComponents/ShadowLayer (73.0.0):
+    - MaterialComponents/ShadowElevations
   - MKRingProgressView (2.2)
   - QRCodeReader.swift (9.0.1)
   - SCLAlertView (0.8)
@@ -6,6 +28,9 @@ PODS:
   - TableViewReloadAnimation (0.0.5)
 
 DEPENDENCIES:
+  - Contentful
+  - Kingfisher (~> 5.0)
+  - MaterialComponents/Cards
   - MKRingProgressView
   - QRCodeReader.swift
   - SCLAlertView
@@ -14,6 +39,9 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
+    - Contentful
+    - Kingfisher
+    - MaterialComponents
     - MKRingProgressView
     - QRCodeReader.swift
     - SCLAlertView
@@ -21,12 +49,15 @@ SPEC REPOS:
     - TableViewReloadAnimation
 
 SPEC CHECKSUMS:
+  Contentful: 1cd45133c7ff270439e6cc806ca0100f57242b83
+  Kingfisher: 4f771421b9208185217550528a06fd48756cb7c2
+  MaterialComponents: 5ee94fadd206902ffa318ba5adfd3c9c8c799000
   MKRingProgressView: 6a8eb219f65d1f7ac27ad1986a4f42160b2f7640
   QRCodeReader.swift: 96292a5612fbc2fd9a0b26f93fa5164c8d02f59d
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   ScrollableGraphView: 4af35d4ea9ecdec665d34a74da51da161ddff8ac
   TableViewReloadAnimation: f3a4c4048efbc56331be98075f26a2e533a14c16
 
-PODFILE CHECKSUM: 9ef75977cef9ab01019c3e6e0a18d8f3f1cf544e
+PODFILE CHECKSUM: 9fdefa8d9f356a3505ffbaad2bb69f4834f5aad1
 
 COCOAPODS: 1.5.2

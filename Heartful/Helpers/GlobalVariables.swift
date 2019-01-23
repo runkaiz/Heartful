@@ -8,6 +8,7 @@
 
 import Foundation
 import CloudKit
+import Contentful
 
 open class globalVariable {
     
@@ -29,7 +30,6 @@ open class globalVariable {
     public static var workoutHeartRateToSave = [Int]()
     public static var fetchedSavedWorkoutNames: [CKRecord] = []
     public static var fetchedSavedWorkoutIDs = [CKRecord.ID]()
-    public static var row = Int()
     public static var detailed = Bool()
     public static var startDate2Display = [String]()
     public static var workoutCount2Display = Int()
@@ -38,4 +38,5 @@ open class globalVariable {
     public static var isFirstTimeReload = true
     public static var userName = String()
     public static var recievedData = [[String]]()
+    public static var blogData = [Entry]()
 }

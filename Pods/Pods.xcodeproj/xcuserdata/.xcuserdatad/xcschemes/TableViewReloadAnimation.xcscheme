@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C4A76069102670584F030749916C30FF"
+               BlueprintIdentifier = "2F7A98CF0B8A3C6E49532BE0397898C0"
                BlueprintName = "TableViewReloadAnimation"
                ReferencedContainer = "container:Pods.xcodeproj"
                BuildableName = "TableViewReloadAnimation.framework">

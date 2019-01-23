@@ -11,4 +11,7 @@ target 'Heartful' do
   pod 'ScrollableGraphView'
   pod 'TableViewReloadAnimation'
   pod 'QRCodeReader.swift'
+  pod 'MaterialComponents/Cards'
+  pod 'Contentful'
+  pod 'Kingfisher', '~> 5.0'
 end

@@ -421,7 +421,10 @@
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         </imageView>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iCt-lu-t2t">
-                                            <rect key="frame" x="117" y="309" width="42" height="21"/>
+                                            <rect key="frame" x="117.33333333333333" y="309" width="41.666666666666671" height="21"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" relation="lessThanOrEqual" constant="200" id="NBS-5y-qvO"/>
+                                            </constraints>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
@@ -451,10 +454,64 @@
                     <tabBarItem key="tabBarItem" title="Blog" image="blog" selectedImage="blog" id="poP-B2-fer"/>
                     <navigationItem key="navigationItem" title="Blog" id="uYZ-aa-6jy"/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
+                    <connections>
+                        <segue destination="LjW-A8-zg8" kind="push" identifier="details" id="L7f-NH-9cd"/>
+                    </connections>
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="s11-eC-Dr9" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3960.8000000000002" y="1570.9359605911332"/>
+        </scene>
+        <!--Blog Details View Controller-->
+        <scene sceneID="jDW-cN-Afr">
+            <objects>
+                <viewController id="LjW-A8-zg8" customClass="BlogDetailsViewController" customModule="Heartful" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="hyU-5y-ezd"/>
+                        <viewControllerLayoutGuide type="bottom" id="JMe-5P-Uog"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="ENy-PW-EIh">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="odk-Rq-kEb">
+                                <rect key="frame" x="16" y="103" width="71" height="36"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="71" id="lxp-LU-dGI"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" editable="NO" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W4d-j2-oRG">
+                                <rect key="frame" x="16" y="164" width="343" height="200"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="128" id="taO-bs-Whq"/>
+                                </constraints>
+                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="odk-Rq-kEb" firstAttribute="leading" secondItem="ENy-PW-EIh" secondAttribute="leadingMargin" id="3i2-3f-XRo"/>
+                            <constraint firstItem="W4d-j2-oRG" firstAttribute="leading" secondItem="ENy-PW-EIh" secondAttribute="leadingMargin" id="7FC-fc-WUX"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="W4d-j2-oRG" secondAttribute="trailing" id="R8z-Ss-97A"/>
+                            <constraint firstItem="odk-Rq-kEb" firstAttribute="top" secondItem="hyU-5y-ezd" secondAttribute="bottom" constant="15" id="cYv-Nz-E87"/>
+                            <constraint firstItem="W4d-j2-oRG" firstAttribute="top" secondItem="odk-Rq-kEb" secondAttribute="bottom" constant="25" id="t3P-GK-WdW"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="hKm-YS-crw"/>
+                    <connections>
+                        <outlet property="articleTitle" destination="odk-Rq-kEb" id="CxU-Ph-08f"/>
+                        <outlet property="content" destination="W4d-j2-oRG" id="jya-c6-zKZ"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qMZ-L2-Nit" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4857" y="1571"/>
         </scene>
         <!--Shared-->
         <scene sceneID="GHu-Pr-vhw">

@@ -31,9 +31,7 @@ class BlogCollectionViewController: UICollectionViewController {
 
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Cell", for: indexPath) as! BlogCollectionViewCell
-        // If you wanted to have the card show the selected state when tapped
-        // then you need to turn isSelectable to true, otherwise the default is false.
-        cell.isSelectable = true
+        cell.isSelectable = false
         
         cell.backgroundColor = UIColor.white
         cell.setShadowColor(#colorLiteral(red: 0.528583765, green: 0, blue: 1, alpha: 0.45), for: .highlighted)
@@ -43,9 +41,12 @@ class BlogCollectionViewController: UICollectionViewController {
         cell.setShadowElevation(ShadowElevation(rawValue: 6), for: .highlighted)
         cell.setShadowElevation(ShadowElevation(rawValue: 6), for: .selected)
         cell.cornerRadius = 25
+        if globalVariable.blogData[indexPath.section].fields["textColorBlack"] as! Bool == false {
+            cell.labels.textColor = UIColor.white
+        } else {
+            cell.labels.textColor = UIColor.black
+        }
         cell.labels.text = globalVariable.blogData[indexPath.section].fields["subTitle"] as? String
-        
-        status.section = indexPath.section
         
         if globalVariable.blogData[indexPath.row].fields["image"] != nil {
             let url = URL(string: globalVariable.blogData[indexPath.row].fields["image"] as! String)
@@ -53,5 +54,12 @@ class BlogCollectionViewController: UICollectionViewController {
         }
         
         return cell
+    }
+    
+    override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        status.section = indexPath.section
+        status.row = indexPath.row
+        
+        self.performSegue(withIdentifier: "details", sender: self)
     }
 }

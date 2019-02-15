@@ -17,7 +17,22 @@
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="iPhone XS" translatesAutoresizingMaskIntoConstraints="NO" id="kzP-Ft-M5j">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="812" id="N1I-jO-l4B"/>
+                                    <constraint firstAttribute="width" constant="375" id="XcR-3A-5Rt"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="kzP-Ft-M5j" secondAttribute="bottom" id="Elc-yy-Hkv"/>
+                            <constraint firstItem="kzP-Ft-M5j" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Xcc-t3-xA9"/>
+                            <constraint firstItem="kzP-Ft-M5j" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="f58-i1-Pyn"/>
+                            <constraint firstItem="kzP-Ft-M5j" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="w4B-UH-HN5"/>
+                        </constraints>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                 </viewController>
@@ -26,4 +41,7 @@
             <point key="canvasLocation" x="52" y="374.6305418719212"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="iPhone XS" width="375" height="812"/>
+    </resources>
 </document>
